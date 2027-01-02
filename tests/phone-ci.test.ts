@@ -7,6 +7,7 @@ import { importsOf } from "../scripts/affected-journeys";
 import {
   chooseRequest,
   GENERATED_CONTRACT,
+  type PartReach,
   packageTestJob,
   phoneDecision,
   type RequestSelection,
@@ -1133,6 +1134,41 @@ describe("affected request routing", () => {
     const named = chooseRequest(EVERY_PART, [], { explicit: true, named: true });
     expect(requestPasses(named).every((pass) => pass.round === 1)).toBe(true);
     expect(requestStopsEarly(named)).toBe(false);
+  });
+  // A request that names its parts waited about 6 minutes on the fork's Linux runner for a comparison whose result it
+  // never reads, since each compared version writes every generated phone file again.
+  it("compares a request of no named parts with its base, and one that names them with itself", () => {
+    const base = (inputs: Plain) => workflowString(request.env!.BASE_REF!, { inputs });
+    for (const affected of [true, false]) {
+      expect(base({ affected, parts: "", base: "origin/main" })).toBe("origin/main");
+      expect(base({ affected, parts: "", base: "inf/stacked-below" })).toBe("inf/stacked-below");
+      expect(base({ affected, parts: "", base: "" })).toBe("origin/main");
+      expect(base({ affected, parts: "cards-form rest", base: "origin/main" })).toBe("HEAD");
+      expect(base({ affected, parts: "cards-form", base: "inf/stacked-below" })).toBe("HEAD");
+    }
+  });
+  it("deals the same passes for named parts whatever the change reaches", () => {
+    const reached: PartReach[] = [
+      {
+        part: "cards-form",
+        distance: 0,
+        why: "its test code changed",
+        repeat: true,
+        repeatTests: ["testCardsForm"],
+        toolTests: ["PhoneWaitsTests"],
+      },
+      { part: "rest", distance: 1, why: "reached" },
+    ];
+    for (const reach of [reached, []])
+      expect(
+        requestPasses(
+          chooseRequest(["cards-form", "rest"], reach, { explicit: true, named: true }),
+        ),
+      ).toEqual([
+        { device: "ipad", part: "rest", round: 1 },
+        { device: "iphone", part: "cards-form", round: 1 },
+        { device: "iphone", part: "rest", round: 1 },
+      ]);
   });
   it("passes each dealt job's passes into its gate and honors explicit diagnostic parts", () => {
     for (const job of FULL_JOBS)

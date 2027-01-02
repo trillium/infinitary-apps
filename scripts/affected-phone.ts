@@ -1772,7 +1772,8 @@ function main(): void {
       ...(since ? [`Only the change's own edits since its last pass at ${since.commit}${since.batch ? `, read from the batch version ${since.batch} it was built on,` : ""} count; the earlier pass stays the proof for every other part. Edited since: ${since.files.join(", ") || "nothing"}.`, "", ...workedOutLine(since.commit, since.workedOut)] : []),
       ...(failed ? [`The branch's newest request failed at ${failed.commit}. The change's own edits since then reach ${failed.reached.join(", ") || "no part"}; its passes of the other parts stay their proof and run again only when their part is reached. Kept: ${failed.kept.map(phonePassName).join(", ") || "none"}.`, "", ...workedOutLine(failed.commit, failed.workedOut)] : []),
       ...(quiet.length ? [`These files change only comments, so they reach no part: ${quiet.join(", ")}.`, ""] : []),
-      ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No phone input the gate uses changed beyond the contract version number, comments and generated words files whose change edits only words (scripts/fork-phone-scope.ts)."]),
+      ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : [selection.named ? "This request names its parts, so they run whatever the change reaches."
+        : "No phone input the gate uses changed beyond the contract version number, comments and generated words files whose change edits only words (scripts/fork-phone-scope.ts)."]),
       ...(packageOnly ? ["", `The change's phone inputs are package test fixtures and generated files that reach no part, so one job runs ${packageTests.join(", ")} alone on a phone Mac, with no app build or simulator.`] : []),
       "", `Ordinary coverage: ${kept.join(" ") || "none"}; complete live selection: ${repeats.full}.`,
       ...(waiting.length ? [`Reached only through a file nearly every part shares, so left for the next full run: ${waiting.join(", ")}.`] : []),

@@ -9,6 +9,7 @@ import {
   ORDINARY_NOTE_READ_GUIDANCE,
 } from "./cardContract";
 import { FLEET_WORK } from "./fleetWork";
+import { mermaidPassage } from "./fork_mermaidGuide";
 import { NAME_STEPS_UNDER_THEIR_ASK, RUN_WHAT_THE_CAPTAIN_ASKS } from "./protectedWords";
 import { RIGOR_SAFETY } from "./validationResources";
 
@@ -126,6 +127,7 @@ export function crewGuideText(name: CrewGuideName, reader: CrewGuideReader = {})
         COMPLETION_CARD_SHAPE,
         PICTURE_INSPECTION,
         pictureOnCard(evidence),
+        ...mermaidPassage(),
         ...(reader.builder
           ? [
               `${FLEET_WORK} ${ORDINARY_NOTE_READ_GUIDANCE}`,

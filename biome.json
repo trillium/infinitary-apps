@@ -1291,6 +1291,7 @@
         "!tests/intake-shadow-start.test.ts",
         "!tests/intake-replay-set.test.ts",
         "!tests/tall-diagram-frames.test.ts",
+        "!tests/fork_card-mermaid-frames.test.ts",
         "!tests/client-answer-enter.test.ts",
         "!tests/intake-rule-text.test.ts",
         "!tests/intake-owed-items.test.ts",

@@ -31,6 +31,7 @@ import {
   crewmateTempDir,
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
+import { onceMermaidDrawn } from "../pi/fork_cardMermaid";
 import { renderPlaceText } from "../pi/panelTools";
 import { projectGatesHook } from "../projectStages/crewHook";
 import type { CrewFolders } from "../prompts/crewGuides";
@@ -341,7 +342,9 @@ export class CrewToolHooks {
       contributionNotes: true,
       onCard: (card) =>
         card.presentationRevision === undefined
-          ? this.core.crewmateCards.crewmateCardWrite(task, card)
+          ? onceMermaidDrawn(card, (drawn) =>
+              this.core.crewmateCards.crewmateCardWrite(task, drawn),
+            )
           : this.core.crewmateCards.afterRedraw(task.id, () =>
               this.core.crewmateCards.crewmateCardWrite(task, card),
             ),

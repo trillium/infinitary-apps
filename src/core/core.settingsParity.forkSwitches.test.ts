@@ -7,6 +7,7 @@ import { keepsConversations } from "./claude/fork_keptSwitch";
 import { type Core, startCore } from "./index";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
+import { drawsMermaid } from "./prompts/fork_mermaidGuide";
 
 // This file is not about the utility-QoS clamp, so what the product spawns
 // runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -334,6 +335,22 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await saved()).toBe(true);
     expect(on.lines).toEqual(["keep Claude crew conversations across an update"]);
     expect(keepsConversations()).toBe(true);
+  });
+
+  // The captain's ask of January 2027 that cards draw Mermaid graphs, behind a setting on by
+  // default: the first mate reads and turns it, and the drawer follows it in the whole core.
+  it("reads Mermaid graphs in cards on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:card-mermaid:get", []);
+    expect(await saved()).toBe(true);
+    expect(drawsMermaid()).toBe(true);
+    const off = await asked("card-mermaid", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["do not draw Mermaid graphs in cards"]);
+    expect(drawsMermaid()).toBe(false);
+    const on = await asked("card-mermaid", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["draw Mermaid graphs in cards"]);
+    expect(drawsMermaid()).toBe(true);
   });
 
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by

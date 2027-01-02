@@ -38,4 +38,5 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
 export const forkGeneralPlaces: readonly SettingsPlace[] = [
   { section: "general", item: "screen-steps", title: m.settingsAppearanceScreenSteps },
   { section: "general", item: "update-keeps-crew", title: m.settingsUpdateKeepsCrewTitle },
+  { section: "general", item: "card-mermaid", title: m.settingsCardMermaidTitle },
 ];

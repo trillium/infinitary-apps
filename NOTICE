@@ -64,6 +64,11 @@ This product includes PDF.js (https://github.com/mozilla/pdf.js) 4.10.38,
 Copyright Mozilla Foundation, licensed under the Apache License, Version 2.0,
 bundled into the file viewer's scripts. Its license ships with the app as
 licenses/pdfjs-LICENSE.txt.
+This product includes Mermaid (https://github.com/mermaid-js/mermaid) 13.0.0,
+Copyright (c) 2014 - 2026 Knut Sveidqvist, licensed under the MIT License,
+bundled into the app's main code. Its license and its own third-party notices
+ship with the app as licenses/mermaid-LICENSE.txt and
+licenses/mermaid-THIRD_PARTY_NOTICES.txt.
 Electron and Chromium carry their own bundled license files.
 The Claude Agent SDK is separately licensed under its accompanying terms, which
 ship with the app as licenses/claude-agent-sdk-LICENSE.md.

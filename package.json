@@ -133,6 +133,7 @@
     "itertools": "2.7.1",
     "lodash-es": "4.18.1",
     "marked": "18.0.11",
+    "mermaid": "13.0.0",
     "moo": "0.5.3",
     "nearley": "2.20.1",
     "pdfjs-dist": "4.10.38",

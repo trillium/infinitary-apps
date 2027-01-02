@@ -1437,7 +1437,7 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
   Its script, and any `<canvas>` it draws on, sit inside the figure.
   `CARD_AUTHORING` carries the rule; the recipe is the design skill's Motion section.
 
-No figure has a helper except a box-and-wire figure, which may be written as data and drawn by the app ("Diagrams" below).
+No figure has a helper except two the app draws: a box-and-wire figure written as data ("Diagrams" below), and a graph written as Mermaid text (`docs/fork_card-mermaid.md`).
 Every other mark is ordinary SVG that any body - scripted or not - can carry.
 
 ### Diagrams

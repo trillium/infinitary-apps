@@ -239,7 +239,7 @@ function passwordFieldRefusal(body: string): string | undefined {
  * thread beside it. A narrower card shrinks labels with the drawing, and that
  * shrink is accepted: the emitter cannot know the captain's window. */
 const USUAL_FIGURE_WIDTH = 750;
-const MIN_RENDERED_TYPE = 11;
+export const MIN_RENDERED_TYPE = 11;
 
 type FigureNode = DomNode & { attribs?: Record<string, string> };
 

@@ -260,7 +260,7 @@ export function setupPreferRefusal(
 // i18n-exempt: answered by a terminal command and to a connected program, in English as every answer of the command is
 export const SETUP_MOVED = {
   key: (address: string) =>
-    `A saved key is never sent to another address, and ${hostOf(address)} is one: give the key again with --key-file <path> or a last -, or --no-key to send none. Nothing was sent.`,
+    `A saved key is never sent to another address, and ${address} is one: give the key again with --key-file <path> or a last -, or --no-key to send none. Nothing was sent.`,
   header: (name: string) =>
     `${name} sends a secret request header, which is never carried to another address and cannot be given here: change the address in Settings → Intelligence, where the header is set again. Nothing was sent.`,
 };

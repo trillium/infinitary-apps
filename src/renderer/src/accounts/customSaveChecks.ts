@@ -1,5 +1,6 @@
 import type { CustomApiFailureCategory, CustomApiView } from "@shared/customApi";
 import { customCheckRetry, customChecksAtOnce, runCustomChecks } from "@shared/customCheckPool";
+import { customCheckStops } from "@shared/fork_customCheckStops";
 import {
   type FailureContext,
   type PlacedFailure,
@@ -74,13 +75,14 @@ export async function checkForSave<Row extends { id: string }>(
           result: { after, category, placed },
           retry,
           // The address or the key is at fault, so the other models would fail the same way.
-          stop: placed.at !== "row",
+          stop: customCheckStops(category, { listed: context.listed, after }),
         };
       },
       finished: (row, { after, category, placed }) => {
         done += 1;
         events.counted(done);
-        if (placed && placed.at !== "row") stopped = true;
+        if (category && customCheckStops(category, { listed: context.listed, after }))
+          stopped = true;
         if (placed && category) events.failed(row, category, placed);
         else events.passed(row, after);
       },

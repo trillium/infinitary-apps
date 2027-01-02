@@ -18,6 +18,7 @@ import { axiProcessRunBundle } from "./tests/helpers/axiProcessRunBundle.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
 import { browserLibraries } from "./tests/helpers/browserLibraries.ts";
+import { FORK_ISOLATED_UNIT_FILES } from "./tests/helpers/fork_isolatedUnitFiles.ts";
 import { forkPanelSheets } from "./tests/helpers/fork_panelSheets.ts";
 import TimeBalancedSequencer from "./tests/helpers/timeBalancedSequencer.ts";
 
@@ -58,13 +59,10 @@ for (const file of PROBE_FILES) {
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 // The shared projects refuse a module mock, naming this list (tests/helpers/pureProject.ts).
 const isolatedUnit = [
-  // Fork: each reads the options the Claude SDK is handed, and the SDK sets an environment name on import.
-  "src/core/claude/fork_{onlyModel,keptConversation}.test.ts",
+  ...FORK_ISOLATED_UNIT_FILES,
   // Stands in for Chrome by mocking node:child_process, which a shared worker
   // may already hold through chromeEngine.ts's other importers.
   "src/main/host/chrome/chromeEngine.dock.test.ts",
-  // Mocks electron for the window's own buttons.
-  "src/main/fork_windowControls.test.ts",
   // Each spawns at this run's own priority by mocking ../utilityQos.
   "src/core/orchestrator/changePublication.storyAudience.test.ts",
   "src/core/orchestrator/firstmateSummaryRefused.test.ts",
@@ -273,8 +271,6 @@ const isolatedUnit = [
   "src/core/helper/conversations.bindHere.test.ts",
   "src/core/models/accountStore.test.ts",
   "src/core/models/catalogReaders.test.ts",
-  // Mocks the shipped Claude list (`claudeModels.ts`) with an earlier build's.
-  "src/core/models/fork_tokenFileLists.test.ts",
   "src/core/orchestrator/localOrchestrator.test.ts",
   // The multi-account seat fixture loads the Claude SDK, which writes a process environment variable.
   "src/core/orchestrator/firstmateCardAuthor.test.ts",
@@ -367,7 +363,6 @@ const isolatedUnit = [
   "src/main/work.test.ts",
   "src/renderer/src/app/appearance.test.ts",
   "src/renderer/src/app/cardActions.test.ts",
-  "src/renderer/src/app/fork_screenSteps.test.ts",
   // Its draftFill mock must reach cardDrafts.ts, which any file loading the
   // window store has already loaded unmocked.
   "src/renderer/src/app/cardDrafts.test.ts",

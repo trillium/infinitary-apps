@@ -93,11 +93,13 @@ With no window open, Show private details is set in the saved appearance instead
 
 ## No secret passes through a program
 
-- `give_secret` takes a secret's reference and a place: a decision model, a web search service, the usage report's connection, live voice, or a connection's variable.
+- `give_secret` takes a secret's reference and a place: a decision model, a web search service, the usage report's connection, live voice, a custom API connection, or a connection's variable.
   It needs the `app` and `secrets` consents, the captain approves it on Secrets' own card, and no answer carries a value (`docs/secrets.md`).
   Its input has no field for a value.
 - A sign-in, key or joining link asked through `app_change` answers `opened`: its place opens in Infinitary's window, where the captain finishes it.
-  `add_connection` takes no key: a server's key is read from the file the captain filed under that server's host name in the `connection-keys` folder.
+  `add_connection` takes no key:
+  Infinitary asks the captain for a server's key on Secrets' own card and the program hands it over by its reference,
+  or it is read from the file the captain filed under that server's host name in the `connection-keys` folder.
 - `secret-forget` passes Secrets' own confirmation inside the host; its answer holds the list of what is kept and never that pass.
 - `web-view` answers the switch, its reach and its addresses, and never a link, since a link carries the token that opens the page.
 

@@ -434,7 +434,7 @@ export function adminControlTools(deps: AdminControlsDeps) {
       admin: true as const,
       description:
         // i18n-exempt: answered to the connected program, never shown to a person
-        "Hand a secret the captain already keeps in Secrets to a place that needs a key, by its reference and never its value: a decision model, a web search service, the usage report's connection, live voice, or a connection's variable. Give an id of your own, a reason, the secret's reference, and either place (decision-model, web-search, usage-report, live-voice, with name, field or with as that place takes) or connection and variable. The captain approves it on Secrets' own card; calling again with the same id and words answers how it stands. cancel true withdraws a waiting one. No answer ever carries the value.",
+        "Hand a secret the captain already keeps in Secrets to a place that needs a key, by its reference and never its value: a decision model, a web search service, the usage report's connection, live voice, a custom API connection, or a connection's variable. Give an id of your own, a reason, the secret's reference, and either place (decision-model, web-search, usage-report, live-voice, custom-api, with name, field or with as that place takes) or connection and variable. The captain approves it on Secrets' own card; calling again with the same id and words answers how it stands. cancel true withdraws a waiting one. No answer ever carries the value.",
       input: z.strictObject({
         id: z.string().trim().min(1).max(40),
         reason: z.string().trim().min(1).max(2_000).optional(),

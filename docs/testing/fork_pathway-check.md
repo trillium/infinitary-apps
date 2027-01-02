@@ -45,3 +45,5 @@ A checkout of main differs from its base in nothing, so main's own checks never 
 A test file the fork adds that needs a Mac is listed in `scripts/fork_mac-unit-tests.ts`,
 which upstream's reviewed list in `scripts/mac-unit-tests.ts` holds through one line,
 so that list gains no fork line for it.
+A unit test file the fork adds that runs in `unit-isolated` is listed the same way in `tests/helpers/fork_isolatedUnitFiles.ts`,
+which `isolatedUnit` in `vitest.config.ts` holds through one line.

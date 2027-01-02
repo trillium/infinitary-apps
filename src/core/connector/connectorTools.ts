@@ -66,7 +66,7 @@ import {
   NOT_ANSWERING_IN_REPLY,
   WHO_ALLOWS,
 } from "./connectorConsentWords";
-import { accountTools } from "./fork_accountTools";
+import { type AccountToolsDeps, accountTools } from "./fork_accountTools";
 import { type AdminReach, adminControlTools } from "./fork_adminControls";
 import { images, withPicturesRead } from "./fork_connectorPictures";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
@@ -124,8 +124,8 @@ export type ConnectorHost = {
   admin?: AdminReach;
   /** Fork: the account jobs `add_connection` asks (docs/helper/fork_account-commands.md); absent, the tool is refused. */
   accountSetup?: (op: SetupOp, request: SetupRequest) => Promise<SetupAnswer>;
-  /** Fork: the one folder `add_connection` reads a key file from. */
-  keyFolder?: string;
+  /** Fork: how `add_connection` gets a server's key: the folder of key files, and Secrets' own ask card. */
+  serverKeys?: Pick<AccountToolsDeps, "keyFolder" | "askForKey">;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
@@ -1422,7 +1422,7 @@ export class ConnectorTools {
         holds: (service, kind) =>
           this.store.get(service)?.grants.includes(kind as ConsentKind) === true,
         record: this.host.record,
-        keyFolder: this.host.keyFolder,
+        ...this.host.serverKeys,
       }).map((one) => t(one as unknown as Tool)),
       t(
         newTaskTool({

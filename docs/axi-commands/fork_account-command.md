@@ -16,5 +16,6 @@
 - A program of the crew is refused every job.
 - With Set up accounts off, `add`, `edit`, `test`, `remove` and `answer` are refused before anything is sent; `list`, `show`, `providers`, `wait` and `cancel` still answer.
 - An account on another computer is listed and shown, and changed in Settings, under that computer's tab.
+- A computer that is out of reach is named under the list, with how old what it said of its accounts is.
 
 `src/core/axi/fork_accountCommands.integration.test.ts` runs the real launcher for each of these but the terminal's hidden echo and the relay.

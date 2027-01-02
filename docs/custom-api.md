@@ -269,7 +269,15 @@ An address on this computer gets one check at a time (`customChecksAtOnce`): a s
 The owner keeps the models whose check is in flight per draft, so a draft takes several checks at once, refuses a second check of a model already checking, and refuses Save while any check runs.
 Each check keeps its own time: 60 seconds for each reasoning level it tests and 60 for the picture request, within its own whole bound ("Setup, models and selection").
 
-- Save still goes past a model's own failure and stops every check at an address or key failure, and the gate's fresh check stops at its first failure: once a stopping failure is final no check starts, the checks in flight finish and report, and Save shows the first stopping failure.
+- Save still goes past a model's own failure and stops every check at an address or key failure,
+  or the server's own (`customCheckStops`,
+  `src/shared/fork_customCheckStops.ts`,
+  which `infinitary-axi account` reads too;
+  fork),
+  and the gate's fresh check stops at its first failure:
+  once a stopping failure is final no check starts,
+  the checks in flight finish and report,
+  and Save shows the first stopping failure.
 - A refusal for rate limits (429) drops the rest of the run to one check at a time, waits as its Retry-After says once the checks in flight end, at most 60 seconds and 60 when it names none or cannot be read, then tries that model once more; a second refusal is that model's result.
 - A model whose check ran past its time limit while another check was in flight is tried once more alone, after the other models, before it is reported too slow.
 - A line still waiting for its second try when a stopping failure ends the run goes back to how it was before Save.

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "account-command-small-fixes",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "A connected program can add a server that needs a key, with no key file made by hand",
+      "body": "When a program you connected adds a custom connection and the server needs a key, Infinitary now asks you for the key on a card of its own, and asks again before the key goes to that server. The infinitary-axi account command also says which of your other computers are out of reach, and names what an edit set before a later part of it was refused. Two sign-ins to one provider at the same moment no longer take each other's key, and a connection's checks stop at a server failure, as Save in Settings does.",
+      "noPicture": "The work changes what a terminal command and a connected program's tool answer; the cards are the ones Secrets already shows.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

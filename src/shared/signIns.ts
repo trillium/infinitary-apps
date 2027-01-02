@@ -40,7 +40,10 @@ import {
   forgeServerViewSchema,
   forgeSignInStateSchema,
 } from "./forges";
-import { githubCliProofRequestSchema, githubCliProofResultSchema } from "./githubCliPreference";
+import {
+  githubCliProofRequestSchema,
+  githubCliProofResultSchema,
+} from "./fork_githubCliPreference";
 import * as m from "./i18n/messages.generated.ts";
 import { modelCheckSchema } from "./modelCheck";
 import { listedIds } from "./modelListing";
@@ -447,7 +450,7 @@ export const signInOrders = {
   /**
    * Proves GitHub CLI there, then replaces that computer's github.com
    * sign-in with it and deletes the app's own saved token
-   * (`github-cli-preferred.md`, `src/core/forge/preferGitHubCli.ts`). The
+   * (`github-cli-preferred.md`, `src/core/forge/fork_preferGitHubCli.ts`). The
    * answer names the check that kept the sign-in, never a token.
    */
   "inf:sign-ins:forge-prefer-cli": {

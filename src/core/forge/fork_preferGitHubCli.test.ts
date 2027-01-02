@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { PreferGitHubCli, switchToGitHubCli } from "./fork_preferGitHubCli";
 import type { GitHubCli, GitHubCliToken } from "./githubCli";
-import { PreferGitHubCli, switchToGitHubCli } from "./preferGitHubCli";
 import {
   type ForgeSignInProvider,
   ForgeSignInStore,

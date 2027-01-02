@@ -783,7 +783,11 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
   GitHub CLI holding no sign-in, or the host's 401, is `needs_reauth`; a program gone from its path is `unknown`; one that could not be asked is `unavailable`.
   Only the person signs GitHub CLI in again, so the row reads "Sign in to GitHub CLI again, then Check now." with a Check now button, and the host card names GitHub CLI and opens Integrations without starting a code (`forgeCliRefusedText`).
 - **Its row** reads "GitHub · octo" over "clones and pushes · through GitHub CLI · 2 actions"; "Sign out and remove" deletes the app's file only, and GitHub CLI stays signed in for the person's own use.
-- **The owner's earlier verdict**, "ignore any GitHub sign-in already on the Mac", stays the default only while "Use GitHub CLI for GitHub" is off (below): GitHub CLI is then asked only for a host whose sign-in the person chose to make through it (`tests/e2e/forge-seam.spec.ts` runs on a launch whose search path holds no GitHub CLI, so the seam holds there whatever the setting).
+- **The owner's earlier verdict**,
+  "ignore any GitHub sign-in already on the Mac",
+  stays the default only while "Use GitHub CLI for GitHub" is off (below):
+  GitHub CLI is then asked only for a host whose sign-in the person chose to make through it (`tests/e2e/forge-seam.spec.ts` runs on a launch whose search path holds no GitHub CLI,
+  so the seam holds there whatever the setting).
 - **On a computer that runs work**: its own GitHub row offers the same line, and that computer asks its own GitHub CLI ("A computer's own sign-in" below).
 - **Not yet**: the row does not say which of the app's three scopes GitHub CLI's sign-in lacks.
 
@@ -850,23 +854,70 @@ A GitHub organization can limit which apps open its projects, or ask for its own
 
 ### Use GitHub CLI for GitHub
 
-The setting `use-github-cli` (`SettingsStore.getUseGitHubCli`, on unless stored false; `inf:settings:github-cli:get/set`, contract change `github-cli-preferred`) makes the home and every work computer sign in to github.com through that computer's own GitHub CLI, so the app makes no further GitHub tokens.
-The captain's words (FORK-1493): "I want this done in a way where we can confirm that the command line is already authenticated on the computers, so each computer will drop its integration if the command line works".
-It is fork-owned: `src/core/forge/preferGitHubCli.ts` (`PreferGitHubCli`, `switchToGitHubCli`), `startPreferGitHubCli.ts`, `src/shared/githubCliPreference.ts`, with small hooks in `services.ts`, `homeDevices.ts` (`hearSignIns`), `helper/forges.ts` (`preferCli`), `helper/signIns.ts` and `hostCardStack.ts` (`cliFirst`).
+The setting `use-github-cli` (`SettingsStore.getUseGitHubCli`,
+on unless stored false;
+`inf:settings:github-cli:get/set`,
+contract change `github-cli-preferred`) makes the home and every work computer sign in to github.com through that computer's own GitHub CLI,
+so the app makes no further GitHub tokens.
+The captain's words (FORK-1493):
+"I want this done in a way where we can confirm that the command line is already authenticated on the computers,
+so each computer will drop its integration if the command line works".
+It is fork-owned:
+`src/core/forge/fork_preferGitHubCli.ts` (`PreferGitHubCli`,
+`switchToGitHubCli`),
+`fork_startPreferGitHubCli.ts`,
+`src/shared/fork_githubCliPreference.ts`,
+with small hooks in `services.ts`,
+`homeDevices.ts` (`hearSignIns`),
+`helper/forges.ts` (`preferCli`),
+`helper/signIns.ts` and `hostCardStack.ts` (`cliFirst`).
 
 - **When it runs**: at start (after 15 seconds), when a computer reports its sign-ins, and when the setting turns on.
   Turning it off stops choosing GitHub CLI and changes no row.
-- **Prove first, then drop**, on the computer whose sign-in it is, so no token crosses: the home runs it directly, another computer gets the order `inf:sign-ins:forge-prefer-cli` (host, the row's login, up to eight github.com repositories it works on) and answers with a typed result.
-  The checks, each a typed `GitHubCliCheck`: GitHub CLI found (`gh-missing`), signed in (`gh-signed-out`), answered by GitHub (`gh-unreachable`), the same login as the row (`other-account`), scopes repo, workflow and read:org (`missing-access`; write:org or admin:org covers read:org), a repository to try (`no-repository`), readable (`cannot-read`) and push permission (`no-push`).
+- **Prove first,
+  then drop**,
+  on the computer whose sign-in it is,
+  so no token crosses:
+  the home runs it directly,
+  another computer gets the order `inf:sign-ins:forge-prefer-cli` (host,
+  the row's login,
+  up to eight github.com repositories it works on) and answers with a typed result.
+  The checks,
+  each a typed `GitHubCliCheck`:
+  GitHub CLI found (`gh-missing`),
+  signed in (`gh-signed-out`),
+  answered by GitHub (`gh-unreachable`),
+  the same login as the row (`other-account`),
+  scopes repo,
+  workflow and read:org (`missing-access`;
+  write:org or admin:org covers read:org),
+  a repository to try (`no-repository`),
+  readable (`cannot-read`) and push permission (`no-push`).
   Only then `ForgeSignIns.signInWithCli` replaces the row in place, never signing out first; a refused sign-in is repaired the same way.
-  A sign-in already through GitHub CLI passes the same checks with no replacement, so a restart shows the pass again and GitHub's refusal of GitHub CLI's token is found; it is proved again at most once an hour by a report.
+  A sign-in already through GitHub CLI passes the same checks with no replacement,
+  so a restart shows the pass again and GitHub's refusal of GitHub CLI's token is found;
+  it is proved again at most once an hour by a report.
   The saved token is deleted by that call and confirmed gone (`ForgeSignIns.savedTokenGone`); a token that remains is `token-remains` and the row stays under retry.
 - **A failed check** keeps the present sign-in, logs why without any token, and retries after 1, 5, 15, 30 and 60 minutes (`GITHUB_CLI_RETRY_MS`).
 - **Its row**: Settings -> Integrations shows the switch above the home group and, under each github.com row, "GitHub CLI passed at <date and time>" or "Kept the present sign-in: ..."
-  (`inf:forges:cli-preference`, read once for all rows). Each pass and each kept sign-in is also a dated line in the code host's health log.
-- **The card**: `HostCardStack.addForgeSignInCard` first runs `cliFirst`; a card is raised only when GitHub CLI did not sign in, and with GitHub CLI signed out it adds the `gh auth login` paragraph, naming the computer, and still offers the code; while that card waits, the computer is tried again at each retry wait, so `gh auth login` is picked up. A sign-in already through GitHub CLI that GitHub refused raises the card as it does with the setting off.
+  (`inf:forges:cli-preference`, read once for all rows).
+  Each pass and each kept sign-in is also a dated line in the code host's health log.
+- **The card**:
+  `HostCardStack.addForgeSignInCard` first runs `cliFirst`;
+  a card is raised only when GitHub CLI did not sign in,
+  and with GitHub CLI signed out it adds the `gh auth login` paragraph,
+  naming the computer,
+  and still offers the code;
+  while that card waits,
+  the computer is tried again at each retry wait,
+  so `gh auth login` is picked up.
+  A sign-in already through GitHub CLI that GitHub refused raises the card as it does with the setting off.
 - GitHub Enterprise, GitLab, Bitbucket, the approval rules on GitHub writes and the integration row are unchanged.
-- `src/core/forge/preferGitHubCli.test.ts` proves it with a scripted GitHub CLI; `tests/e2e/forge-seam.spec.ts` runs at the setting's default, on, and passes because `tests/e2e/launch.ts` hides GitHub CLI; it asserts the seam only for a launch with no GitHub CLI.
+- `src/core/forge/fork_preferGitHubCli.test.ts` proves it with a scripted GitHub CLI;
+  `tests/e2e/forge-seam.spec.ts` runs at the setting's default,
+  on,
+  and passes because `tests/e2e/launch.ts` hides GitHub CLI;
+  it asserts the seam only for a launch with no GitHub CLI.
 
 ## GitLab sign-in and projects
 

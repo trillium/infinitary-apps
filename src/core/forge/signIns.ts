@@ -936,7 +936,7 @@ export class ForgeSignIns {
     return this.options.store.readable(host)?.way;
   }
 
-  /** Who a host says a token is, without keeping it: GitHub CLI's proof before a sign-in is replaced (`preferGitHubCli.ts`). */
+  /** Who a host says a token is, without keeping it: GitHub CLI's proof before a sign-in is replaced (`fork_preferGitHubCli.ts`). */
   whoIs(host: string, token: string): Promise<ForgeWhoAmI> | undefined {
     const provider = this.provider(host);
     return provider ? whoAmI(provider, token) : undefined;
@@ -1312,7 +1312,7 @@ export class ForgeSignIns {
     this.write(`${isoOf(this.now())} ${host} sign-in ${from} -> ${to} (${answer})`);
   }
 
-  /** One dated line of the health log from the fork's GitHub CLI preference (`preferGitHubCli.ts`). */
+  /** One dated line of the health log from the fork's GitHub CLI preference (`fork_preferGitHubCli.ts`). */
   noteHealth(host: string, line: string): void {
     this.write(`${isoOf(this.now())} ${host} ${line}`);
   }

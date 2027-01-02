@@ -67,7 +67,7 @@ import type { CloudSandboxes } from "./environments/cloudSandboxes";
 import type { CardFileReads } from "./files/cardFileReads";
 import type { FirstRunService } from "./firstRun";
 import type { ForgeSignIns } from "./forge";
-import type { PreferGitHubCli } from "./forge/preferGitHubCli";
+import type { PreferGitHubCli } from "./forge/fork_preferGitHubCli";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { HomeImages } from "./image/homeImages";

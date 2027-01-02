@@ -8,7 +8,7 @@ import {
   githubCliProofResultSchema,
   githubCliRetryAfter,
   missingGitHubCliScopes,
-} from "@shared/githubCliPreference";
+} from "@shared/fork_githubCliPreference";
 import type { GitHubCli } from "./githubCli";
 import type { ForgeSignIns } from "./signIns";
 

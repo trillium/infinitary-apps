@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: this change's commit
 - Upstream change: none
-- Present in the tree: `src/core/forge/preferGitHubCli.ts` `src/core/forge/startPreferGitHubCli.ts` `src/shared/githubCliPreference.ts` `src/core/forge/githubCli.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
+- Present in the tree: `src/core/forge/fork_preferGitHubCli.ts` `src/core/forge/fork_startPreferGitHubCli.ts` `src/shared/fork_githubCliPreference.ts` `src/core/forge/githubCli.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
 
 ## What
 
@@ -15,7 +15,7 @@ The captain no longer preferred the GitHub integration after finding its device 
 
 ## Where it lives
 
-src/core/forge (preferGitHubCli, startPreferGitHubCli, signIns `whoIs` `savedTokenOf` `savedTokenGone`), src/shared/githubCliPreference.ts, src/core/helper (forges `preferCli`, signIns), src/core/devices/homeDevices.ts (`hearSignIns`), src/core/orchestrator (hostCardStack `cliFirst`, hostCards `askGh`), src/core/storage/settingsStore.ts, src/shared/wordsActions.ts, src/shared/settingsPlaces.ts, src/renderer/src/settings (GitHubCliPreference, IntegrationsTab, DeviceForgeRows), docs/forge.md, docs-site integrations page
+src/core/forge (preferGitHubCli, startPreferGitHubCli, signIns `whoIs` `savedTokenOf` `savedTokenGone`), src/shared/fork_githubCliPreference.ts, src/core/helper (forges `preferCli`, signIns), src/core/devices/homeDevices.ts (`hearSignIns`), src/core/orchestrator (hostCardStack `cliFirst`, hostCards `askGh`), src/core/storage/settingsStore.ts, src/shared/wordsActions.ts, src/shared/settingsPlaces.ts, src/renderer/src/settings (GitHubCliPreference, IntegrationsTab, DeviceForgeRows), docs/forge.md, docs-site integrations page
 
 ## Checked against upstream
 

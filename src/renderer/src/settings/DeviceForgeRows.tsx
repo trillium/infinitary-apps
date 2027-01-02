@@ -8,7 +8,7 @@ import {
   type ForgeServerView,
   forgeCliProblemText,
 } from "@shared/forges";
-import type { GitHubCliPreferenceView } from "@shared/githubCliPreference";
+import type { GitHubCliPreferenceView } from "@shared/fork_githubCliPreference";
 import * as m from "@shared/i18n/messages.generated";
 import type { ComputerForges, DeviceSignInFlow, DeviceSignIns } from "@shared/signIns";
 import {
@@ -33,8 +33,8 @@ import { DEVICE_FORGE_WORDS } from "./deviceForgeWords";
 import { ForgeBrowserAside } from "./ForgeBrowserAside";
 import { forgeChipRank, forgeRowView, HostChip, KeyAside, type KeyForm } from "./ForgeSection";
 import { landOnForge } from "./forgeLanding";
+import { GitHubCliProofLine } from "./fork_GitHubCliPreference";
 import { GitHubCliLine } from "./GitHubCliLine";
-import { GitHubCliProofLine } from "./GitHubCliPreference";
 import { onDevice, useDeviceSignInsSave } from "./useDeviceSignIns";
 
 /**

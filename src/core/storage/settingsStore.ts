@@ -1969,7 +1969,7 @@ export class SettingsStore {
     else this.set("hold-during-condense", false);
   }
 
-  /** Whether each computer's github.com sign-in goes through its own GitHub CLI (`preferGitHubCli.ts`): default on. */
+  /** Whether each computer's github.com sign-in goes through its own GitHub CLI (`fork_preferGitHubCli.ts`): default on. */
   getUseGitHubCli(): boolean {
     return this.get("use-github-cli") !== false;
   }

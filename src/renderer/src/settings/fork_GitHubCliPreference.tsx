@@ -2,7 +2,7 @@ import type {
   GitHubCliCheck,
   GitHubCliPreferenceView,
   GitHubCliRow,
-} from "@shared/githubCliPreference";
+} from "@shared/fork_githubCliPreference";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";

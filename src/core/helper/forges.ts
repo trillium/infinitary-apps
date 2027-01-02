@@ -10,7 +10,7 @@ import {
   type ForgeSignInFlow,
   forgeStartProblemText,
 } from "@shared/forges";
-import type { GitHubCliProofRequest, GitHubCliProofResult } from "@shared/githubCliPreference";
+import type { GitHubCliProofRequest, GitHubCliProofResult } from "@shared/fork_githubCliPreference";
 import type { ComputerForges, SignInStep } from "@shared/signIns";
 import { computerForgesOf } from "../computers/signInsReport";
 import {
@@ -28,9 +28,9 @@ import {
   githubApiBaseUrl,
   githubCliFor,
 } from "../forge";
+import { switchToGitHubCli } from "../forge/fork_preferGitHubCli";
 import type { GitSignInSource } from "../forge/gitEndpoint/openGitRoute";
 import { ProjectBlocks } from "../forge/projectBlocks";
-import { switchToGitHubCli } from "../forge/preferGitHubCli";
 import type { ForgeSignInValues } from "../forge/signInValues";
 
 /**

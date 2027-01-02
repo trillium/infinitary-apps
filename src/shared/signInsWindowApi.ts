@@ -26,7 +26,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
-import type { GitHubCliPreferenceView } from "./githubCliPreference";
+import type { GitHubCliPreferenceView } from "./fork_githubCliPreference";
 import type {
   IntegrationAddHow,
   IntegrationConfigure,

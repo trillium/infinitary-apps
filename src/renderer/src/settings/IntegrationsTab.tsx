@@ -85,7 +85,7 @@ import {
   GitHubCliPreferenceRow,
   GitHubCliProofLine,
   useGitHubCliPreference,
-} from "./GitHubCliPreference";
+} from "./fork_GitHubCliPreference";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
 import {
   GOOGLE_ADD,

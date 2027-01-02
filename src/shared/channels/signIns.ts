@@ -44,9 +44,9 @@ import {
   forgeSignInFlowSchema,
   forgesViewSchema,
 } from "../forges";
+import { githubCliPreferenceViewSchema } from "../fork_githubCliPreference";
 import { connectorMovesSchema } from "../fork_screenMoves";
 import { integrationActionNameSchema } from "../integrationActionName";
-import { githubCliPreferenceViewSchema } from "../githubCliPreference";
 import {
   commandCrewSchema,
   integrationAddHowSchema,

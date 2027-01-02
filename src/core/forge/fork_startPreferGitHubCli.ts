@@ -1,10 +1,10 @@
-import type { GitHubCliProofRequest } from "@shared/githubCliPreference";
+import type { GitHubCliProofRequest } from "@shared/fork_githubCliPreference";
 import type { ComputerSignIns } from "@shared/signIns";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { WorkDevices } from "../placed/workDevices";
+import { PreferGitHubCli, type TriedFirst } from "./fork_preferGitHubCli";
 import { githubCliFor } from "./githubCli";
 import { type ForgeRepo, forgeLocationOf, githubApiBaseUrl } from "./index";
-import { PreferGitHubCli, type TriedFirst } from "./preferGitHubCli";
 import type { ForgeSignIns } from "./signIns";
 
 /** A computer that proves GitHub CLI and replaces its sign-in on the home's order (`github-cli-preferred.md`). */
@@ -19,7 +19,7 @@ const REPOS_SENT = 8;
 const START_AFTER_MS = 15_000;
 
 /**
- * The home's wiring of "Use GitHub CLI for GitHub" (`preferGitHubCli.ts`):
+ * The home's wiring of "Use GitHub CLI for GitHub" (`fork_preferGitHubCli.ts`):
  * the home's own sign-in and each computer that runs work, over the same
  * `ForgeSignIns` and `DeviceSignIns` the Settings rows use. It listens to each
  * computer's report of its sign-ins and guards the "Sign in to GitHub" card,

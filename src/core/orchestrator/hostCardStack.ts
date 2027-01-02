@@ -1,5 +1,5 @@
 import type { Card } from "@shared/cards";
-import type { TriedFirst } from "../forge/preferGitHubCli";
+import type { TriedFirst } from "../forge/fork_preferGitHubCli";
 import type { CardServiceHost } from "./cardStackTypes";
 import { isWaitingSignInCard } from "./forgeSignInWaits";
 import {

@@ -64,6 +64,28 @@ export class CardCommandsHome {
     );
   }
 
+  /**
+   * What a view's step card is written from besides the card's own text: the
+   * switch and, while it is on, each computer's name, connection, build and
+   * terminal. A view sent only changed cards is sent the whole list when this
+   * differs from what its last card push was written from
+   * (docs/connection.md, "Changed cards").
+   */
+  drawnFrom(): string {
+    if (!this.on()) return "";
+    return JSON.stringify(
+      this.deps
+        .computers()
+        .map(({ id, name, connected, current }) => [
+          id,
+          name,
+          connected,
+          current,
+          this.terminal(id),
+        ]),
+    );
+  }
+
   async view(): Promise<CardCommandsView> {
     const computers = await Promise.all(
       this.deps.computers().map(async (computer) => {
@@ -135,4 +157,8 @@ export function setCardCommandsHome(next: CardCommandsHome | undefined): void {
 /** The running home's card commands, or undefined before it starts (tests with no terminal steps). */
 export function cardCommandsHome(): CardCommandsHome | undefined {
   return home;
+}
+/** `CardCommandsHome.drawnFrom` of the running home; undefined before it starts. */
+export function cardCommandsDrawnFrom(): string | undefined {
+  return home?.drawnFrom();
 }

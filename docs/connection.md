@@ -238,6 +238,15 @@ A device is sent the whole list instead:
 - as its connection's first card push, a replayed one included;
 - in every replay, since the journal keeps card lists whole;
 - when the card push before this one never went to it, or named the computer otherwise on a phone;
+- when the list holds a step that runs in a terminal and its Run on button and at-once line would be written from other card commands than in the push before:
+  the switch,
+  or a computer's name,
+  connection,
+  build or terminal (`CardCommandsHome.drawnFrom`,
+  `src/core/terminalStep/fork_cardCommandsHome.ts`;
+  docs/required-actions.md,
+  "Run on a computer from any window").
+  Those words are written for each view after the comparison, so a step whose own text stands is among no changed cards;
 - when what waits for it in the outbox with this change would weigh as much as the whole list, which replaces all of that ("Pacing and liveness");
 - when it does not list the change.
 

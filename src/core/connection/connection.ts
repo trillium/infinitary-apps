@@ -63,7 +63,7 @@ import { createKeyIdentity } from "../devices/identity";
 import type { CoreActor } from "../dispatcher";
 import type { LoopbackEnds } from "../placed/loopbackCaller";
 import { LocalYesRefusal } from "../policy/localYes";
-import { cardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
+import { cardCommandsDrawnFrom, cardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 import { isLoopback, listenAddresses, listenOn } from "./addresses";
 import { callLiveAbout } from "./callFrames";
 import { CARD_DRAFTS_CHANGE, cardPushFor, SCREENS_CHANGE } from "./cardCompatibility";
@@ -94,6 +94,7 @@ import {
   DEFAULT_JOURNAL_LIMITS,
   EventJournal,
   type JournalEntry,
+  type RecordedPush,
   type ReplayEntry,
   replacedFrame,
   replayBytes,
@@ -111,6 +112,7 @@ import { readBody } from "./requestBody";
 import { draftFor } from "./reviewModelDraftCompatibility";
 import {
   CARD_COMMANDS_ANYWHERE,
+  carriesTerminalStep,
   TERMINAL_STEP,
   type TerminalStepReads,
   terminalStepFrames,
@@ -608,21 +610,27 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     /**
      * The changed cards alone, for a view that reads them and was sent the
      * card push they change; undefined where it gets the whole list: its
-     * first card push, one written under another name of this computer, or
-     * one that would leave more waiting than the whole list, which replaces
-     * every card push still waiting.
+     * first card push, one written under another name of this computer, one
+     * whose terminal steps are drawn from other card commands than its last,
+     * or one that would leave more waiting than the whole list, which
+     * replaces every card push still waiting.
      */
     const changedCardsFor = (
       client: Client,
       change: CardChange,
-      wholeBytes: number,
+      whole: RecordedPush,
       terminalSteps: ReturnType<typeof terminalStepFrames>,
       name: string | undefined,
+      stepsFrom: string | undefined,
     ): string | undefined => {
       const { sentCards } = client;
       if (!listsChange(client.changes, CARDS_DELTA_CHANGE)) return undefined;
       if (sentCards?.seq !== change.baseSeq || (client.phone && sentCards.name !== name))
         return undefined;
+      // Run on <computer> and its at-once line are written per view, after
+      // the comparison that finds the changed cards, so a step whose own text
+      // stands is drawn again only in a whole list.
+      if (sentCards.stepsFrom !== stepsFrom && carriesTerminalStep(whole.frame)) return undefined;
       const text = cardsDeltaFrame(
         change,
         pushFor(client, change.upserts, terminalSteps, name),
@@ -630,7 +638,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       );
       if (text === undefined) return undefined;
       const waiting = client.out.waitingPushes(WHOLE_LISTS.get("inf:cards") ?? new Set());
-      return waiting + Buffer.byteLength(text) < wholeBytes ? text : undefined;
+      return waiting + Buffer.byteLength(text) < whole.bytes ? text : undefined;
     };
     // Never throws into the core's emit. A push that cannot be written would
     // leave every device with a hole it cannot see, so they all start over.
@@ -677,11 +685,12 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           change && terminalStepFrames(change.upserts, { payload: change.cards });
         const encoded = encodedOnce();
         const name = homeName();
+        const stepsFrom = cards && cardCommandsDrawnFrom();
         for (const client of clients) {
           if (!client.welcomed || client.role !== "view") continue;
           const changed =
             change && changedSteps
-              ? changedCardsFor(client, change, entry.bytes, changedSteps, name)
+              ? changedCardsFor(client, change, entry, changedSteps, name, stepsFrom)
               : undefined;
           send(
             client,
@@ -693,7 +702,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             },
             encoded,
           );
-          if (cards) client.sentCards = { seq: entry.seq, name };
+          if (cards) client.sentCards = { seq: entry.seq, name, stepsFrom };
         }
       } catch (error) {
         onProblem(`could not send ${channel}: ${(error as Error).message}`);
@@ -950,7 +959,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             : pushFor(client, entry, terminalStepFrames(entry), name),
           { seq: entry.seq, channel: replaced ? REPLACED_PUSH_CHANNEL : entry.channel, spelling },
         );
-        if (!replaced && entry.channel === "inf:cards") client.sentCards = { seq: entry.seq, name };
+        if (!replaced && entry.channel === "inf:cards")
+          client.sentCards = { seq: entry.seq, name, stepsFrom: cardCommandsDrawnFrom() };
       }
       client.welcomed = true;
       if (client.catchUp && !client.catchUp.waiting) settleCatchUp(client);

@@ -6,14 +6,17 @@ extension ReadOnlySession {
 
     /// Sends a card change and shows it at once. A refusal takes it back with the home's words in `changeNotice` and
     /// runs `restore`; a lost result keeps it shown until a snapshot read after reconnecting settles it. Nothing is
-    /// queued or sent again.
+    /// queued or sent again. `refusalWords` words a refusal in the phone's language where the home's own are English.
     @discardableResult
     public func change(_ kind: PhoneIntent.Kind, _ channel: PhoneCardRequest, _ args: [PhoneJSON],
-                       restore: (@MainActor () -> Void)? = nil) async throws -> PhoneJSON {
+                       restore: (@MainActor () -> Void)? = nil, refusalWords: ((String) -> String)? = nil) async throws -> PhoneJSON {
         let id = begin(kind, restore)
         do {
             let result = try await ask(channel, args)
-            if let refusal = result["refusal"].text { refuse(id, refusal); throw PhoneRequestError(refusal) }
+            if let home = result["refusal"].text {
+                let refusal = refusalWords?(home) ?? home
+                refuse(id, refusal); throw PhoneRequestError(refusal)
+            }
             accept(id)
             if channel == .act { noteUsage(.cardAnswered) }
             return result

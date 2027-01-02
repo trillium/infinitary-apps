@@ -125,13 +125,33 @@ extension PhoneCardPane {
     /// The card's one minus, at the trailing end of its face's head and of its thread's head; Shift-Command-M presses
     /// the one on the side that shows.
     func putAsideButton(_ side: CardSide) -> some View {
-        Button(action: putAside) {
+        let onThisSide = shown && showsBack == (side == .back)
+        let canSnooze = PhoneSnooze.canOpen(homeLists: session.homeSnoozes, past: card.isPast,
+                                            ended: card.value["ended"] != .null, canChange: session.canChange)
+                return Button(action: putAside) {
             Label(card.isPast ? PhoneCardWords.panelLeave : minusLabel, systemImage: "minus")
                 .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
         }
-            .keyboardShortcut(shown && showsBack == (side == .back) ? KeyboardShortcut("m", modifiers: [.command, .shift]) : nil)
+            .keyboardShortcut(onThisSide ? KeyboardShortcut("m", modifiers: [.command, .shift]) : nil)
             .accessibilityHint(rest(card.isPast ? PhoneCardWords.panelLeaveRest : minusRest))
             .accessibilityIdentifier(side == .face ? "put-aside-card" : "thread-put-aside")
+            // A hold opens the time menu; a tap still puts the card aside. Everything below comes after the identifier
+            // so it names the minus alone: a hidden shortcut button or the dialog under it must not answer to it too.
+            // `.disabled` stays last so the hold, the shortcut and the dialog are off while a change on the card is sending.
+            .highPriorityGesture(canSnooze ? LongPressGesture(minimumDuration: PhoneSnooze.holdSeconds).onEnded { _ in snoozeOpen = true } : nil)
+            .background {
+                if canSnooze && onThisSide {
+                    Button("") { snoozeOpen = true }
+                        .keyboardShortcut("s", modifiers: [.command, .shift]).opacity(0).accessibilityHidden(true)
+                        .accessibilityIdentifier("snooze-shortcut")
+                }
+            }
+            .confirmationDialog(PhoneCardWords.snoozeMenu, isPresented: Binding(get: { snoozeOpen && onThisSide }, set: { snoozeOpen = $0 }),
+                                titleVisibility: .visible) {
+                ForEach(PhoneSnooze.offered(now: Date().timeIntervalSince1970 * 1000, zone: .current), id: \.self) { choice in
+                    Button(snoozeTitle(choice)) { snooze(choice) }.accessibilityIdentifier("snooze-\(choice.rawValue)")
+                }
+            }
             .disabled(host.changing || (!card.isPast && !session.canChange))
     }
 
@@ -145,6 +165,14 @@ extension PhoneCardPane {
                     .labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityIdentifier(side == .face ? "card-report" : "thread-report")
+        }
+    }
+
+    func snoozeTitle(_ choice: PhoneSnooze.Choice) -> String {
+        switch choice {
+        case .hour: PhoneCardWords.hour
+        case .tonight: PhoneCardWords.tonight
+        case .tomorrow: PhoneCardWords.tomorrow
         }
     }
 

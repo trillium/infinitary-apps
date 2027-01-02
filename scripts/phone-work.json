@@ -539,6 +539,16 @@
       "launches": 1
     }
   },
+  "cards-snooze": {
+    "iphone": {
+      "reads": 400,
+      "launches": 1
+    },
+    "ipad": {
+      "reads": 400,
+      "launches": 1
+    }
+  },
   "hats": {
     "iphone": {
       "reads": 531,

@@ -1,7 +1,7 @@
 # Snooze a card until a time
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `45b4e654f` `015b479bf` `c9c2a012c`
+- Commits: `45b4e654f` `015b479bf` `c9c2a012c` none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -11,6 +11,8 @@
 ## What
 
 Option-Command-S (`cards.snooze`, Ctrl+Alt+S on Linux and Windows) opens a menu of times over a card's minus: 1 hour, Tonight at 9:00 PM (offered from 4:00 AM until 8:00 PM) and Tomorrow at 8:00 AM; holding or right-clicking the minus opens it too, and 1 to 3 pick. `cards.snooze-hour`, `cards.snooze-tonight` and `cards.snooze-tomorrow` take a time with no menu, and `infinitary-axi card act <id> snooze [--until 1h|tonight|tomorrow|<time>]` does the same from a terminal. A snoozed card is put aside with a return time (`cards.snoozed_until`, `CardService.snooze`): it waits in the list's put-aside group, in command search and in Tasks marked Snoozed until its time, and `releaseSnoozed` brings it back on top as a new card when due, at boot too. A window whose home does not list `card-snooze` offers no Snooze.
+
+The iPhone and iPad app snoozes too: a hold on a card's minus (and its thread's minus) or Shift-Command-S from a hardware keyboard opens the same three times, offered in the phone's time zone from times generated from `src/shared/cardSnooze.ts`; Tasks rows and the record's Cards tab say Snoozed until, and a tap brings the card back. A computer without the channel shows no Snooze. The Android app waits on FORK-1183.
 
 ## Why
 

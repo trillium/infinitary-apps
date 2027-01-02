@@ -77,6 +77,8 @@ struct PhoneCardPane: View {
     /// INF-1524: a settle card's fact strip, drawn read-only beside its choices once the body has split it off.
     @State var factsHost: CardWebHost?
     @State var problem: String?
+    /// The Snooze time menu is open: a hold on the minus or Shift-Command-S opens it.
+    @State var snoozeOpen = false
     /// INF-1919, the captain's pick: the thread lives on the card's back, and the card turns over to show it.
     /// INF-2565: the side, the read count and the face's offer are the stage's, so a revision never turns the card.
     var side: PhoneCardSide { get { desk.side } nonmutating set { desk.side = newValue } }

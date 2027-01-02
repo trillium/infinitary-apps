@@ -129,7 +129,7 @@ import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
-import { phoneShownKey } from "./phoneTaskKeyNames";
+import { phoneShownKey } from "./fork_phoneTaskKeyNames";
 import { tasksRestCommand } from "./phoneTasksRest";
 import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";

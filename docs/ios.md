@@ -1389,15 +1389,22 @@ Panels' column steps its bar aside either way.
 Tab or the down arrow from the row above reaches it, Return or Space flips it, and the up arrow goes back to that row; the down arrow from it goes on to Read cards aloud and Show a pin on each task (`arrowsReachRecordPin`).
 The cards-swipe part drives it by keys and reads the deck's edges with it off,
 and the cards-top-bar part's last step turns it off and reads the bars staying while the long card is read down.
-Under Show a pin on each task, Write task keys with project names is this device's own switch (`PhoneTaskKeyNames`), on by default, saved beside Theme and never sent to the computer, whose own setting stays as it is: on, a card's head and the task record draw a key with its project's name, such as `firstmate-share-14` for `FIS-14`, and a card's head names its project in full on a line under its bar (`docs/task-keys.md`, "On the phone").
-Tab reaches it, and Return or Space turns it.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
-Last of this device's switches,
-under Keep a call going in the background,
+Under Keep a call going in the background,
 Link tasks and cards in messages (`PhoneMessageLinks`,
 `PhoneLastDeviceSwitches`) is saved beside Theme and never sent to the computer.
 It starts on, as the fork ships a feature the captain asked for behind a setting turned on, and the down arrow from the row above reaches it.
 The talk-compose part turns it off and on again and reads the same message each time.
+Last of this device's switches,
+Write task keys with project names (`PhoneTaskKeyNames`) is on by default,
+saved beside Theme and never sent to the computer,
+whose own setting stays as it is.
+On,
+a card's head and the task record draw a key with its project's name,
+such as `firstmate-share-14` for `FIS-14`,
+and a card's head names its project in full on a line under its bar (`docs/task-keys.md`, "On the phone").
+Tab or the down arrow from the row above reaches it, Return or Space turns it, and the up arrow goes back.
+The cards-merge part turns it off and on again and reads the card's key and its project line each time.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.
 `PhoneLookTests` holds the saved choice, and the join-read part chooses Dark on a light simulator, sees it drawn dark before and after a relaunch, and chooses Device again by keyboard.
 It sits on the system's glass and opens at full height, since its sections do not fit half a screen.

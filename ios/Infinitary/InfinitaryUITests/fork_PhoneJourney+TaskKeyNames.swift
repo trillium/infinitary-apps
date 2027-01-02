@@ -23,7 +23,7 @@ extension PhoneJourney {
     }
 
     /// The captain's choice for a long project name the card bar cuts (`raiseLongProjectCard`,
-    /// tests/helpers/phoneTaskKeyNames.ts): on a card about a task of a project named firstmate-share, as in the
+    /// tests/helpers/fork_phoneTaskKeyNames.ts): on a card about a task of a project named firstmate-share, as in the
     /// captain's own picture, the bar keeps the named key, cut where it does not fit, and the head names the project in
     /// full on a line of its own. The task's record then writes the key it waits on with its project's name in its
     /// Waiting on banner, never the short code. Leaves the record open.
@@ -51,6 +51,7 @@ extension PhoneJourney {
     }
 
     private func turnTaskKeyNames(on: Bool) {
+        chromeBackOnPhone(in: app)
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
         showThisPhoneSide()
         let appearance = app.buttons["phone-settings-appearance"]
@@ -58,10 +59,10 @@ extension PhoneJourney {
         tapOnPhone(appearance)
         let toggle = app.switches["phone-task-key-names"].firstMatch
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
-        if !toggle.isHittable { app.swipeUp() }
-        waitForSteadyTarget(toggle)
         XCTAssertEqual(toggle.value as? String, on ? "0" : "1", "The switch starts on and keeps what it was turned to")
-        tapOnPhone(toggle)
+        // The last of the device's switches, on a page taller than the screen.
+        for _ in 0..<12 where toggle.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
+        toggleOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", on ? "1" : "0"), object: toggle, timeout: 10),
                        .completed, app.debugDescription)
         if !on { picture("task-key-names-switch-off") }

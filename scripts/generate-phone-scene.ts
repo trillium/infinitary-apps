@@ -11,7 +11,7 @@ import { BATCH_GATE } from "../src/shared/batchGate.ts";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import type { PanelFoundTask, PanelTaskAsks, PanelTaskBoard, PanelTaskRow } from "../src/shared/personal/contracts.ts";
 import { ANDROID_APP_FIXTURES, ANDROID_ASSETS, ANDROID_KIT_FIXTURES, keepGenerated } from "./phone-android.ts";
-import { taskKeyNameReadings } from "./phone-task-key-names-readings.ts";
+import { taskKeyNameReadings } from "./fork_phone-task-key-names-readings.ts";
 
 /**
  * Where the Android app keeps each file (docs/android-build.md, "Generated files"): the scene's data the app draws

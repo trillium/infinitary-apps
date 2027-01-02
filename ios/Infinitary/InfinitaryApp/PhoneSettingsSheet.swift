@@ -608,8 +608,7 @@ struct PhoneSettingsSheet: View {
             if appearance.pencilSeen { pencilTop(appearance) }
             cardsRoom(appearance)
             readCardsAloudRow
-            PhoneLastDeviceSwitches(device: label, pin: $recordPinFocused)
-            PhoneTaskKeyNamesRow(appearance: appearance)
+            PhoneLastDeviceSwitches(device: label, appearance: appearance, pin: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }
         .arrowsReachRecordPin(from: $roomFocused, read: $readFocused, pin: $recordPinFocused)

@@ -15,18 +15,10 @@ public struct PhoneProjectNames: Equatable, Sendable {
     /// Each project's short key by its name's part, in lowercase.
     let keys: [String: String]
 
-    /// A project is left out when its name's part is empty, another project's too, or another project's short key: a part
-    /// that could mean two projects would open the wrong task.
+    /// A project is left out where a card draws its key as stored (`PhoneTaskKeyNames.parts`): a part that could mean two
+    /// projects would open the wrong task.
     public init(_ projects: [(key: String, name: String)]) {
-        let parts = projects.map { (key: $0.key, part: Self.part($0.name)) }
-        keys = parts.reduce(into: [:]) { keys, project in
-            let clash = parts.contains { $0.key != project.key && ($0.part == project.part || $0.key.lowercased() == project.part) }
-            if !project.part.isEmpty, !clash { keys[project.part] = project.key }
-        }
-    }
-
-    private static func part(_ name: String) -> String {
-        name.split(whereSeparator: \.isWhitespace).joined(separator: "-").lowercased()
+        keys = Dictionary(uniqueKeysWithValues: PhoneTaskKeyNames.parts(projects).map { (key: $1, value: $0) })
     }
 }
 
@@ -48,7 +40,7 @@ extension PhoneLinkedWords {
         let named = expression.matches(in: text, range: all).compactMap { match -> (range: NSRange, key: String)? in
             let word = whole.substring(with: match.range)
             guard let dash = word.lastIndex(where: { "-–".contains($0) }), let number = Int(word[word.index(after: dash)...]),
-                  let key = names.keys[word[..<dash].lowercased()] else { return nil }
+                  let key = names.keys[PhoneTaskKeyNames.lowercase(String(word[..<dash]))] else { return nil }
             return (match.range, "\(key)-\(number)")
         }
         return (stored + named).sorted { $0.range.location < $1.range.location }

@@ -18,7 +18,7 @@ The captain tells tasks of several projects apart at a glance.
 
 ## Where it lives
 
-src/shared/taskKeys.ts, src/renderer/src/settings/AppearanceTab.tsx, src/core/storage/projectKeyNames.ts, src/renderer/src/app/taskKeyNames.ts, src/renderer/src/design/panel/TaskKey.tsx, src/renderer/src/cards/TaskKey.tsx, docs/task-keys.md, tests/e2e/hatsOff.ts, scripts/phone-task-key-names-readings.ts, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTaskKeyNames.swift, ios/Infinitary/InfinitaryApp/PhoneTaskKeyNamesRow.swift, android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneTaskKeyNames.kt, android/app/src/main/kotlin/com/getinfinitary/app/TaskKeyNames.kt, tests/helpers/phoneTaskKeyNames.ts
+src/shared/taskKeys.ts, src/renderer/src/settings/AppearanceTab.tsx, src/core/storage/projectKeyNames.ts, src/renderer/src/app/taskKeyNames.ts, src/renderer/src/design/panel/TaskKey.tsx, src/renderer/src/cards/TaskKey.tsx, docs/task-keys.md, tests/e2e/hatsOff.ts, scripts/fork_phone-task-key-names-readings.ts, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneTaskKeyNames.swift, ios/Infinitary/InfinitaryApp/fork_PhoneDrawnTaskKeys.swift, android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneTaskKeyNames.kt, android/app/src/main/kotlin/com/getinfinitary/app/TaskKeyNames.kt, tests/helpers/fork_phoneTaskKeyNames.ts
 
 ## Checked against upstream
 
@@ -32,7 +32,7 @@ On Appearance, this switch and upstream's Show views side by side on wide window
 Keep that order in AppearanceTab.tsx and in the Appearance list of docs-site's settings page in every language when upstream changes any of them.
 
 Being on by default is the fork's own choice: a missing `taskKeyNames` reads on (`appearance.ts`, `settingValues.ts`, `homeNotifier.ts`), `SettingsStore.setAppearance` writes the row either way, and `launchApp` saves it off for journeys (`seedTaskKeyNamesOff`). If upstream takes the switch off by default, keep the fork's default.
-On the phones, the rows in upstream files are one line each in PhoneSettingsSheet.swift, PhoneCards.swift, PhoneAppearance.swift, PhoneHomeReadings.swift, ReadOnlySession.swift, SettingsSheet.kt, HomeScreen.kt, PhoneAppearance.kt and PhoneLook.kt, a few in CardBar.kt and in the record's head and Waiting on banner of PhoneTaskRecord.swift and TaskRecord.kt; the rest lives in the fork's own files above.
+On the phones, the rows in upstream files are one or two lines each in PhoneSettingsSheet.swift, PhoneCardHead.swift, PhoneCardPane.swift, PhoneAppearance.swift, PhoneHomeReadings.swift, ReadOnlySession.swift, SettingsSheet.kt, HomeScreen.kt, CardPageParts.kt, PhoneAppearance.kt and PhoneLook.kt, a few in CardBar.kt and in the record's head and Waiting on banner of PhoneTaskRecord.swift and TaskRecord.kt; the rest lives in the fork's own files above.
 The journeys' upstream files read the named key with one or two lines each: `runEnv` in tests/e2e/commandRun.ts seeds the switch off, tests/helpers/phoneScene.ts gives the record's Waits on its drawn keys, and phoneCrewCards.ts registers the long-name card.
 
 A project's name and number is read as a stored key by `storedKeyNamedIn` in src/core/storage/projectKeyNames.ts, which `TaskStore.byKey` calls: upstream's size check refuses a change that grows a code file past 1,800 lines, and src/core/storage/taskRecords.ts reached it after the merge of upstream's v0.8.20.

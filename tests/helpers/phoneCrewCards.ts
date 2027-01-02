@@ -18,7 +18,7 @@ import { raiseNewVersionCard } from "./phoneNewVersion";
 import { revisingCardCommand } from "./phoneRevisingCard";
 import { phoneSwipeCommand } from "./phoneSwipeFixture";
 import { raiseTaskFiles } from "./phoneTaskFiles";
-import { raiseLongProjectCard } from "./phoneTaskKeyNames";
+import { raiseLongProjectCard } from "./fork_phoneTaskKeyNames";
 import { seedDelivery } from "./taskDelivery";
 
 /** Puts every card away, so a part's own card is the only one the phone shows. */

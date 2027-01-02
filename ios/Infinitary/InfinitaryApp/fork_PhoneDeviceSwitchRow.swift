@@ -2,12 +2,14 @@ import InfinitaryKit
 import SwiftUI
 
 /// The last of this device's switches under Settings → Appearance: Show a pin on each task, Keep a call going in the
-/// background, then Link tasks and cards in messages, with the arrows between them.
+/// background, Link tasks and cards in messages, then Write task keys with project names, with the arrows between them.
 struct PhoneLastDeviceSwitches: View {
     let device: String
+    @Bindable var appearance: PhoneAppearance
     let pin: FocusState<Bool>.Binding
     @FocusState private var call: Bool
     @FocusState private var links: Bool
+    @FocusState private var names: Bool
 
     var body: some View {
         PhoneRecordPinRow(device: device, focused: pin)
@@ -15,6 +17,9 @@ struct PhoneLastDeviceSwitches: View {
         PhoneBackgroundCallRow(device: device, focused: $call, above: pin)
             .onKeyPress(.downArrow) { links = true; return .handled }
         PhoneMessageLinksRow(device: device, focused: $links, above: $call)
+            .onKeyPress(.downArrow) { names = true; return .handled }
+        PhoneDeviceSwitchRow(title: PhoneMessages.settingsAppearanceTaskKeyNames(), scope: PhoneMessages.settingsAppearanceTaskKeyNamesDescription(),
+                             place: "phone-task-key-names", on: $appearance.taskKeyNames, focused: $names, above: $links)
     }
 }
 

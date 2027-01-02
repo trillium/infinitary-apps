@@ -88,10 +88,8 @@ public enum PhoneTaskKeyNames {
         return out + text[last...]
     }
 
-    /// `TASK_KEY_IN_TEXT` (`src/shared/taskKeys.ts`); its classes are ASCII, so both regular expressions read the same
-    /// UTF-16 text alike.
-    private static let keyInText = try! NSRegularExpression(
-        pattern: "(?<![A-Za-z0-9_-])[A-Z0-9]{2,4}-[0-9]{1,9}(?![A-Za-z0-9_-])")
+    /// The pattern's classes are ASCII, so this reads UTF-16 text as the computer's regular expression does.
+    private static let keyInText = try! NSRegularExpression(pattern: PhoneTaskKeyRule.pattern)
 
     /// The computer's `nameToPart`: trimmed, each run of spaces one hyphen, in lowercase.
     public static func part(of name: String) -> String {

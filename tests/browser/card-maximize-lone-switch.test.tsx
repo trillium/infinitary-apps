@@ -3,7 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import { MAXIMIZE_LABEL, RESTORE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
-import { intersects, type Rect, windowBox, within } from "./layout";
+import { type Rect, windowBox, within } from "./layout";
 import { answerStack, inShown, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
@@ -21,7 +21,7 @@ const TITLE = "Plan: move the billing reports to the new store";
 const boxOf = (element: Element): Rect => element.getBoundingClientRect().toJSON();
 const viewSwitch = () => document.querySelector("[data-card-view-switch]");
 
-test("a maximized lone card keeps the view switch whole in the window, under the card", async () => {
+test("a maximized lone card keeps the view switch whole in the window, in the card's foot band", async () => {
   const home = subscribed(await seededHome({ title: TITLE }));
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
@@ -46,6 +46,6 @@ test("a maximized lone card keeps the view switch whole in the window, under the
   const switchBox = boxOf(shown);
   const surface = boxOf(inShown("[data-card-surface]"));
   expect(within(switchBox, windowBox())).toEqual([]);
-  expect(intersects(switchBox, surface)).toBe(false);
-  expect(switchBox.y).toBeGreaterThanOrEqual(surface.y + surface.height);
+  // The switch stands in the card's own bottom band (fork_zenFill.css), so the card takes the window's whole height.
+  expect(within(switchBox, surface)).toEqual([]);
 });

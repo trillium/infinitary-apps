@@ -159,10 +159,16 @@ function awayHeight(entry: HTMLElement, body: HTMLElement): number {
   const surface = surfaceOf(entry);
   const rows = rowsHeight(entry);
   if (zen() || !surface) return body.clientHeight + rows;
+  // A card with no thread beside it keeps a band under its words for the pager, which the bars take with them; beside
+  // a thread the band is the thread's side alone and the words lose nothing.
+  const band = surface.hasAttribute("data-card-pair")
+    ? 0
+    : Number.parseFloat(getComputedStyle(surface).paddingBottom) || 0;
   return (
     body.clientHeight +
     Math.max(0, window.innerHeight - 2 * TOP_EDGE_PX - surface.offsetHeight) +
-    rows
+    rows +
+    band
   );
 }
 

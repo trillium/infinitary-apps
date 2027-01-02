@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "zen-fill",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "In Zen mode cards and the message box fill the screen, and a maximized card runs to the bottom",
+      "body": "With Zen mode on, a card takes the whole room above the message box, 16 px from the screen's edges, with the card list beside it on a wide screen. The message box sits 12 px from the bottom, and the last turn steps aside while a card is up. A short card ends at its words. A maximized card, in Zen or not, now keeps the previous and next card control at the right of its own bottom edge, so the card runs the whole height.",
+      "noPicture": "Fork-only change; its pictures are on the change itself.",
+      "noDocsSite": "A feature of this fork alone, which the docs site does not describe.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

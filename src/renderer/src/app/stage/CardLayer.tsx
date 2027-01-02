@@ -16,7 +16,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { useCallStore } from "../../call/callController";
 import { coverCapture } from "../../capture/windowCapture";
 import type { PictureMark } from "../../cards/annotationBridge";
 import { CardFindField } from "../../cards/CardFindField";
@@ -134,7 +133,9 @@ import {
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import { coversMessageBox, isMaximized } from "./fork_conversationBox";
-import { bringBarsBack, givesBarsRoom, spacerPx, useReadingRoom } from "./fork_readingRoom";
+import { useMaximizedReadingRoom } from "./fork_maximizedReadingRoom";
+import { bringBarsBack, spacerPx } from "./fork_readingRoom";
+import { columnPlaces, useZenLayout, zenCardLayout } from "./fork_zenFill";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -143,7 +144,6 @@ import {
   CONVERSATION_COLUMN,
   type ColumnBand,
   columnBand,
-  columnPlaces,
   columnsOnScreen,
   keepsConversation,
   LIST_COLUMN,
@@ -181,7 +181,8 @@ const CARD_COLUMN_LAYOUT: ShellLayout = {
 const LATEST_ROUNDS: ConversationEntry = {};
 /**
  * The room a maximized card has, top to bottom: the window less the top bar,
- * 16 px of air at each end, and the stack's lane whenever the stack draws one
+ * 16 px of air at each end, the conversation's message box when it stays
+ * (`--maximized-foot`) and the stack's lane whenever the stack draws one
  * (`drawsLane`). It is the stage's `--card-max-height` while the card is
  * maximized, so every card's own cap (`CARD_MAX_HEIGHT`) reads it.
  */
@@ -299,7 +300,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const index = Math.min(cardIndex, shown.length - 1);
   const pressedAwayKey = useShellStore((s) => JSON.stringify(pressedAway(s.presses)));
   const pressedAwayIds = useMemo(() => JSON.parse(pressedAwayKey) as string[], [pressedAwayKey]);
-  const layout = useShellLayout();
+  const [layout, zen] = useZenLayout(useShellLayout());
   // Side by side (docs/renderer.md, "Side-by-side views"): from the room a
   // full-size card leaves on the stage, the list and the conversation stand
   // in columns of their own beside the card's. An empty stack shows the
@@ -426,7 +427,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const facts: ViewFacts = {
     // The card's column is a stage of its own, a full-size card wide, so a
     // thread opens inside it, never over a column beside it.
-    layout: sideColumns ? CARD_COLUMN_LAYOUT : layout,
+    layout: zenCardLayout(zen, layout, sideColumns) ?? (sideColumns ? CARD_COLUMN_LAYOUT : layout),
     phone,
     threads,
     replyNotes,
@@ -439,7 +440,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     chatBesideWideCards,
     wideCardMapRoom,
   };
-  const view = card ? entryView(card, pastRead, facts, maximized) : undefined;
+  const view = card ? entryView(card, pastRead, facts, maximized || zen) : undefined;
   const folded = !listing && (view?.folded ?? false);
   // A panel asked into sight over this entry (`askPanelRoom`), as Find a task
   // asks the Tasks panel, takes its docks back: the entry gives up what folds
@@ -532,7 +533,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   }, [candidateId, candidateReplies, loadThread]);
   const candidateView =
     candidate && (!candidateReplies || threadsLoaded[candidate.id])
-      ? entryView(candidate, undefined, facts, opensMaximized)
+      ? entryView(candidate, undefined, facts, opensMaximized || zen)
       : undefined;
   const warm = candidateView && candidateView.home !== "in-place" ? candidate : undefined;
   // The following card waits until this selection's reveal and height easing
@@ -795,21 +796,14 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     lastShown.current = card && view ? { entry: card, view } : null;
   });
   // A maximized card's bars leave as it is read down (./fork_readingRoom).
-  const cardsRoom = useShellStore((s) => s.cardsRoom);
-  const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
-  // The top bar holds an open microphone's Mute and End while a card is maximized (docs/live-voice.md).
-  const onCall = useCallStore((s) => s.state === "connecting" || s.state === "live");
-  const reading = `${cardId}:${card?.recordView ?? ""}`;
-  // Drawn once is enough: a task record maximized after it opened never reports a drawing at its new width.
-  const drawnReading = useRef<string | null>(null);
-  if (shownReady && stage.revealed) drawnReading.current = reading;
-  useReadingRoom(shellRef, {
-    on: cardsRoom && maximized && givesBarsRoom(card),
-    card: reading,
-    ready: drawnReading.current === reading,
-    hold: finding || actionError !== undefined || onCall,
-    settle: presentation.cancelGeometry,
-  });
+  useMaximizedReadingRoom(
+    shellRef,
+    card,
+    maximized,
+    shownReady && stage.revealed,
+    finding,
+    presentation.cancelGeometry,
+  );
   // A body that drew before the stage's layout caught up with the window
   // drew at the width it has now: once the layout names the same document,
   // its drawing is current if the shown entry is as wide as when it drew.

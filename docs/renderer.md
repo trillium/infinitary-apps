@@ -315,7 +315,11 @@ The easing ends when its animation finishes, even before the deadline the shell 
 A press on the card holds it still until the release, so the control under the pointer stays under it, then settles at once.
 The hold starts in the window's capture phase, before any document listener: a document listener's state change can make React commit the card's pending growth, and the shell's watchers move it in a microtask before the next listener runs.
 That holds while the height eases and when it would jump with no easing, as a task record's does when its live facts change after it appears.
-The pager stays below the maximum-height envelope; its cap reserves a separate lane for the last turn above the input, so neither intercepts the other's controls.
+A live maximized card and a live Zen card hold the pager and view switch in their own bottom band,
+at the right (`stage/fork_zenFill.css`);
+other cards keep it below the maximum-height envelope,
+and its cap reserves a separate lane for the last turn above the input,
+so neither intercepts the other's controls.
 Reduced motion makes every move and the easing cuts.
 
 A live card, its thread and its one field share one surface (`CardSurface`): a grid whose columns change when the thread opens, closes or moves, while the card, its body document and its scroll surface stay the same elements.
@@ -571,7 +575,7 @@ How the keyboard moves among the columns is in `docs/keyboard.md`, "Side-by-side
 
 ## Zen mode
 
-Zen mode (FORK-905) takes this computer's window to the whole screen and clears the wasted space around the stage; the part that fills the card and the message box is its own part of the plan.
+Zen mode (FORK-905) takes this computer's window to the whole screen and clears the wasted space around the stage; the card and the message box fill it ("Zen's fill", below).
 Settings → Appearance → Zen mode (`appearance.zenOffered`, on by default on every computer) offers it: its top bar button, its key, its View menu item and its words in command search, "distraction" and "fill" among them.
 Turning it off removes the button, key and words, greys out the View menu item and leaves Zen, in the same save (`setZenOffered`); the switch is its own `zen-mode-offered` row, written only while off.
 Whether this computer's window is in Zen (`appearance.zen`) is kept like Size, for each computer's window and not the first mate's: its own `zen-mode` row, written only while on and never while the switch is off, so a window opens as it was left (`docs/saved-data-compatibility.md`, "Zen mode").
@@ -595,6 +599,50 @@ A browser's page asks for its own full screen from the press or key that came (`
 Under `html[data-zen]` (`useZenMode`, `app/zenMode.ts`) the top bar and the window's own buttons step out of the window (`design/styles.css`), and the docked side panels fold through `foldRails("zen")`, the fold a card and the main message use, so their keys still open them.
 The top bar returns over the window as an overlay (`data-zen-bar`) once the pointer has rested on the top edge, its top 4 px, for 300 ms, and goes when the pointer leaves it below the top edge (the Mac's menu bar dropping over the edge is not leaving), unless a menu opened from it or focus inside it still holds it.
 `tests/browser/zen-mode.test.tsx` holds the button, the rest, the menu bar's leave at the top edge and the switch, and `tests/browser/zen-web-page.test.tsx` a browser's page keeping Zen; `tests/e2e/zen-mode.spec.ts` holds the whole screen on a Mac.
+
+### Zen's fill
+
+Under `html[data-zen]` the card and the message box take the whole screen (`stage/fork_zenFill.ts` and `fork_zenFill.css`); outside Zen only the pager's place on a live maximized card applies.
+`useZenLayout` marks `html[data-zen-fill]` while Zen fills,
+and the style sheet keys on that mark;
+it does not fill at a phone's width or on the card overlay's page,
+which never takes the window's saved Zen (`fills`).
+There is no top bar or stage air:
+content stands 16 px from the screen's edges,
+the message box 12 px from the foot (`--prompt-floor`,
+higher only where its notices and the 8 px under them need more),
+and 24 px of air sits between it and the card,
+whose room is named `--zen-foot`.
+The last turn's lane gives way while a card is up:
+its slot is hidden and `--last-turn-lane` reads 0, so it takes no room above the box.
+The shown card takes `maximizedPlacement` in the room above the message box,
+as a maximized card does:
+`CardLayer` hands `entryView` the maximized place in Zen and a layout with no docks (`zenCardLayout`),
+and the style sheet sets the layer 16 px from the top with `--card-max-height` the screen less the top air and `--zen-foot`.
+A short card ends at its words; only a maximized card fills its height.
+`columnBand` counts from the whole screen,
+as the docks are folded:
+the list (440) or the conversation (560) stands at the screen's edge,
+16 px in and at full height,
+and the card takes the room between,
+16 px from each (`zenColumnPlaces`, reached through `columnPlaces` in `fork_zenFill.ts`).
+At 1920 × 1080 the list is 440 and the card 1432 wide and 976 tall; at 1440 × 900 the list folds and the card is 1408 wide.
+The list and the conversation stand at the card's height; the list's surface fills it and its rows take what the head and fold leave.
+The Show panels strips and the card's resize edges are not drawn in Zen,
+as for a maximized card.
+The stack's pager and view switch of a live card stand at the right of its own foot, in Zen and on a maximized card outside it,
+in a 36 px band (`--pager-band`) under the thread's side (the reply slot,
+or the thread where there is none),
+so the words' column,
+which spans both rows,
+and the card take the whole height to the foot (a maximized card has 16 px of air at each end);
+a card with no thread beside it keeps the band under its words.
+A Zen card that does not reach the foot of its room ends at its words and keeps no band (`data-zen-reach`, marked in `fork_zenFill.ts`),
+and with More room for cards' bars away outside Zen the pager is hidden and the band goes.
+A task record, past card, task browser, panel card or conversation keeps the 40px lane under it as on the usual stage, though a live card waits behind it: only the shown entry counts.
+The message box stands 12 px from the foot in Zen with or without a card up.
+Hiding the columns (Side-by-side views off) gives the card 1888 px, and a maximized card puts the message box aside, so it runs to 16 px from the foot.
+`tests/browser/fork_zen-fill.test.tsx` measures these, with the conversation in the list's place, at 1920 × 1080, 1440 × 900 and 960 × 640.
 
 ## The list view
 
@@ -690,7 +738,7 @@ The layer then hangs 16px under the top bar instead of centring on `STAGE_TOP`,
 and sets `--card-max-height` (the window less the top bar,
 32px of air and the stack's 40px lane whenever the stack draws one,
 for the pager or the view switch,
-`drawsLane` in `design/cards/CardStack.tsx`) for everything inside it,
+`drawsLane` in `design/cards/CardStack.tsx`; a live card keeps no lane, its pager standing in its own foot, "Zen's fill") for everything inside it,
 so every card's cap (`CARD_MAX_HEIGHT`) and the task browser's page room read it;
 the shown entry also sets `--card-floor`,
 which its outer surface's floor (`cardFloor`) reads,
@@ -714,7 +762,7 @@ The entry, its frame, its answers and its reply stay mounted: only the layer's s
 While Appearance's "Chat beside wide cards" is on (`chatBesideWideCards`,
 on unless its own `chat-beside` row keeps it off:
 `docs/saved-data/fork_chat-beside.md`),
-a maximized card that takes replies opens its thread column before any message when `maximizedPlacement` keeps at least 800px for the card beside the thread (`sideThreadFits`,
+a maximized card, or a card in Zen, that takes replies opens its thread column before any message when `maximizedPlacement` keeps at least 800px for the card beside the thread (`sideThreadFits`,
 `stage/fork_sideThread.ts`:
 a 1,192px window at Size 100%,
 docked panels counted as that placement counts them,
@@ -735,7 +783,11 @@ and a card with messages behaves as before.
 
 A maximized card uses a wide window without scaling anything (INF-10197's approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
-`entryView` marks a maximized entry's view `maximized`, the stage passes it to the card's body, and the frame bridge's `width` message carries it, so the body's document carries `data-inf-maximized` while its card is maximized and never otherwise.
+`entryView` marks a maximized entry's view `maximized`,
+the stage passes it to the card's body,
+and the frame bridge's `width` message carries it,
+so the body's document carries `data-inf-maximized` while its card is maximized or in Zen's fill (`docs/renderer.md`,
+"Zen's fill") and never otherwise.
 The host sets the mark's value from the body as written:
 `preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet,
 or a canvas or a script outside every figure),
@@ -748,7 +800,7 @@ A table with a fixed layout, such as a change story's Before and After, takes th
 A picture offered as an option breaks out as its whole box, which is never narrower than the column, and its heading wraps inside that box.
 A body with change bars is wider by their gutter so its text stays centered, and a bar beside a part that breaks out, or whose figure holds a drawing or picture that does, moves left with it.
 A preview keeps the layout its author wrote for a Full card: the whole body is centered at 1,040px.
-Cards on the stage never carry the mark, so they lay out as before; a panel's card and a task's browser have no card body and keep their whole width.
+Cards on the stage carry the mark only in Zen's fill and otherwise lay out as before; a panel's card and a task's browser have no card body and keep their whole width.
 The iPhone and iPad app's maximized card (an iPad on its side, an open Duo) sends no mark, so its body lays out as before.
 `tests/browser/card-maximize-wide.test.tsx` checks the layout at an ultrawide window.
 The keyboard side is `docs/keyboard.md` ("Cards and frames").
@@ -757,7 +809,7 @@ The keyboard side is `docs/keyboard.md` ("Cards and frames").
 
 Settings → Appearance → Two columns on wide cards (`appearance.magazineColumns`, on by default; the first mate's `magazine-columns` line) lays a maximized card's body out in two balanced columns, as a magazine does, where the single 66-character column left a window's width empty (the captain's FORK-1519 plan, part 1).
 It is saved in its own `magazine-columns` row only while off (`docs/saved-data-compatibility.md`, "Two columns on maximized cards").
-It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage and a card with the switch off keep their layout.
+It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage outside Zen and a card with the switch off keep their layout.
 
 `PrototypeBody.tsx` asks `useMagazineColumns` (`cards/fork_magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`); `columns` is the switch itself, sent whether or not the card is maximized, so the frame knows the layout it leaves too.
 The bridge sets `data-inf-columns` from them (`magazineWidth`, `src/shared/plugins/fork_frameMagazineScript.ts`), and `MAGAZINE_COLUMNS_STYLE` (`cards/fork_magazineColumns.ts`, which rides the frame's style beside the fonts) reads it with the maximized mark.
@@ -972,7 +1024,7 @@ the conversation and a task's Crewmate tab in the real window.
 ## More room for cards
 
 With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maximized live card, past card or task record gives its bars' room to the words as it is read down.
-`stage/fork_readingRoom.ts` owns the rule and its styles (`fork_readingRoom.css`); `CardLayer.tsx` only says when it applies.
+`stage/fork_readingRoom.ts` owns the rule and its styles (`fork_readingRoom.css`); `stage/fork_maximizedReadingRoom.ts` says when it applies for the stage's shown card.
 A card's title and the lines under it already scroll with its words (`data-card-lead`);
 a task record's title is in its head,
 which steps aside whole.

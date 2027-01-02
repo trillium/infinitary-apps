@@ -339,13 +339,7 @@ A part that opens live, such as the architecture map, opens instead in a full-sc
 The cover is a second host of the same body, with no choices, draft or sound, opened at that place with its frame filling the cover; a drag moves the map, a pinch zooms and a tap chooses a box, and Done, Back or Escape hands the last place back to the card's map, which goes there.
 The cover and its last place are kept in the activity's saved state, so turning the phone or a change to dark rebuilds the cover where its part stood instead of closing it.
 The card's body under the cover is drawn again then too, and a place handed back before that body is ready waits for it: the card body keeps it until its page mounts, and the page until the body first draws (`cardHost.ts`), since the bridge finds the part only once the body is in.
-A tap on a picture of the card's body opens the card canvas instead of the full-screen picture (FORK-468; the captain's phones-only approval is recorded in `docs/principles.md`).
-`CardCanvasCover` is a dialog titled Card canvas holding a third host of the same body (`CardBody` with `canvasAt`), whose frame is stamped as a canvas (`docs/card-authoring.md`, "A card as a canvas"): the card's Mac width, words at the phone's width, pictures at their own size, the overview map on, opened at reading size on the pressed picture.
-The canvas is locked and shows the card's answers as they stand, so the card stays the one place to answer.
-The WebView's own scroll and pinch pan it from the page's whole width to four times, with zoom on and its on-screen controls off, the parent page setting the viewport's minimum from the page's width; the host tells the frame what is in view as the view moves (`canvas-visible`, the page's scale being `WebView.getScale` over the screen's density) and moves the view where the frame asks (`canvas-scroll`), retrying while the page grows and dropping the request once a finger takes over.
-An attached keyboard reaches the frame's keys, and Escape or Back closes it.
-Done hands back the block the view rested on, and the card's scroller moves to it (`CardBody.showBlock`, answered as `canvasPlace`).
-A diagram, a recording, a proof log, the pictures the captain sent and a past card's thumbnails keep the picture viewer.
+A tap on a picture of the card's body opens the card canvas (`docs/android/card-canvas.md`).
 A recording plays in its sheet with Android's media player from memory, writing nothing to disk.
 What stands under the sheet's head scrolls when it is taller than the sheet, as an upright recording's controls are, so Play is always in reach.
 Every viewer and sheet that closes with Done shares one head (`ViewerHead`): the title keeps clear of Done at any text size and in every language, and goes on its own line under Done when the two do not fit on one.
@@ -1349,68 +1343,5 @@ Each one-sided ID has a reason in `tests/fixtures/phone-phrase-exceptions.json`.
 Platform-specific words name the difference; outstanding shared work names its owner.
 The check refuses unlisted differences and stale exceptions.
 It does not measure feature or runtime translation parity.
-| iPhone part | iPhone test | Android |
-| --- | --- | --- |
-| `join-read` | `testJoinAndRead` | Phase 1 |
-| `join-activity` | `testActivityAndCatchUp` | Phase 1 |
-| `join-away` | `testAwayLeaveAndRemoved` | Phase 1 |
-| `task-updates-bottom` | `testTaskListStartAtBottom` | Phase 1 |
-| `task-updates-middle` | `testTaskListStartInMiddle` | Phase 1 |
-| `task-updates-finish` | `testTaskListFamilyFinishes` | Phase 1 |
-| `task-updates-start` | `testTaskListFamilyStarts` | Phase 1 |
-| `task-updates-finish-middle` | `testTaskListFamilyFinishesInMiddle` | Phase 1 |
-| `task-updates-open-done` | `testTaskListOpensDoneAtBottom` | Phase 1 |
-| `task-updates-short` | `testTaskListShortListKeepsPosition` | Phase 1 |
-| `task-updates-finish-short` | `testTaskListFamilyFinishesToFit` | Phase 1 |
-| `talk-drafts` | `testDraftsAcrossHomes` | Phase 1 |
-| `cards-merge` | `testMergeCard` | Phase 1 |
-| `cards-files` | `testCardFiles` | Phase 2 |
-| `task-files` | `testTaskFiles` | Phase 2 |
-| `cards-form` | `testCardForm` | Phase 1 |
-| `cards-media` | `testCardMediaAndBody` | Phase 1, its pictures pass opening the card canvas, panning it and handing back with Done included |
-| `address` | `testJoinByAddress` | Phase 2 |
-| `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | Phase 1 |
-| `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1 |
-| `cards-top-bar` | `testCardTopBar` | Phase 1 |
-| `cards-revised-scroll` | `testRevisedCardScrollsToItsChoices` | Phase 1 |
-| `project-filter` | `testProjectFilter` | Phase 1 |
-| `project-filter-cards` | `testProjectFilterCards` | Phase 1 |
-| `tasks-rest` | `testTasksRestAtWorkingsEnd` | Phase 1 |
-| `scene-drift` | `testFirstMateStaysWhereDraggedAfterCards` | Phase 1 |
-| `cards-new` | `testNewCardsWalk` | Phase 1 |
-| `cards-reader` | `testReaderCardUnsafeLine` | Phase 1 |
-| `cards-edges` | `testCardRowEdges` | Phase 1 |
-| `cards-swipe` | `testCardsSwipeToDecide` | Phase 3 |
-| `cards-place` | `testThreadKeepsItsPlace` | Phase 1 |
-| `cards-notes` | `testCardNotes` | Phase 1 |
-| `cards-diagram` | `testCardDiagramCover` | Phase 1 |
-| `cards-secret` | `testSecretAskKeptFromPhone` | Phase 2 |
-| `cards-secret-bring` | `testSecretBringFromPhone` | Phase 2 |
-| `cards-drafts` | `testCardDrafts` | Phase 1 |
-| `screens` | `testScreens` | Phase 3 |
-| `cards-run` | `testRunCard` | Phase 1 |
-| `cards-reads` | `testCardLiveReads` | Phase 1 |
-| `keyboard-pinned` | `testKeyboardOverPinnedCard` | Phase 1 |
-| `keyboard-scrolling` | `testKeyboardOverScrollingCard` | Phase 1 |
-| `keyboard-ways-out` | `testKeyboardWaysOut` | Phase 1 |
-| `body-field` | `testCardBodyFieldKeyboard` | Phase 1 |
-| `card-questions` | `testCardQuestionSteps` | Phase 1 |
-| `google` | `testGoogleSignInAndOut` | Phase 2 |
-| `settings-pages` | `testSettingsPages` | Phase 3 |
-| `languages` | `testLanguages` | Phase 1 |
-| `sample` | `testSample` | Phase 3 |
-| `panels-files` | `testPanelFiles` | Phase 2 |
-| `panels` | `testPanelsTab` | Phase 2 |
-| `fold` | `testLayoutFollowsTheFold` | Phase 3 |
-| `take-over` | `testTakeOverFromThePhone` | Phase 2 |
-| `push` | `testCardPushes` | Phase 2 |
-| `homes` | `testSeveralComputers` | Phase 2 |
-| `weak-link` | `PhoneWeakLinkTests` (kit tests) | Phase 1, as JVM kit tests |
-| `sent-rows` | `testSentPicturesAndFiles` | Phase 2 |
-| `tailscale` | `testTailscaleInApp` | Phase 2 |
-| `talk-tasks` | `testTasksAndSteer` | Phase 1 |
-| `cards-carried` | `testCardChoiceCarries` | Phase 1 |
-| `talk-compose` | `testComposeAndSend` | Phase 1 |
-| `rest` | `testCharacterAndPastChoices` | Phase 1 |
 
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`, each with its journey: the widget and app shortcuts are checked by their own tests, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone; on Android the widget has `PhoneGlanceTest` and the `widget` part ("The home screen widget"), and the app shortcuts have `PhoneShortcutTest`, `PhoneShortcutSendRulesTest` and the `shortcuts` part ("App shortcuts").

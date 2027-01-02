@@ -316,6 +316,7 @@
   "phoneMediaRecordingFinished": "Nagranie zakończone",
   "phoneMediaRecordingLoadFailed": "Nie udało się wczytać tego nagrania. Spróbuj ponownie, gdy komputer {computer} będzie w zasięgu.",
   "phoneMediaStopRecording": "Zatrzymaj nagranie",
+  "phoneMediaTitleCanvas": "Płótno karty",
   "phoneMediaTitleDiagram": "Diagram z karty",
   "phoneMediaTitlePicture": "Obraz z karty",
   "phoneMediaTitleRecording": "Nagranie z karty",

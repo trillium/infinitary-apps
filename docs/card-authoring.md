@@ -903,10 +903,25 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   The page's zoom is the body's own scale, which the web view's pinch multiplies, so the keys work the same on a tablet with a keyboard.
   Once the view stops moving the bridge posts `canvas-view` with the place of the nearest block among the body's blocks (`h1` to `h6`, `p`, lists, tables, `pre`, `blockquote`, `details`, `figure`, `img` and `svg`, in reading order); a host that closes the canvas asks the card's frame where that block is (`canvas-block`, answered by `canvas-block-at`) so the card scrolls to the same place.
   The canvas is for the iPhone, iPad and Android apps alone, which the captain chose for it, and the Mac opens none.
-  The phones' card host opens it from a press on a picture of the card's body ("Cards on the phone", `docs/ios.md` and `docs/android.md`; the approved exception is in `docs/principles.md`): `canvasOpening` (`src/shared/cardPictures.ts`) turns the frame's `image` message into the picture's place among the body's pictures, and the host page (`ios/Infinitary/CardRuntime/cardHost.ts`) asks the phone to open a copy stamped with `PHONE_CANVAS` (`src/shared/plugins/canvas.ts`), `hosted` and that place.
-  The phones' canvas is locked and shows the card's answers as they stand: a past card's as sent, an open card's as its body last read them, less its skipped entries (`lockedCopyAnswers`, `src/shared/cardAnswers.ts`), so the card stays the one place to answer.
+  The phones' card host opens it from a press on a picture of the card's body ("Cards on the phone",
+  `docs/ios.md` and `docs/android.md`;
+  the approved exception is in `docs/principles.md`):
+  `canvasOpening` (`src/shared/cardPictures.ts`) turns the frame's `image` message into the picture's place among the body's pictures,
+  and the host page (`ios/Infinitary/CardRuntime/cardHost.ts`) asks the phone to open a copy stamped with `PHONE_CANVAS` (`src/shared/plugins/canvas.ts`),
+  `hosted` and that place.
+  The phones' canvas is locked and shows the card's answers as they stand:
+  a past card's as sent,
+  an open card's as its body last read them,
+  less its skipped entries (`lockedCopyAnswers`,
+  `src/shared/cardAnswers.ts`),
+  so the card stays the one place to answer.
   A drawing the card wrote out, a picture a body script asked for, a playable preview's pictures and a set the frame cut to a window keep the picture viewer.
-  The host page grows the frame to each `canvas-view` size, sets the page's viewport to run from the page's whole width to four times, passes the phone's view on as `canvas-visible` and its `canvas-scroll` requests back, and, once the canvas closes, asks the card's own frame where the block it rested on stands (`canvas-block`) so the card scrolls there.
+  The host page grows the frame to each `canvas-view` size,
+  sets the page's viewport to run from the page's whole width to four times,
+  passes the phone's view on as `canvas-visible` and its `canvas-scroll` requests back,
+  and,
+  once the canvas closes,
+  asks the card's own frame where the block it rested on stands (`canvas-block`) so the card scrolls there.
 - **Demo recordings.**
   A crewmate may attach a demo to any card - an answer, plan, decision or note, not only a merge card - when behavior over time makes the answer clearer; use a still figure when motion adds nothing.
   A demo shows behavior a still cannot - a drag, a keyboard journey, motion, progress, recovery from an error: `<figure data-inf-demo="<path to the recording>">` holding exactly one `<img>`, its poster (a frame of the recording, the same shape), and a `<figcaption>` naming the action and its result.

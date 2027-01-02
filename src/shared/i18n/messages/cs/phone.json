@@ -316,6 +316,7 @@
   "phoneMediaRecordingFinished": "Záznam skončil",
   "phoneMediaRecordingLoadFailed": "Tento záznam se nepodařilo načíst. Zkuste to znovu, až bude počítač {computer} v dosahu.",
   "phoneMediaStopRecording": "Zastavit záznam",
+  "phoneMediaTitleCanvas": "Plátno karty",
   "phoneMediaTitleDiagram": "Diagram karty",
   "phoneMediaTitlePicture": "Obrázek karty",
   "phoneMediaTitleRecording": "Záznam karty",

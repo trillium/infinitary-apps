@@ -183,7 +183,7 @@ extension PhoneJourney {
         _ = try await home("capture-stop")
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
-        try await Task.sleep(nanoseconds: 800_000_000)
+        waitForSteadyTarget(canvas)
         let pannedPicture = canvasPicture0.exists ? "\(canvasPicture0.frame)" : "out of the tree"
         tapOnPhone(app.buttons["Done"])
         // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
@@ -211,12 +211,8 @@ extension PhoneJourney {
         XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
         canvas.pinch(withScale: 0.4, velocity: -1)
         picture("canvas-pinched-out")
-        let settleEnds = Date().addingTimeInterval(1.5)
-        while Date() < settleEnds {
-            let width = canvasPicture.frame.width
-            XCTAssertLessThan(width, readingWidth * 0.65,
-                              "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (the picture's width: opened \(readingWidth), limit \(readingWidth * 0.65), now \(width))\n\(app.debugDescription)")
-            try await Task.sleep(nanoseconds: 100_000_000)
+        try await staysTrue(1.5, "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (opened \(readingWidth), limit \(readingWidth * 0.65))\n\(app.debugDescription)") {
+            canvasPicture.frame.width < readingWidth * 0.65
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")

@@ -92,6 +92,48 @@ Sidecar shows a web page as one half of a split app, whose web view answers the 
 An app whose source is only the proxy's address draws "Not reached", since the page's reads then go to Sidecar's own address.
 The page fits a narrow pane and polls.
 
+## The event listener
+
+Each recorded call is also sent to the fleet's event listener,
+an OpenTelemetry Collector on the home computer's tailnet that hides keys a second time and copies each record to Sidecar (`src/core/toolActivity/fork_listenerSender.ts`).
+A call goes as one OTLP/HTTP JSON log record named `infinitary.tool.call` (`fork_listenerFormat.ts`):
+the name of the computer the call ran on,
+the tool or program,
+the caller,
+the line that ran,
+ok or error,
+how long it took,
+the arguments and what came back,
+all already redacted and cut when recorded.
+The listener's 7-day file keeps the computer's name,
+the call id,
+the command line,
+the tool name,
+the outcome (`success` and `process.exit.code`) and how long the call took,
+with the time,
+so what came back is never written to disk.
+It posts to `http://ultra:4318/v1/logs` with the bearer token in `~/.config/otel-listener/sender.token`,
+read for each request and never logged;
+`INFINITARY_EVENT_LISTENER_URL` and `INFINITARY_EVENT_LISTENER_TOKEN_FILE` name others.
+It follows the same switch as the page: off forgets every call waiting to go, even a batch about to leave.
+Only a packaged home sends (`packaged` in `startListenerSender`), so a development run, a test or a journey never posts to the real listener.
+Without a token file, or where the organization's policy leaves no network kind open (`someRemoteAllowed(NETWORK_KINDS)`), it sends nothing.
+It posts with `postOtlpHttp` (`src/core/claude/claudeReporting.ts`);
+`OrgTelemetry` is not used because it sends only to the administrator's managed destination and keeps that destination's own audit records,
+while this goes to the fleet's own listener with its own token.
+Calls go in batches of at most 50 a second;
+a listener that is away or refuses holds the newest 200 and is asked again after 30 seconds,
+then 1,
+2,
+4 and 5 minutes,
+and a fault never changes a call's answer.
+Every call the feed keeps goes, a crewmate's placed on another computer and a window-only computer's commands included, each under the name of the computer it ran on and its caller.
+Each record also carries `fleet_shell.call_id`,
+`fleet_shell.computer`,
+`fleet_shell.tool`,
+`process.exit.code` (0 or 1) and the returned text as `fleet_shell.stdout`,
+the names the listener's Sidecar pipeline filters on and Sidecar's reader shows.
+
 ## In a journey
 
 `tests/e2e/launch.ts` sets `INFINITARY_TOOL_ACTIVITY_PORT=0` and `INFINITARY_TOOL_ACTIVITY_TAILNET=0`, so each journey's app listens on loopback alone at a port the system picks and never on the computer's tailnet.

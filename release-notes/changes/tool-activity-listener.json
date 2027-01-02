@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "tool-activity-listener",
+      "kind": "feature",
+      "area": "devices",
+      "title": "Send each tool call to your event listener for Sidecar",
+      "body": "The computer where your first mate lives now also sends each tool call and Infinitary command to your event listener, so Sidecar shows it. It sends only when the computer has the listener's sender token, and the Tool calls on a display switch in Settings \u2192 Integrations turns it off.",
+      "noPicture": "The only screen change is one added sentence in a Settings paragraph; the feature itself shows on Sidecar, not in the app.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

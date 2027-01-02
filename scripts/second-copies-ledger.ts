@@ -660,7 +660,7 @@ export const LEDGER: Ledger = {
         "src/core/dispatcher.ts": [stands("owns", SETTINGS_ROWS, 2), stands("owns", OWN_POLICY, 1)],
         "src/core/dispatcher/browserHandlers.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/hooks/openHomeHooks.ts": [stands("owns", OWN_POLICY, 1)],
-        "src/core/index.ts": [stands("owns", OWN_POLICY, 1)],
+        "src/core/index.ts": [stands("owns", OWN_POLICY, 2)],
         "src/core/integrations/homeIntegrations.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/policy/localYesWiring.ts": [
           stands("owns", "the yes a computer's own policy asks for is that computer's alone, kept by its own process for the devices that would drive it", 1),

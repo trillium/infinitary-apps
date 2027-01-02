@@ -1,9 +1,11 @@
+import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { WebSocket } from "ws";
 import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { dialLocalDoor } from "../connection/localDoor";
+import { OrderTooLongError } from "../connection/orderFrame";
 import type { NamedToHost } from "./fork_hostCrossing";
 import { hostPlaces } from "./fork_hostFolder";
 import { messageOf, readToApp, type ToApp, type ToHost } from "./fork_hostWire";
@@ -96,9 +98,13 @@ export class HostClient {
         new DeviceOutOfReachError("The crew host is not in reach, so nothing was sent."),
       );
     const id = ++this.lastId;
+    const text = JSON.stringify(frame(id));
+    // A longer one would end the link, and every ask waiting on it.
+    const bytes = Buffer.byteLength(text, "utf8");
+    if (bytes > CONNECTION_MAX_FRAME_BYTES) return Promise.reject(new OrderTooLongError(bytes));
     return new Promise((resolve, reject) => {
       this.waiting.set(id, { resolve, reject });
-      this.send(frame(id));
+      this.sendText(text);
     });
   }
 
@@ -199,6 +205,10 @@ export class HostClient {
   }
 
   private send(frame: ToHost): void {
-    if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(JSON.stringify(frame));
+    this.sendText(JSON.stringify(frame));
+  }
+
+  private sendText(text: string): void {
+    if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(text);
   }
 }

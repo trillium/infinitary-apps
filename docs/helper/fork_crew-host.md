@@ -91,7 +91,8 @@ An ask is answered once, also across a start of the app (`AnsweredOnce`, `src/co
 One the app was doing as it stopped and that would do twice what it is asked twice, such as placing a panel, fails with where to look.
 
 The host tells the app the process roots, groups and shells it starts, each second while they change and before each claim on the load line.
-So the memory and disk watches, the privacy watches and the load line read a hosted crewmate's programs as its own, and never end the host itself.
+So the memory and disk watches, the privacy watches and the load line read a hosted crewmate's programs as its own, and never end the host itself (`HeardPrograms`).
+The hard memory limit (`docs/run.md`) is the app's guard, so nothing stops a runaway command of a host in the moments no app is there.
 
 ## The task's browser
 
@@ -144,6 +145,7 @@ A start that returns hears each conversation from the first event the app had no
 It follows a turn that still runs before any words waiting for that crewmate go, since a host refuses words sent as a new turn into one that runs (`HeldSessions.ready`).
 An order for a conversation the host does not hold is refused as not open, marked as a work computer marks it (`src/shared/contract-changes/conversation-not-open.md`).
 The link takes frames as large as the connection does (`CONNECTION_MAX_FRAME_BYTES`).
+A delivery to a held crewmate is cut to fit one, as another computer's is (`CrewFacts`), and a longer order is refused alone, before it could end the link.
 
 ## Folders
 
@@ -205,6 +207,7 @@ A development run on a Mac reads two settings; an installed app reads neither:
 - `src/core/crewHost/fork_answeredOnce.test.ts`: one answer per call across a start of the app.
 - `src/core/claude/fork_sharedStores.integration.test.ts`: two real processes on one Claude store.
 - `src/core/axi/fork_countedTime.test.ts`: limits that stand still.
+- `src/core/crewHost/fork_hostPrograms.test.ts`: a host's programs on the app's watches, however often it tells of them.
 - `src/core/usageReport/fork_heldSessionTelemetry.test.ts`: the crew hears first that a held conversation is in a turn.
 - `tests/e2e/fork_crew-host-claude.spec.ts`,
   only on a Mac:

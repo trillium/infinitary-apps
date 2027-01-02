@@ -6,7 +6,6 @@ import type { AppPaths } from "../paths";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import type { AnsweredWait, PlacedHost } from "../placed/crewMachines";
 import { NotHeldHere } from "../placed/placedCallbacks";
-import { processRoots } from "../placed/processRoots";
 import {
   LOCAL_MACHINE_ID,
   type ModelSession,
@@ -24,6 +23,7 @@ import { namedToHost } from "./fork_hostCrossing";
 import { borrowed, type HostedCrew, type Lent } from "./fork_hostedCrew";
 import type { HostBuild } from "./fork_hostFolder";
 import type { HostJobs } from "./fork_hostJob";
+import { HeardPrograms } from "./fork_hostPrograms";
 import { messageOf } from "./fork_hostWire";
 import { type CrewScript, playScript, scriptedHost } from "./fork_scriptedCrew";
 
@@ -59,8 +59,7 @@ export class HomeCrew implements HostedCrew {
   );
   private readonly once = new AnsweredOnce(() => this.sessions.ending);
   private readonly edits = new Map<string, NonNullable<SessionSpec["edits"]>>();
-  /** What undoes what the app's watches were last told of each host's programs. */
-  private readonly programs = new Map<string, (() => void)[]>();
+  private readonly programs = new HeardPrograms(() => borrowed().shellGroups);
   private readonly closing = new Set<string>();
   /** The scripted crewmate, as the crew opens it. */
   readonly scripted: ReturnType<typeof scriptedHost>;
@@ -94,7 +93,7 @@ export class HomeCrew implements HostedCrew {
           crew.browsers.changed();
           return;
         }
-        crew.heardPrograms(id, []);
+        crew.programs.gone(id);
         if (pid !== null)
           void forgetStoreMarks(paths.userData, pid).catch((error: unknown) =>
             // i18n-exempt: a line of the log, which developers read
@@ -162,7 +161,7 @@ export class HomeCrew implements HostedCrew {
   async close(): Promise<void> {
     this.unfollow?.();
     await this.hosts.close();
-    for (const host of [...this.programs.keys()]) this.heardPrograms(host, []);
+    this.programs.close();
     shareStores(undefined);
   }
 
@@ -369,32 +368,9 @@ export class HomeCrew implements HostedCrew {
       case "rejected":
         borrowed().forges?.rejected(news.host);
         return;
-      case "programs": {
-        const { pid, roots, groups, shells, ownBrowsers, ownWork } = news.programs;
-        const { shellGroups } = borrowed();
-        this.heardPrograms(news.host, [
-          processRoots.protectOwn(pid),
-          ...roots.map((root) =>
-            processRoots.add(root.pid, root.owner, root.session ? "session" : root.kept),
-          ),
-          ...groups.map((each) => processRoots.addGroup(each.group, each.owner, each.started)),
-          ...ownBrowsers.map((each) => processRoots.addOwnBrowser(each)),
-          ...ownWork.map((each) => processRoots.addOwnWork(each)),
-        ]);
-        for (const { group, owner, started, ended } of shells) {
-          const known = shellGroups?.of(group);
-          if (known?.owner === owner && known.shellEnded === (ended === true)) continue;
-          const end = shellGroups?.add(group, owner, started);
-          if (ended) end?.();
-        }
-      }
+      case "programs":
+        this.programs.hear(news.host, news.programs);
     }
-  }
-
-  private heardPrograms(host: string, now: (() => void)[]): void {
-    for (const undo of this.programs.get(host) ?? []) undo();
-    if (now.length > 0) this.programs.set(host, now);
-    else this.programs.delete(host);
   }
 }
 

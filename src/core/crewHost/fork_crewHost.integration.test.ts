@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { CONNECTION_MAX_FRAME_BYTES } from "@shared/connection";
 import { afterEach, expect, test, vi } from "vitest";
 import {
   buildNamed,
@@ -9,6 +10,7 @@ import {
   TASK,
 } from "../../../tests/helpers/fork_crewHostWorld";
 import { ConversationNotOpenError } from "../connection/conversationNotOpen";
+import { OrderTooLongError } from "../connection/orderFrame";
 import type { ModelSession } from "../session/session";
 import { HostClient } from "./fork_hostClient";
 import { hostPlaces, hostsDir, seeHosts } from "./fork_hostFolder";
@@ -125,6 +127,28 @@ test("a host refuses an order for a conversation it does not hold as not open, a
     ConversationNotOpenError,
   );
   client?.close();
+});
+
+/**
+ * docs/helper/fork_crew-host.md, "The link": words longer than one frame are
+ * refused alone, as another computer's are, so they go back to wait and the
+ * turn they were for goes on.
+ */
+test("words too long for the link are refused without ending it", async () => {
+  const crew = world();
+  const app = await crew.startApp();
+  const session = await crew.open(app);
+  const spoken: string[] = [];
+  session.subscribe((event) => {
+    if (event.type === "assistant_delta") spoken.push(event.text);
+  });
+  const turn = session.prompt(JSON.stringify({ words: 20, everyMs: 50 }));
+  await expect.poll(() => spoken.length).toBeGreaterThan(0);
+  await expect(session.steer("x".repeat(CONNECTION_MAX_FRAME_BYTES))).rejects.toBeInstanceOf(
+    OrderTooLongError,
+  );
+  await turn;
+  expect(spoken.join("")).toBe(everyWord(20));
 });
 
 test("a host that starts leaves another's shell keys, Secrets runs and artifacts alone", async () => {

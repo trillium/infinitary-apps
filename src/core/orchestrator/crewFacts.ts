@@ -26,7 +26,7 @@ import { autonomyHandled } from "@shared/taskPolicies";
 import { cutText } from "@shared/textCut";
 import { roundLinesWords } from "@shared/vocabulary";
 import { AttachmentUnavailableError, loadImages } from "../attachments";
-import { awaitsHost } from "../crewHost/fork_hostedCrew";
+import { awaitsHost, heldBeside } from "../crewHost/fork_hostedCrew";
 import { crewStatusReport } from "../crewReportFiles";
 import type { CrewStatusEntry } from "../pi/crewTools";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -299,7 +299,8 @@ export class CrewFacts {
         ),
       ),
     );
-    if (this.machineOf(taskId) === LOCAL_MACHINE_ID) return oneDelivery(served);
+    if (this.machineOf(taskId) === LOCAL_MACHINE_ID && !heldBeside(taskId))
+      return oneDelivery(served);
     return oneDelivery(served, {
       bytes: CONNECTION_MAX_FRAME_BYTES - SESSION_ORDER_ROOM,
       of: (row) => orderBytes(row, rowAttachments([row])),

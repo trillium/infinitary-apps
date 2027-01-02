@@ -1,4 +1,4 @@
-import { processRoots } from "../placed/processRoots";
+import { type ProcessRoots, processRoots } from "../placed/processRoots";
 import { ShellGroups } from "../placed/shellGroups";
 import type { AskApp, HostPrograms } from "./fork_hostAsks";
 
@@ -80,5 +80,59 @@ export class ToldPrograms {
       ownBrowsers: [...processRoots.readOwnBrowsers()],
       ownWork: [...processRoots.readOwnWork()],
     };
+  }
+}
+
+/** The app's side: what each host last told, in the lists the app's own watches read. */
+export class HeardPrograms {
+  /** What takes each program of a host off those lists again, by what was told of it. */
+  private readonly undos = new Map<string, Map<string, () => void>>();
+
+  constructor(
+    private readonly shellGroups: () => Pick<ShellGroups, "add" | "of"> | undefined,
+    private readonly roots: ProcessRoots = processRoots,
+  ) {}
+
+  hear(host: string, programs: HostPrograms): void {
+    const { roots } = this;
+    const told = new Map<string, () => () => void>([
+      [`host ${programs.pid}`, () => roots.protectOwn(programs.pid)],
+    ]);
+    for (const { pid, owner, session, kept } of programs.roots)
+      told.set(`root ${pid} ${owner} ${session} ${kept}`, () =>
+        roots.add(pid, owner, session ? "session" : kept),
+      );
+    for (const { group, owner, started } of programs.groups)
+      told.set(`group ${group} ${owner} ${started}`, () => roots.addGroup(group, owner, started));
+    for (const pid of programs.ownBrowsers)
+      told.set(`browser ${pid}`, () => roots.addOwnBrowser(pid));
+    for (const pid of programs.ownWork) told.set(`work ${pid}`, () => roots.addOwnWork(pid));
+    this.keep(host, told);
+
+    const shellGroups = this.shellGroups();
+    for (const { group, owner, started, ended } of programs.shells) {
+      const known = shellGroups?.of(group);
+      if (known?.owner === owner && known.shellEnded === (ended === true)) continue;
+      const end = shellGroups?.add(group, owner, started);
+      if (ended) end?.();
+    }
+  }
+
+  /** The host is gone, and the programs it kept with it. */
+  gone(host: string): void {
+    this.keep(host, new Map());
+  }
+
+  close(): void {
+    for (const host of [...this.undos.keys()]) this.gone(host);
+  }
+
+  private keep(host: string, told: ReadonlyMap<string, () => () => void>): void {
+    const before = this.undos.get(host) ?? new Map<string, () => void>();
+    // First, since each goes by its number alone, which one told now may have taken over.
+    for (const [key, undo] of before) if (!told.has(key)) undo();
+    const now = [...told].map(([key, add]) => [key, before.get(key) ?? add()] as const);
+    if (now.length > 0) this.undos.set(host, new Map(now));
+    else this.undos.delete(host);
   }
 }

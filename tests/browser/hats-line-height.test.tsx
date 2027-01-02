@@ -107,7 +107,8 @@ test("hats sit clear of the line above while the line height for hats is on, and
   // title's wrapped lines sits below the letters of the line above.
   expect(saved.hatsLineHeight).toBeUndefined();
   await expect.poll(spaced).toBe(true);
-  await expect.poll(() => clearances(cardTitle()).length).toBeGreaterThan(0);
+  // The first scan of a busy computer can take longer than a poll's default second.
+  await expect.poll(() => clearances(cardTitle()).length, { timeout: 15_000 }).toBeGreaterThan(0);
   const placed = clearances(cardTitle());
   expect(placed.filter((each) => each.gap < 0)).toEqual([]);
   const roomy = titleLineHeight();

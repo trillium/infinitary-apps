@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "fork_hats-cheatsheet-refusal-shown",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Open Cursorless cheatsheet says why it could not open the page",
+      "body": "With Cursorless off, Open Cursorless cheatsheet now shows the words of a refusal, such as the browser not opening the page, in the status line at the top of the window. Before, it said nothing.",
+      "provenance": { "origin": "change" },
+      "noDocsSite": "A refusal's words in the status line; no docs-site page describes it."
+    }
+  ],
+  "exclusions": []
+}

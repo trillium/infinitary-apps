@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "phone-own-cursorless-hats",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Your iPhone or iPad keeps its own Cursorless hats settings",
+      "body": "Turning Cursorless on or off, or changing the hats' colors, shapes, size or height, on your iPhone or iPad no longer changes your computer's hats, and a change on your computer no longer changes the phone's. Each keeps the settings it had, and the phone's Keyboard page is now under This phone in its Settings.",
+      "noPicture": "The hats and the Keyboard page look as before; what changes is that each device keeps its own settings, and that the page's row sits under This phone.",
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -2,10 +2,11 @@ import Foundation
 import Observation
 
 /// The phone's Settings pages over the computer's own Settings (docs/ios.md, "Settings pages in the computer's
-/// words"): Keyboard, Intelligence, Automation, Usage, Projects and Runbooks. Each page reads what the computer's page reads,
+/// words"): Intelligence, Automation, Usage, Projects and Runbooks. Each page reads what the computer's page reads,
 /// hands it to the computer's own row rules (`PhoneSettingsWords`) and keeps the rows they answer. A page the
 /// computer does not answer stays nil and its row stays off Settings; out of reach, the last reading stays. What a
-/// page changes goes through the computer's existing actions, and signing in stays on the computer.
+/// page changes goes through the computer's existing actions, and signing in stays on the computer. Keyboard alone is
+/// this device's own page in those words: it reads and saves the device's hats row.
 @MainActor @Observable public final class PhoneSettings {
     public enum Section: String, CaseIterable, Sendable { case keyboard, intelligence, automation, usage, projects, runbooks }
 
@@ -329,22 +330,19 @@ import Observation
 
     // MARK: - Keyboard
 
-    /// The Cursorless row comes with every reach and every change the computer announces (`ReadOnlySession.hats`), so
-    /// the page asks for nothing of its own. The sample keeps no row and shows no Keyboard.
+    /// This device's own Cursorless row (`ReadOnlySession.hats`), so the page asks for nothing of its own. Until the
+    /// device has one, a computer that keeps none is asked to update. The sample keeps no row and shows no Keyboard.
     private func buildKeyboard() {
         guard !session.isSample else { keyboard = nil; return }
         if session.homeKeepsHats, session.hats == nil { return }
-        let hats = session.homeKeepsHats ? session.hats ?? .null : .null
-        keyboard = page("keyboard", ["hats": hats, "home": .string(session.mac.name)], keeping: keyboard)
+        keyboard = page("keyboard", ["hats": session.hats ?? .null, "home": .string(session.mac.name)], keeping: keyboard)
     }
 
-    /// Saves the computer's Cursorless row with one field changed, as its own Settings row would.
-    public func setHats(_ path: [String], _ value: PhoneJSON) async {
+    /// Saves this device's own Cursorless row with one field changed.
+    public func setHats(_ path: [String], _ value: PhoneJSON) {
         guard let row = keyboard?.row else { return }
-        await change("hats:" + path.joined(separator: ".")) {
-            try await self.session.setHats(PhoneHatsRow(json: row).with(path, value).json)
-            self.buildKeyboard()
-        }
+        session.keepHats(PhoneHatsRow(json: row).with(path, value).json)
+        buildKeyboard()
     }
 
     // MARK: - Reading and changing

@@ -100,7 +100,7 @@ function slotsOf(lines: readonly PhoneLine[]): number[] {
   });
 }
 
-/** The saved row as the computer answered it, or the defaults where it cannot be read, as every window does. */
+/** The row the phone saved, or the defaults where it cannot be read, as every window does. */
 export function settings(raw: string): string {
   let value: unknown = null;
   try {

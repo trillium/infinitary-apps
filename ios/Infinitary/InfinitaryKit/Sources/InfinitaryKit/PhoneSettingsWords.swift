@@ -408,8 +408,8 @@ public struct PhoneRunbooksPage: Decodable, Sendable, Equatable {
     public let foot: String
 }
 
-/// Settings → Keyboard as the script answers it: the rows of the computer's hats row (docs/hats.md, "On the iPhone"), or,
-/// from a computer that keeps no Cursorless row, the words saying to update there.
+/// Settings → Keyboard as the script answers it: the rows of this device's own hats row (docs/hats.md, "On the iPhone"),
+/// or, before it has one and from a computer that keeps none, the words saying to update there.
 public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
     public struct Switch: Decodable, Sendable, Equatable {
         public let title: String
@@ -435,7 +435,7 @@ public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
     }
     public let summary: String
     public let update: String?
-    /// The row as the script read it, which a change hands back to the computer whole with one field changed.
+    /// The row as the script read it, which a change saves whole with one field changed.
     public let row: PhoneJSON?
     public let cursorless: Switch?
     public let showOnStart: Switch?

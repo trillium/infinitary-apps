@@ -20,7 +20,7 @@ import JavaScriptCore
         self.engine = engine
     }
 
-    /// The computer's row as it answered, or the defaults where it cannot be read, as every window reads it.
+    /// This device's saved row, or the defaults where it cannot be read, as every window reads the computer's.
     public func row(_ raw: PhoneJSON?) -> PhoneHatsRow {
         let text = (try? String(data: JSONEncoder().encode(raw ?? .null), encoding: .utf8)) ?? "null"
         let read = (try? call("settings", text, as: PhoneJSON.self)) ?? .null
@@ -85,8 +85,8 @@ import JavaScriptCore
     }
 }
 
-/// The computer's Cursorless row as the script read it: the switch and Show hats at start, and the whole row, which
-/// the phone hands back to the script and to the computer as it came.
+/// This device's Cursorless row as the script read it: the switch and Show hats at start, and the whole row, which
+/// the phone hands back to the script and saves as it came.
 public struct PhoneHatsRow: Sendable, Equatable {
     public let json: PhoneJSON
     public var enabled: Bool { json["enabled"].flag }

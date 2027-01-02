@@ -1376,8 +1376,9 @@ export type PhoneKeyboardPercent = {
 };
 
 /**
- * Settings → Keyboard on the phone: the rows of the computer's hats row (docs/hats.md, "On the iPhone"), in the
- * computer's words. `row` is null when the computer does not list `hats-settings`, and the page then says to update there.
+ * Settings → Keyboard on the phone: the rows of the device's own hats row (docs/hats.md, "On the iPhone"), in the
+ * computer's words. `hats` is null while the device has none to start from, since the computer does not list
+ * `hats-settings`, and the page then says to update there.
  */
 export type PhoneKeyboard =
   | { summary: string; update: string }

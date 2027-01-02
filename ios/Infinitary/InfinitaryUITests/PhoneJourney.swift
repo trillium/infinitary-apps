@@ -136,7 +136,7 @@ import XCTest
     var phoneThemeTiles: XCUIElement { app.descendants(matching: .any)["phone-theme"].firstMatch }
 
     /// INF-14041, the captain's picks: Settings shows one side at a time under a switch, First mate (the computer's
-    /// rows) as it opens and This phone or This iPad (this device's own Notifications, Appearance, Secrets approvals
+    /// rows) as it opens and This phone or This iPad (this device's own Notifications, Keyboard, Appearance, Secrets approvals
     /// and About).
     var phoneSettingsSides: XCUIElement { app.segmentedControls["phone-settings-sides"] }
 

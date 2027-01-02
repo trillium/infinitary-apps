@@ -86,14 +86,12 @@ extension PhoneJourney {
         XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
         // INF-3454: Integrations joins the list once the computer answers its connections, in the desktop's place.
         XCTAssertTrue(integrations.waitForPresence(timeout: 20), app.debugDescription)
-        // INF-3563: the sections the computer answers join the list together. Keyboard comes first, right after Your
-        // computer, for every joined computer: one without the Cursorless hats row gets a Keyboard page saying to
-        // update there (docs/hats.md, "On the iPhone"). INF-4241: their order, each in the desktop's place, is the
-        // settings-pages part's to read (testSettingsPages); the keys below need them listed.
-        let computerSections = ["keyboard", "projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
+        // INF-3563: the sections the computer answers join the list together. INF-4241: their order, each in the
+        // desktop's place, is the settings-pages part's to read (testSettingsPages); the keys below need them listed.
+        let computerSections = ["projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
         for row in computerSections { XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription) }
         // INF-14041: General and Devices are gone, and this phone's own pages wait on the other side.
-        for gone in ["general", "devices", "appearance", "about"] {
+        for gone in ["general", "devices", "keyboard", "appearance", "about"] {
             XCTAssertFalse(app.buttons["phone-settings-\(gone)"].exists, "No \(gone) row on the First mate side: \(app.debugDescription)")
         }
         XCTAssertFalse(app.staticTexts["app-version"].exists, "Version content lives on About, not the list")
@@ -106,7 +104,7 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["add-computer"].waitForPresence(timeout: 10), app.debugDescription)
         try await settingsBack()
         waitForSteadyTarget(integrations)
-        // Down passes the sections the computer answers (the hats and settings-pages parts open them) to Integrations.
+        // Down passes the sections the computer answers (the settings-pages part opens them) to Integrations.
         for _ in 0..<(computerSections.count + 1) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.descendants(matching: .any)["google-section"].waitForPresence(timeout: 10), app.debugDescription)
@@ -125,7 +123,7 @@ extension PhoneJourney {
         app.typeKey(XCUIKeyboardKey.rightArrow.rawValue, modifierFlags: [])
         XCTAssertTrue(about.waitForPresence(timeout: 10), app.debugDescription)
         // About is this side's last row: Down as many times as the side has rows rests there, whichever rows show.
-        let phoneRows = ["notifications", "appearance", "approvals", "about"].filter { app.buttons["phone-settings-\($0)"].exists }
+        let phoneRows = ["notifications", "keyboard", "appearance", "approvals", "about"].filter { app.buttons["phone-settings-\($0)"].exists }
         for _ in 1..<phoneRows.count { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
         app.typeKey("\n", modifierFlags: [])
         XCTAssertTrue(app.staticTexts["app-version"].waitForPresence(timeout: 10), app.debugDescription)

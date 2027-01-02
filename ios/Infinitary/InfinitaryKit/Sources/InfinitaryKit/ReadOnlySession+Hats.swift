@@ -1,23 +1,34 @@
 import Foundation
 
-/// The computer's Cursorless row (`hats-settings`, docs/hats.md "On the iPhone"): the phone's hats follow it and its
-/// Keyboard page saves it. The phone reads it at each welcome, and the computer pushes it whole after every write on
-/// any of its screens.
+/// This device's own Cursorless row (docs/hats.md, "On the iPhone"): the phone's hats follow it and its Keyboard page
+/// saves it here. It is never sent to the computer, whose row its own Settings keeps.
+enum PhoneOwnHats {
+    static let key = "phone-hats"
+
+    static func saved(in defaults: UserDefaults = .standard) -> PhoneJSON? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(PhoneJSON.self, from: $0) }
+    }
+
+    static func save(_ row: PhoneJSON, in defaults: UserDefaults = .standard) {
+        defaults.set(try? JSONEncoder().encode(row), forKey: key)
+    }
+}
+
 extension ReadOnlySession {
+    /// A device with no row of its own starts from the computer's, once, so its hats stay as they were before it kept
+    /// one. It reads no later change there.
     func readHats() {
-        guard homeKeepsHats, contact == "in-reach" else { return }
+        guard hats == nil, homeKeepsHats, contact == "in-reach" else { return }
         Task { [weak self] in
-            guard let value = try? await self?.request(.hats, as: PhoneJSON.self), let self, self.homeKeepsHats else { return }
-            self.hats = value
+            guard let row = try? await self?.request(.hats, as: PhoneJSON.self), case .object = row,
+                  let self, self.hats == nil else { return }
+            self.keepHats(row)
         }
     }
 
-    func heardHats(_ payload: Any?) {
-        if let payload, let row = try? PhoneJSON.read(payload) { hats = row }
-    }
-
-    /// The phone's Keyboard page saves the whole row, as the computer's own Settings does, and every screen follows it.
-    public func setHats(_ row: PhoneJSON) async throws {
-        hats = try await request(.hatsSet, args: [try row.foundation], as: PhoneJSON.self)
+    /// Saves this device's row whole, in or out of the computer's reach.
+    public func keepHats(_ row: PhoneJSON) {
+        hats = row
+        PhoneOwnHats.save(row, in: hatsKept)
     }
 }

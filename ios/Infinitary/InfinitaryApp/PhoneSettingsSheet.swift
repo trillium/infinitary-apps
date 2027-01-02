@@ -53,14 +53,14 @@ struct PhoneSettingsSheet: View {
     private enum Side: Hashable { case computer, phone }
 
     private enum Section: String, CaseIterable {
-        case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations, community
-        case notifications, appearance, approvals, about
+        case computer, projects, intelligence, runbooks, usage, automation, integrations, community
+        case notifications, keyboard, appearance, approvals, about
         var id: String { rawValue }
 
         var side: Side {
             switch self {
-            case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations, .community: .computer
-            case .notifications, .appearance, .approvals, .about: .phone
+            case .computer, .projects, .intelligence, .runbooks, .usage, .automation, .integrations, .community: .computer
+            case .notifications, .keyboard, .appearance, .approvals, .about: .phone
             }
         }
 
@@ -157,7 +157,7 @@ struct PhoneSettingsSheet: View {
         // INF-3454: Integrations shows once the computer answered its connections; one that cannot hides it.
         .task { await session.follow { await google?.refresh() } }
         .task(id: watch) { await follow() }
-        // The Cursorless row comes with the computer's own change notice, which Keyboard reads at once.
+        // Keyboard draws this device's own Cursorless row as soon as the device has one.
         .onChange(of: session.hats) { Task { await settings?.refresh(.keyboard) } }
         .onChange(of: session.homeKeepsHats) { Task { await settings?.refresh(.keyboard) } }
         // Community draws with no answer, so it is drawn again on what this phone knows of the computer.

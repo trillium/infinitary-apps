@@ -1,9 +1,8 @@
 import InfinitaryKit
 import SwiftUI
 
-/// Settings → Keyboard on the phone: the computer's Cursorless rows (docs/hats.md, "On the iPhone"). The phone draws
-/// the hats from the computer's own row, so a switch turned here turns the hats on both; from a computer that keeps no
-/// such row the page says to update Infinitary there.
+/// Settings → Keyboard on the phone: this device's own Cursorless rows (docs/hats.md, "On the iPhone"). A switch turned
+/// here leaves the computer's hats as they are, and turns with the computer in or out of reach.
 struct PhoneKeyboardView: View {
     let page: PhoneKeyboardPage
     let settings: PhoneSettings
@@ -60,7 +59,6 @@ struct PhoneKeyboardView: View {
                     }
                 }
             }
-            PhoneProblemLine(problem: settings.problem)
         }
     }
 
@@ -70,7 +68,6 @@ struct PhoneKeyboardView: View {
             Spacer(minLength: 0)
             Toggle(row.title, isOn: Binding(get: { row.on }, set: { set(path, .bool($0)) }))
                 .labelsHidden().tint(PhoneTheme.accent)
-                .disabled(!settings.canChange || settings.changing.contains(key(path)))
                 .accessibilityIdentifier(id)
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space3)
@@ -95,7 +92,7 @@ struct PhoneKeyboardView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .disabled(off || !settings.canChange || settings.changing.contains(key(path)))
+                    .disabled(off)
                     .accessibilityAddTraits(item.on ? .isSelected : [])
                     .accessibilityIdentifier("hats-\(kind)-\(item.id)")
                     .phoneStop("hats-\(kind)-\(item.id)", ring)
@@ -114,7 +111,7 @@ struct PhoneKeyboardView: View {
             Stepper(row.title, value: Binding(get: { row.value }, set: { set(path, .number(Double($0))) }),
                     in: row.min...row.max, step: Self.step)
                 .labelsHidden()
-                .disabled(off || !settings.canChange || settings.changing.contains(key(path)))
+                .disabled(off)
                 .accessibilityValue(Text(verbatim: "\(row.value)%"))
                 .accessibilityIdentifier(id)
         }
@@ -131,15 +128,10 @@ struct PhoneKeyboardView: View {
         }
     }
 
-    private func key(_ path: [String]) -> String { "hats:" + path.joined(separator: ".") }
-
     private func move(_ row: PhoneKeyboardPage.Percent, _ path: [String], by direction: Int) {
         let next = min(row.max, max(row.min, row.value + direction * Self.step))
         if next != row.value { set(path, .number(Double(next))) }
     }
 
-    private func set(_ path: [String], _ value: PhoneJSON) {
-        guard settings.canChange, !settings.changing.contains(key(path)) else { return }
-        Task { await settings.setHats(path, value) }
-    }
+    private func set(_ path: [String], _ value: PhoneJSON) { settings.setHats(path, value) }
 }

@@ -24,7 +24,7 @@ On the Mac, 22 minutes went to the tests that need a Mac in all 574 files, and t
 
 ## Where it lives
 
-scripts/fork_journey-parts.ts, .github/actions/choose-journeys/action.yml (one command in `select`, the `mac` output and placement key), .github/workflows/journeys.yml (`affected-journeys`: its matrix, name, `FILES` and two artifact names), docs/testing/fork_journey-parts.md, tests/fork_journey-parts.test.ts, tests/journeys-placement-handoff.test.ts, tests/release-workflows-verify-evidence.test.ts
+scripts/fork_journey-parts.ts, .github/actions/choose-journeys/action.yml (one command in `select`, the `mac` output and placement key), .github/workflows/journeys.yml (`affected-journeys`: its matrix, name, `FILES` and two artifact names), docs/testing/fork_journey-parts.md, tests/fork_journey-parts.test.ts, tests/journeys-placement-handoff.test.ts, tests/release-workflows-public-admission.test.ts, tests/release-workflows-verify-evidence.test.ts
 
 ## Checked against upstream
 
@@ -32,6 +32,6 @@ Upstream main 134af6608 has one Mac job for every request. That commit, which is
 
 ## For the merge
 
-Keep the command after journey-budget.ts in the chooser's `select` step, the `mac` output and placement key, and the four places in `affected-journeys` that read it. Keep `matrix: {}` in the two contexts of tests/journeys-placement-handoff.test.ts.
+Keep the command after journey-budget.ts in the chooser's `select` step, the `mac` output and placement key, and the four places in `affected-journeys` that read it. Keep `matrix: {}` in the two contexts of tests/journeys-placement-handoff.test.ts. Keep a key in the matrix entry of a lone Mac job: GitHub starts no job for `[{}]`.
 
 Once upstream's 134af6608 arrives, journey-budget.ts itself starts up to 20 Linux parts for a hosted request with no batch's times. The fork has no batch and no passing verify.yml run, so every journey counts as six minutes there, and an ordinary change would start a part for nearly each file it names, where the fork's own runs measured about half a minute a file. Decide then whether `largeLinuxParts` also holds such a change to five parts.

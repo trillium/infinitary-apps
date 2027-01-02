@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-split-phone-call-test",
+      "reason": "Internal: the iPhone and iPad check of a call that goes on in the background runs as a part of its own instead of inside the voice call's check, which ran near its time limit, with every step kept; nothing a person sees changes."
+    }
+  ]
+}

@@ -1,22 +1,38 @@
 import XCTest
 
-/// The call part's steps for Keep a call going in the background (`PhoneBackgroundCall`, docs/ios.md), the captain's
-/// ask for the iPhone that a call go on after the app is minimized. The simulator never suspends an app and the app's
-/// stand-in sound speaks a steady tone, so these show what the app ends and what it keeps when it leaves the screen,
-/// never that iOS lets a real iPhone's microphone go on.
+/// The call-away part (scripts/phone-test-plan.ts): Keep a call going in the background (`PhoneBackgroundCall`,
+/// docs/ios.md), the captain's ask for the iPhone that a call go on after the app is minimized. The simulator never
+/// suspends an app and the app's stand-in sound speaks a steady tone, so these show what the app ends and what it keeps
+/// when it leaves the screen, never that iOS lets a real iPhone's microphone go on.
 extension PhoneJourney {
     /// The background time these steps give the app (`INFINITARY_TEST_BACKGROUND_TIME`), at whose end a phone that took
     /// its leave closes its connection, and how long a trip away lasts to be past it.
     private static let awayBackgroundTime = 4, pastBackgroundTime: TimeInterval = 7
+
+    /// Data: the call part's own, the disposable home with Grok Voice picked and the phone's test tone as speech.
+    /// Completion: with the switch off a call ends as the app leaves and the line says so; on, as it ships, the call
+    /// goes on away and is still on when the app comes back, and ends on the phone when the voice ends it away.
+    func testCallGoesOnAway() async throws {
+        app.launchEnvironment["INFINITARY_TEST_CALL_SPEECH"] = "tone"
+        try await launchJoined()
+        try await callEndsAsTheAppLeaves()
+        try await callGoesOnAway()
+    }
+
+    /// The call part's launch with Keep a call going in the background off, where a call ends as the app leaves: a
+    /// launch argument, since the trip to Settings the switch takes is the call-away part's.
+    func callsEndOnLeaving() {
+        // The switch reads a Bool, and a bare NO is handed over as text, which reads as no choice kept: on.
+        app.launchArguments += ["-phone-background-call", "<false/>"]
+    }
 
     private var awayCallStart: XCUIElement { app.buttons["call-start"] }
     private var awayCallProblem: XCUIElement { app.staticTexts["call-problem"] }
 
     /// Settings → Appearance, Keep a call going in the background: turned by a tap, or on an iPad by keys, where the
     /// page opens on Theme and the down arrow passes Language, Swipe to decide, More room for cards, Read cards aloud
-    /// and Show a pin on each task on its way. It ships on, and the call part turns it off before its step that leaves
-    /// the app, where a call ends as the app leaves.
-    func turnBackgroundCall(on: Bool, byKeys: Bool = false) {
+    /// and Show a pin on each task on its way.
+    private func turnBackgroundCall(on: Bool, byKeys: Bool = false) {
         chromeBackOnPhone(in: app)
         tapOnPhone(app.buttons["phone-settings"])
         showThisPhoneSide()
@@ -39,12 +55,24 @@ extension PhoneJourney {
         closeComputerDetails()
     }
 
-    /// With the switch on, as it ships: a call goes on while the app is away past its background time and is still on
-    /// when the app comes back, and one the voice ends while the app is away is over on the phone too, which then lets
-    /// its connection go and is in reach again when opened.
-    func callGoesOnAway() async throws {
+    /// The switch ships on; turned off, it has the app end the call as it leaves and say so on return.
+    private func callEndsAsTheAppLeaves() async throws {
+        turnBackgroundCall(on: false)
+        XCTAssertTrue(awayCallStart.waitForPresence(timeout: 30), app.debugDescription)
+        tapOnPhone(awayCallStart)
+        awayCallIsOn()
+        leaveTheApp()
+        try await callReads("With the switch off, leaving the app closes the voice") { $0.opened == 1 && $0.closed == 1 }
+        app.activate()
+        XCTAssertTrue(awayCallProblem.waitForPresence(timeout: 35), app.debugDescription)
+        XCTAssertEqual(awayCallProblem.label, "The call ended when you left the app.")
+    }
+
+    /// With the switch on, kept off until then across a fresh launch: a call goes on while the app is away past its
+    /// background time and is still on when the app comes back, and one the voice ends while the app is away is over on
+    /// the phone too, which then lets its connection go and is in reach again when opened.
+    private func callGoesOnAway() async throws {
         app.terminate()
-        app.launchEnvironment.removeValue(forKey: "INFINITARY_TEST_CALL_REFUSED")
         app.launchEnvironment["INFINITARY_TEST_BACKGROUND_TIME"] = String(Self.awayBackgroundTime)
         try await launchPhoneApp(app)
         reach("Live", timeout: 20)
@@ -88,11 +116,15 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["call-time"].waitForPresence(timeout: 20), app.debugDescription)
     }
 
+    private func leaveTheApp() {
+        XCUIDevice.shared.press(.home)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.app.state != .runningForeground }, object: nil, timeout: 10), .completed, "Home leaves the app")
+    }
+
     /// Presses Home and stays away past the app's background time. The call stays open at the voice all the while, and
     /// the voice goes on hearing the phone after that time is over.
     private func stayAway(opened: Int, closed: Int) async throws {
-        XCUIDevice.shared.press(.home)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.app.state != .runningForeground }, object: nil, timeout: 10), .completed, "Home leaves the app")
+        leaveTheApp()
         try await staysTrue(Self.pastBackgroundTime, "The call ended while the app was away") {
             let now = try await self.callState()
             return now.opened == opened && now.closed == closed

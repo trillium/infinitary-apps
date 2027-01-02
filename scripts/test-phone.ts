@@ -809,9 +809,9 @@ const onePart = async () => {
   await demo.prepare();
   // INF-3563: only the parts that read the phone's Settings pages, and the one whose card offers a new version of a
   // shared runbook, start their computer with accounts, projects, recorded usage, automations and Community's list;
-  // every other part's computer stays as it was. Only the hats part's computer keeps Cursorless on.
+  // every other part's computer stays as it was. The fork's: hats keeps Cursorless on, and call-away has call's voice.
   fixture = await startPhoneHome(root, recording, { settings: values.part![0]!.startsWith("settings-") || values.part![0] === "cards-new-version", call: ["call", "cards-capture"].includes(values.part![0]!),
-    browser: values.part![0] === "browser", hats: values.part![0] === "hats",
+    browser: values.part![0] === "browser", hats: values.part![0] === "hats", ...(values.part![0] === "call-away" && { call: true }),
     launch: values.test?.includes(PHONE_STORE_TEST) });
   writeFileSync(join(evidence, "published-client.json"), JSON.stringify(await fixture.checkPublishedClient(), null, 2));
   const destination = ["-parallel-testing-enabled", "NO", "-destination", `platform=iOS Simulator,id=${owned}`,

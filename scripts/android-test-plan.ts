@@ -230,14 +230,9 @@ export const ANDROID_PARTS = [
  * the parity test's counterpart rule; nothing else is exempt.
  */
 export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string }[] = [
-  {
-    part: "screens",
-    why: "a program reads the front card of a screen, and docs/screens.md defines a screen as a desktop window or an iPhone or iPad app; the Android app has no screen of that kind yet",
-  },
-  {
-    part: "hats",
-    why: "Cursorless hats ship on iPhone and iPad only (docs/hats.md, \"On the iPhone\"); the Android app draws no hats, so it has nothing for the part to check",
-  },
+  { part: "screens", why: "a program reads the front card of a screen, and docs/screens.md defines a screen as a desktop window or an iPhone or iPad app; the Android app has no screen of that kind yet" },
+  { part: "hats", why: "Cursorless hats ship on iPhone and iPad only (docs/hats.md, \"On the iPhone\"); the Android app draws no hats, so it has nothing for the part to check" },
+  { part: "call-away", why: "a call goes on in the background on iPhone and iPad only (docs/ios.md, \"A call that goes on in the background\"); the Android app ends its call as it leaves, which its call part checks" },
 ];
 
 /** The rows with every optional field in view, for code that reads a field only some rows carry. */

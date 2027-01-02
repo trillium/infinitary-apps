@@ -13,6 +13,7 @@ extension PhoneJourney {
     /// mute, the spoken message and each end show on the phone; and no call is left open at the voice.
     func testCallTheFirstMate() async throws {
         app.launchEnvironment["INFINITARY_TEST_CALL_SPEECH"] = "tone"
+        callsEndOnLeaving()
         try await launchJoined()
         let added = try await home("call-card")
         let other = try XCTUnwrap(added["title"] as? String)
@@ -67,7 +68,6 @@ extension PhoneJourney {
         try await callInArabicAtTwiceTheTextSize()
         try await callWithoutTheMicrophone()
         try await callNotOffered()
-        try await callGoesOnAway()
     }
 
     /// INF-15922's approved plan, "one bubble and one line per exchange": the bubble opens with the spoken mark, fills as
@@ -300,7 +300,6 @@ extension PhoneJourney {
         callProblem("The call dropped.")
         picture("call-dropped")
 
-        turnBackgroundCall(on: false)
         tapOnPhone(app.buttons["call-problem-action"])
         callIsOn()
         XCUIDevice.shared.press(.home)

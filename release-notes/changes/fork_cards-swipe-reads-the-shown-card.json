@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cards-swipe-reads-the-shown-card",
+      "reason": "Tests only: the iPhone and iPad swipe check reads the shown card's place by its title, since the card waiting under it can be built first and was read in its stead. The app is unchanged."
+    }
+  ]
+}

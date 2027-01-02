@@ -506,15 +506,6 @@ import XCTest
                    withVelocity: .fast, thenHoldForDuration: 1.2)
     }
 
-    /// The shown card's frame, which holds the part that stays and the scroller: named card-frame while its choices stay
-    /// at its foot, and card-scroll, beside its scroller of that name, while they scroll; a frame holding only its
-    /// scroller is it.
-    var shownCardFrame: XCUIElement {
-        app.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier == 'card-frame' OR (identifier == 'card-scroll' AND elementType != %d)",
-            XCUIElement.ElementType.scrollView.rawValue)).firstMatch
-    }
-
     func showCard(_ title: String) {
         if app.staticTexts["card-title"].label == title { return }
         // INF-1651: a pick made while the shown card finishes drawing is lost with the menu still open, so the pager

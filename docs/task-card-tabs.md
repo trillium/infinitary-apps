@@ -283,7 +283,15 @@ While the record shows a view the strip has no tab for, no tab reads as selected
 Inside the Timeline tab the lanes are one Tab stop: the up and down arrows, Home and End move between lanes, and each lane reads its name and total.
 Inside the Files tab each card link, file row button, thumbnail and Listen button is a Tab stop, and Enter or Space acts on it.
 Inside the Crewmate tab the transcript is one Tab stop that scrolls by keys, each fold, hidden secret, Show the card and Stop are Tab stops, and the prompt takes Enter to send and ⌃C to interrupt.
-In this fork, Go to the card's reply (⇧⌘L) on a task's own card reaches the prompt: from Info, Timeline, Cards, Files or Activity it shows the Crewmate tab and puts the caret in the prompt, and Go to the card's reply and clear it (⌃⇧⌘L) also empties it, while Settings → Keyboard's "Reply keys reach the Crewmate box" is on and the task is open with a crewmate started (`docs/keyboard.md`, "Go to the card's reply").
+In this fork,
+Go to the card's reply (⇧⌘L) on a task's own card reaches the prompt:
+from Info,
+Timeline,
+Cards,
+Files or Activity it shows the Crewmate tab and puts the caret in the prompt,
+and Go to the card's reply and clear it (⌃⇧⌘L) also empties it,
+while Settings → Keyboard's "Reply keys reach the Crewmate box" is on and the task is open with a crewmate started (`docs/keyboard.md`,
+"Go to the card's reply").
 
 ## Tests
 

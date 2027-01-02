@@ -159,6 +159,7 @@ describe("a change to the Settings words bundle", () => {
       "shortcuts",
       "talk-tasks",
       "cards-capture",
+      "cards-merge",
       "cards-swipe",
       "panels",
       "big-home",

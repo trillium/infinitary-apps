@@ -571,6 +571,8 @@ describe("the whole script over every order of events", () => {
             const order = [...told, name];
             if (broken.length > 0 && wrong.length < 5)
               wrong.push(`${order.join(", ")}: ${broken.join(", ")}`);
+            // Nothing follows the last round, and its worlds would take the file past its share of memory.
+            if (depth === depths - 1) continue;
             // Two orders that leave GitHub the same go on the same way, so only one is followed.
             const state = shapeOf(after);
             if (seen.has(state)) continue;

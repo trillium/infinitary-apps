@@ -902,7 +902,7 @@ with small hooks in `services.ts`,
 - **A failed check** keeps the present sign-in, logs why without any token, and retries after 1, 5, 15, 30 and 60 minutes (`GITHUB_CLI_RETRY_MS`).
 - **Its row**:
   Settings -> Integrations shows the switch above the home group and,
-  under each github.com row of a computer that holds a github.com sign-in,
+  under the first github.com account's row of a computer that holds a github.com sign-in (before Commits as),
   "GitHub CLI passed at <date and time>" or the check that kept the present sign-in,
   each fact said once,
   with when the next try is due (`inf:forges:cli-preference`,
@@ -917,7 +917,7 @@ with small hooks in `services.ts`,
   while that card waits,
   the computer is tried again at each retry wait,
   so `gh auth login` is picked up.
-  A newly added computer whose setup card asks for its first GitHub sign-in is tried the same way, as if a card waited.
+  A newly added computer whose setup card asks for its first GitHub sign-in is tried the same way, as if a card waited, unless its last try already passed: then a Sign out of GitHub there stays.
   A sign-in that reads ok by the time GitHub CLI has been tried raises no card, even when the app's old saved token would not go.
   A sign-in already through GitHub CLI that GitHub refused raises the card as it does with the setting off.
   The preference covers a computer's first github.com account only:

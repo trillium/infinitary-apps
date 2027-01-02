@@ -80,7 +80,7 @@ export function GitHubCliPreferenceRow() {
   );
 }
 
-/** The check's own words; the three that carry their detail from the core (`other-account`, `missing-access`, `token-remains`) are said from it. */
+/** The check's own words; `other-account` and `missing-access` are said from the core's detail, which names the accounts or the access, and `token-remains` has its own sentence. */
 const CHECK_WORDS: Partial<Record<GitHubCliCheck, () => string>> = {
   "gh-missing": m.settingsGitHubCliGhMissing,
   "gh-signed-out": m.settingsGitHubCliGhSignedOut,

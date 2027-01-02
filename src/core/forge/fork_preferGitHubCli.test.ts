@@ -525,9 +525,11 @@ describe("the home's schedule over its computers", () => {
       expect(s.prefer.view().rows.map((row) => row.outcome.ok)).toEqual([true]),
     );
 
+    // The first try must have ended, or a second report returns the run still held.
+    await new Promise((done) => setTimeout(done, 0));
     said.row = null;
     s.prefer.reported("mini1", true);
-    await Promise.resolve();
+    await new Promise((done) => setTimeout(done, 0));
 
     expect(s.asked).toHaveLength(1);
     s.prefer.stop();

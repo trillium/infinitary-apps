@@ -1123,10 +1123,10 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+shellCardSearchWaitsScreen
 shellLastTurnRevertWaiting
 shellLastTurnWaiting
 shellLastTurnWaitingFold
-shellCardSearchWaitsScreen
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup

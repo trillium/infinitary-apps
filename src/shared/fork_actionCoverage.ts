@@ -8,6 +8,11 @@ export const FORK_ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExc
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "Captain-only saved card presentation; an agent never snoozes, and the first mate brings a snoozed card back only when asked",
   ],
+  "inf:accounts:use-anyway": [
+    "consent",
+    // i18n-exempt: an inventory reason the channel parity test reads, never shown
+    "The captain's own Use anyway on a task record, which passes a rule they set; asked to, the first mate changes the rule itself with account-use-when",
+  ],
   "inf:voice-service:set": [
     "consent",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown

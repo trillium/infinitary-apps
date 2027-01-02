@@ -100,6 +100,7 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.task.pin", ["inf:task:pin"], "task:pin"],
   ["action.task.steer", ["inf:task:steer"], "input"],
   ["action.task.switch-effort", ["inf:task:switch-effort"], "input"],
+  ["action.task.use-anyway", ["inf:accounts:use-anyway"], "input"],
   ["action.task.interrupt", ["inf:task:interrupt"], "task:interrupt"],
   ["action.task.browser-stop", ["inf:browser:stop"], "task:browser-stop"],
   ["action.task.browser-reopen", ["inf:browser:reopen"], "task:browser-reopen"],

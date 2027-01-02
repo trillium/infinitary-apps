@@ -57,6 +57,8 @@ describe("the Settings buttons that run on the captain's words", () => {
         "inf:browsers:any-device",
         // Only the person ends an address's refusal of their account.
         "inf:accounts:try-again",
+        // Only the captain's click lets one task past a rule they set; their words change the rule itself.
+        "inf:accounts:use-anyway",
         // Which copy is the person's own, which decides what a later share sends out.
         "inf:settings:listings:link",
       ].sort(),

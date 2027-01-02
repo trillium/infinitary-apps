@@ -28,7 +28,9 @@ import { APP_WINDOW } from "./window";
  * The captain then held the change "until hats move in step": hats moved by a
  * scroll listener trail their words, since the page hears of a scroll a frame
  * or more after the browser drew it. So a page that never hears of a scroll
- * still shows each hat over its word.
+ * still shows each hat over its word. What moves with a hat or covers it stays
+ * so: the name in an empty box goes with its hat, and hat mode's line reads
+ * clear of the hats under it, as before hats moved with a scroll.
  */
 
 const SCROLL = 64;
@@ -70,6 +72,11 @@ const drawn = () =>
 const hatOf = (word: string) =>
   [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")].find(
     (hat) => hat.dataset.hatWord === word,
+  );
+/** The name the overlay writes inside an empty text box. */
+const nameOf = (name: string) =>
+  [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hats-label]")].find(
+    (label) => label.textContent === name,
   );
 const shows = (hat: HTMLElement) => getComputedStyle(hat).visibility !== "hidden";
 const column = () => document.getElementById("column") as HTMLElement;
@@ -225,11 +232,11 @@ test("hats move in step: a page that never hears of the scroll shows each hat ov
 
   const after = place();
   for (const pane of Object.keys(before) as (keyof typeof before)[]) {
-    expect(Math.abs(after[pane].x - before[pane].x), pane).toBeLessThan(0.5);
-    expect(Math.abs(after[pane].y - before[pane].y), pane).toBeLessThan(0.5);
+    expect.soft(Math.abs(after[pane].x - before[pane].x), pane).toBeLessThan(0.5);
+    expect.soft(Math.abs(after[pane].y - before[pane].y), pane).toBeLessThan(0.5);
   }
-  expect(hatOf("cardword")?.getBoundingClientRect().top).toBeCloseTo(card - SCROLL, 0);
-  expect(hatOf("reed3")?.getBoundingClientRect().top).toBeCloseTo(typed - 40, 0);
+  expect.soft(hatOf("cardword")?.getBoundingClientRect().top, "card").toBeCloseTo(card - SCROLL, 0);
+  expect.soft(hatOf("reed3")?.getBoundingClientRect().top, "text box").toBeCloseTo(typed - 40, 0);
 });
 
 test("hats move in step far down a transcript longer than one animation covers", async () => {
@@ -257,6 +264,20 @@ test.each([
   "in %s, hats move with their words as a column, a card in it, a text box and a fold scroll, before any scan",
   async (_browser, timelines) => {
     if (!timelines) vi.stubGlobal("ScrollTimeline", undefined);
+    // Two empty boxes the overlay writes the names of: one scrolls out of the column with its line, one stays in view.
+    const rows = column().querySelectorAll("p");
+    for (const [row, name] of [
+      [0, "leaver"],
+      [5, "keeper"],
+    ] as const)
+      rows[row]?.insertAdjacentHTML(
+        "beforeend",
+        ` <input aria-label="${name}" style="width:90px;height:16px;padding:0;border:0;font:16px monospace">`,
+      );
+    const keeper = column().querySelector('[aria-label="keeper"]') as HTMLElement;
+    const nameAgainstBox = () =>
+      (nameOf("keeper")?.getBoundingClientRect().top ?? Number.NaN) -
+      keeper.getBoundingClientRect().top;
     await settle();
     const landed = rescanHats(true);
     await settle();
@@ -266,6 +287,9 @@ test.each([
     const against = Object.fromEntries(kept.map((word) => [word, hatAgainstWord(word)]));
     const gone = ["kiwi0", "plum0"].filter((word) => hatOf(word));
     expect(gone.length).toBeGreaterThan(0);
+    const named = nameAgainstBox();
+    expect(named).not.toBeNaN();
+    expect(nameOf("leaver")).toBeTruthy();
     const header = { hat: hatOf("header")?.getBoundingClientRect(), at: hatAgainstWord("header") };
     const card = hatOf("cardword")?.getBoundingClientRect();
     const boxHats = ["reed0", "reed2", "reed3"].map((word) => hatOf(word)?.getBoundingClientRect());
@@ -287,6 +311,9 @@ test.each([
     // The column's first paragraph scrolled above the column's top, out of sight, as the fold's first line did above the fold's.
     for (const word of [...gone, "fern0"])
       expect(shows(hatOf(word) as HTMLElement), word).toBe(false);
+    // The name in an empty box goes with its box, and hides with it.
+    expect.soft(Math.abs(nameAgainstBox() - named), "keeper").toBeLessThan(0.5);
+    expect.soft(shows(nameOf("leaver") as HTMLElement), "leaver").toBe(false);
     // The header sticks at the column's top, and its hat stays over it.
     expect(hatOf("header")?.getBoundingClientRect().top).toBeCloseTo(
       header.hat?.top ?? Number.NaN,
@@ -318,6 +345,38 @@ test.each([
       expect(hatOf(word)?.getBoundingClientRect().top, word).toBeCloseTo(followed[word] ?? 0, 0);
   },
 );
+
+test("hat mode's line covers the hats of the words under it", async () => {
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    scroller(
+      "under",
+      "position:fixed;left:0;right:0;top:0;height:56px",
+      Array.from({ length: 4 }, (_, n) =>
+        Array.from({ length: 30 }, (_, at) => `${"abcd"[n]}${at}`).join(" "),
+      ).join("\n"),
+    ),
+  );
+  await settle();
+  await act(async () => startTaking());
+  await settle();
+  const line = document.querySelector("[data-hats-status]") as HTMLElement;
+  const box = line.getBoundingClientRect();
+  const middles = [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")].map(
+    (hat) => {
+      const at = hat.getBoundingClientRect();
+      return { x: at.left + at.width / 2, y: at.top + at.height / 2 };
+    },
+  );
+  const covered = middles.filter(
+    ({ x, y }) => x > box.left && x < box.right && y > box.top && y < box.bottom,
+  );
+  expect(covered.length).toBeGreaterThan(0);
+  // The overlay lets every click through, so the topmost of what it draws is asked with that off.
+  (document.querySelector("[data-hats-overlay]") as HTMLElement).style.pointerEvents = "auto";
+  for (const { x, y } of covered)
+    expect(line.contains(document.elementFromPoint(x, y)), `${x},${y}`).toBe(true);
+});
 
 test("hat mode's held hats follow a scroll, a dropped row's hat hides, and the keys still take the same word", async () => {
   await settle();

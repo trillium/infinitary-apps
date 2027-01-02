@@ -163,10 +163,11 @@ class HatTracks {
 
   constructor(private readonly root: ShadowRoot) {
     // What no scroller carries, and the overlay's status line, stays where the window puts it.
+    // It is last, so the status line covers the hats of every track.
     root.append(document.createElement("slot"));
   }
 
-  /** Makes the tracks these hats are slotted into, as the window is now, and lets the others go. */
+  /** Makes the tracks these hats are slotted into and lets the others go; `follow` then puts them over their scrollers. */
   draw(carried: readonly Carried[]): void {
     const reaches = new Map<string, number>();
     for (const { carriers, reach } of carried) {
@@ -182,7 +183,6 @@ class HatTracks {
         this.tracks.delete(slot);
       } else track.reach = reach;
     }
-    this.follow();
   }
 
   /** Keeps every track over its scroller's box and scroll as they are now. */
@@ -205,7 +205,7 @@ class HatTracks {
     words.name = slot;
     mover.append(words);
     clip.append(mover);
-    (parent?.mover ?? this.root).append(clip);
+    (parent?.mover ?? this.root).prepend(clip);
     this.tracks.set(slot, { scroller: last.scroller, parent, clip, mover, reach: 0, runs: {} });
     return slot;
   }

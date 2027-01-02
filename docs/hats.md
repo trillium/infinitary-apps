@@ -173,11 +173,14 @@ so the hats stay one flat list in the overlay,
 and the animations,
 which never finish,
 are not among `document.getAnimations()`.
+The tracks come before the overlay's other contents,
+so hat mode's line and a refusal's words cover the hats under them.
 On every scroll event the overlay adds what else moved a word since its measure,
 such as a header that started to stick,
 a one-line box that scrolled its value or a row that grew,
 and hides a hat whose letter's middle left the window or a box that cuts its word,
 such as the pane it scrolled out of or the text box it scrolled past.
+The name or tag in an empty box moves and hides with the box's hat.
 A browser without scroll timelines, which may show the web view, moves every hat on the scroll event alone, so there a hat can trail its word for a frame or a few.
 A hat whose word's element left the page hides until the next scan, since its word is gone: a long list stops drawing rows far outside its box (`docs/renderer.md`, "Long lists").
 A header that sticks while the words under it scroll keeps its hats where they are, since its text did not move.
@@ -735,7 +738,9 @@ a hat whose word left the column,
 the box or the fold hides,
 the header keeps its hat,
 the next scan draws each kept hat where it already was,
-and in hat mode a moved hat's keys still take its word and the hat of a row a long list stopped drawing hides.
+the name in an empty box goes with its box and hides with it,
+and in hat mode the line covers the hats under it,
+a moved hat's keys still take its word and the hat of a row a long list stopped drawing hides.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.

@@ -50,6 +50,12 @@ function hatBox(hat: PlacedHat, settings: HatsView["settings"]): { size: number;
   };
 }
 
+/** The empty text box whose name or tag the overlay writes inside it: a box that shows a hint of its own needs none. */
+function namedBox(hat: PlacedHat): NonNullable<HatLine["empty"]> | null {
+  const empty = hat.line.empty;
+  return empty && empty.kind !== "hint" ? empty : null;
+}
+
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
  * Cursorless is on and hats show, scans the window's words on change, and
@@ -107,12 +113,17 @@ export function HatsOverlay() {
     const shifts = hatShifts(drawn.current);
     hatTracks(overlay).follow();
     const elements = overlay.querySelectorAll<HTMLElement>(":scope > [data-hat]");
-    shifts.forEach((shift, at) => {
-      const element = elements[at];
-      if (!element) return;
+    const names = overlay.querySelectorAll<HTMLElement>(":scope > [data-hats-label]");
+    let named = 0;
+    drawn.current.forEach((hat, at) => {
+      const shift = shifts[at] ?? null;
       const moved = shift !== null && (shift.x !== 0 || shift.y !== 0);
-      element.style.translate = moved ? `${shift.x}px ${shift.y}px` : "";
-      element.style.visibility = shift?.shown === false ? "hidden" : "";
+      // The name in an empty box goes where its hat goes.
+      for (const part of [elements[at], namedBox(hat) ? names[named++] : undefined]) {
+        if (!part) continue;
+        part.style.translate = moved ? `${shift.x}px ${shift.y}px` : "";
+        part.style.visibility = shift?.shown === false ? "hidden" : "";
+      }
     });
   }, []);
   // A round's hats were measured before they render, and a scroll may come between.
@@ -424,8 +435,8 @@ export function HatsOverlay() {
       aria-hidden={taking ? undefined : true}
     >
       {hats.map((hat) => {
-        const empty = hat.line.empty;
-        if (!empty || empty.kind === "hint") return null;
+        const empty = namedBox(hat);
+        if (!empty) return null;
         const carriers = carriersOfHat(hat);
         const content = inContent(carriers);
         return (

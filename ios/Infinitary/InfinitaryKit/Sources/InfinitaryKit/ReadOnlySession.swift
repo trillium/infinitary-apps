@@ -900,7 +900,7 @@ import Observation
         PhoneContract.homeMoveReachPhone,
         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses,
         PhoneContract.callVoiceCardIds, PhoneContract.callVoiceSections,
-        PhoneContract.callBetweenParts, PhoneContract.callTurns, PhoneContract.browserDialogs, PhoneContract.callEndLimited, PhoneContract.screens,
+        PhoneContract.callBetweenParts, PhoneContract.cardsDelta, PhoneContract.callTurns, PhoneContract.browserDialogs, PhoneContract.callEndLimited, PhoneContract.screens,
         PhoneContract.cardPages, PhoneContract.dailyLock, PhoneContract.cardIdLinks, PhoneWindowRun.change,
     ]
 

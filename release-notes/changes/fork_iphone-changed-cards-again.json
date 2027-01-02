@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "iphone-changed-cards-again",
+      "kind": "fix",
+      "area": "devices",
+      "title": "iPhone and iPad are sent only the cards that changed again",
+      "body": "Each time one card changed, your iPhone or iPad was sent every open card again, which is slow on a weak connection when many are open. Now it gets the full list once when it connects, and after that only the cards that changed.",
+      "noPicture": "Cards look the same; they arrive sooner.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

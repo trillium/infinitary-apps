@@ -32,6 +32,9 @@ outputs:
     value: ${{ steps.select.outputs.count }}
   files:
     value: ${{ steps.select.outputs.files }}
+  mac:
+    description: The Mac's jobs when a large change needs several (scripts/fork_journey-parts.ts); empty when one holds them all
+    value: ${{ steps.select.outputs.mac }}
   project-mac:
     value: ${{ steps.select.outputs.project-mac }}
   linux-count:
@@ -308,11 +311,13 @@ runs:
       run: |
         node scripts/affected-journeys.ts --named "$NAMED" --json > "$RUNNER_TEMP/affected.json"
         node scripts/journey-budget.ts --base "$REPEAT_BASE" --selection "$RUNNER_TEMP/affected.json" --timings "$RUNNER_TEMP/journey-times" --linux-timings "$RUNNER_TEMP/linux-journey-times" --linux-jobs "$RUNNER_TEMP/linux-journey-jobs.json" --hosted-timings "$RUNNER_TEMP/hosted-journey-times" --hosted-jobs "$RUNNER_TEMP/hosted-journey-jobs.json" --platforms "$PLATFORMS" $EVERY > "$RUNNER_TEMP/placement.json"
+        node scripts/fork_journey-parts.ts --base "$REPEAT_BASE" --placement "$RUNNER_TEMP/placement.json" $HOSTED
       env:
         NAMED: ${{ inputs.files }}
         PLATFORMS: ${{ inputs.platforms || 'linux' }}
         REPEAT_BASE: ${{ inputs.repeat-base }}
         EVERY: ${{ inputs.every-on-mac == 'true' && '--every-on-mac' || '' }}
+        HOSTED: ${{ inputs.hosted-timings == 'true' && '--hosted' || '' }}
     # Whether this request's Linux files hold every journey the branch's
     # chooser lists, so journeys.yml's mark-the-change-proved can post the
     # branch check's status "Journeys the change requests" success
@@ -350,6 +355,7 @@ runs:
       env:
         COUNT: ${{ steps.select.outputs.count }}
         FILES: ${{ steps.select.outputs.files }}
+        MAC: ${{ steps.select.outputs.mac }}
         PROJECT_MAC: ${{ steps.select.outputs.project-mac }}
         LINUX_COUNT: ${{ steps.select.outputs.linux-count }}
         LINUX: ${{ steps.select.outputs.linux }}
@@ -357,8 +363,8 @@ runs:
         JOURNEYS: ${{ steps.covers.outputs.journeys }}
       run: |
         node -e '
-          const {COUNT, FILES, PROJECT_MAC, LINUX_COUNT, LINUX, PROVES, JOURNEYS} = process.env;
-          const placement = {count: COUNT, files: FILES, "project-mac": PROJECT_MAC, "linux-count": LINUX_COUNT, linux: LINUX, proves: PROVES, journeys: JOURNEYS};
+          const {COUNT, FILES, MAC, PROJECT_MAC, LINUX_COUNT, LINUX, PROVES, JOURNEYS} = process.env;
+          const placement = {count: COUNT, files: FILES, mac: MAC || undefined, "project-mac": PROJECT_MAC, "linux-count": LINUX_COUNT, linux: LINUX, proves: PROVES, journeys: JOURNEYS};
           require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT, `placement=${JSON.stringify(placement)}\n`);
         '
 

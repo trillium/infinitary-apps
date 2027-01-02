@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-journey-parts",
+      "reason": "Spreads the end-to-end run of a change that edits many journeys over enough Linux and Mac jobs to end inside their time limits; it changes only how the repository is checked."
+    }
+  ]
+}

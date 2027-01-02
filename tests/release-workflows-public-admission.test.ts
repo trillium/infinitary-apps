@@ -185,7 +185,8 @@ describe("public CI admission", () => {
     for (const [, call] of calls) follow(String(call.uses).replace("./", ""), { ...call.with });
     // INF-24011's approved card: "Linux checks first; Macs only for versions that pass them".
     // The one job counted here starts only for the Mac files the chooser places, and it places none for Linux alone.
-    const macJourneys = ".github/workflows/journeys.yml:affected-journeys macos-15";
+    // The lone Mac job's matrix entry names an empty part, which the label joins between the two.
+    const macJourneys = ".github/workflows/journeys.yml:affected-journeys  macos-15";
     expect(reached.filter((line) => line.includes("macos"))).toEqual([macJourneys]);
     expect(contributors.journeys?.with).toHaveProperty("platforms", "linux");
     expect(contributors.journeys?.with).not.toHaveProperty("mac_once");

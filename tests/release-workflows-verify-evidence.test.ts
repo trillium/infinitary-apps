@@ -584,7 +584,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         step.uses?.startsWith("actions/upload-artifact@") &&
         step.with?.path === `Application Support/firstmate/${out}/`,
     );
-    expect(kept?.with?.name).toBe("e2e-alone-mac");
+    expect(workflowString(String(kept?.with?.name), { matrix: {} })).toBe("e2e-alone-mac");
     expect(
       ["success", "failure", "skipped"].map((outcome) => stepRuns(kept, { e2e: outcome })),
     ).toEqual([true, true, false]);

@@ -1826,6 +1826,7 @@ export class FirstmateAgent {
               failureFacts(end, access, this.options.settings.getHoldDuringCondense()),
             )
           : undefined,
+        failed && failureFacts(end, access, this.options.settings.getHoldDuringCondense())?.queued,
       );
     this.options.broadcastEvent({ type: "firstmate_state", busy: this.engaged() });
     if (!failed && threadAnswer) {
@@ -1867,7 +1868,11 @@ export class FirstmateAgent {
    * that closed with no words where nothing took effect, leaves the line as
    * it is.
    */
-  private replyToLastMessage(read: readonly string[], problem: string | undefined): void {
+  private replyToLastMessage(
+    read: readonly string[],
+    problem: string | undefined,
+    queued = false,
+  ): void {
     const text = problem ?? replyLine(this.turn.replyFacts);
     const words = problem ? undefined : replyWords(this.turn.replyFacts);
     if (text)
@@ -1876,6 +1881,7 @@ export class FirstmateAgent {
         problem
           ? { text, problem: true }
           : { text, eligibility: "completed", ...(words ? { words } : {}) },
+        queued,
       );
   }
 
@@ -1885,11 +1891,19 @@ export class FirstmateAgent {
     replied: (askId: string, reply: LastTurnReply) => this.keepReplyLine([askId], reply),
   };
 
-  private keepReplyLine(read: readonly string[], reply: LastTurnReply): void {
+  /**
+   * `queued`: the line says the message waits for a new conversation, so it
+   * carries part 5's `waiting` mark and comes down when the session takes the
+   * message (`FoldHold.sent`); a message the captain took back keeps its withdrawn line.
+   */
+  private keepReplyLine(read: readonly string[], reply: LastTurnReply, queued = false): void {
     try {
       for (const askId of this.takeBacks.replyTargets(read)) {
-        this.options.tasks.capture.setAskReply(askId, reply);
-        this.options.broadcastEvent({ type: "firstmate_reply", ...reply, askId });
+        // Taken back, it keeps its withdrawn line: nothing queues it.
+        if (queued && this.options.tasks.capture.getAsk(askId)?.takenBackAt !== undefined) continue;
+        const line = queued ? { ...reply, eligibility: "queued" as const, waiting: askId } : reply;
+        this.options.tasks.capture.setAskReply(askId, line);
+        this.options.broadcastEvent({ type: "firstmate_reply", ...line, askId });
       }
     } catch (caught) {
       console.warn("[firstmate] the reply line could not be kept:", caught);

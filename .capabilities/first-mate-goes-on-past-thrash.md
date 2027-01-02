@@ -10,7 +10,7 @@
 ## What
 
 A Claude first mate turn that Claude Code ends with its autocompact thrash stop ("Autocompact is thrashing", terminal reason `rapid_refill_breaker`) or its blocking limit (`blocking_limit`) now reads as the context limit, so the first mate opens a fresh conversation with its recent-turn digest instead of raising its problem card with Retry.
-The first mate's context-limit line, beside the captain's message and on the feed, says the app tries again on its own instead of asking to try again, and reads a limit the session typed even when the provider's words name none.
+The first mate's context-limit line on the feed, and beside the captain's message after a second overflow or with Hold messages during a condense off, says the app tries again on its own instead of asking to try again, and reads a limit the session typed even when the provider's words name none.
 After a summary, an input built while the summary's complete context is still unread carries only what changed since it, so one request no longer holds two complete copies; once the session refuses an input that rests on that context, or the turn, a turn Claude Code ran on its own included, ends with it unread, the next input is complete again.
 
 ## Why

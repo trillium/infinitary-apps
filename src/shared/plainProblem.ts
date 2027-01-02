@@ -141,7 +141,8 @@ export type TypedFailure = {
   /**
    * Beside `contextOverflow` on the first mate: the message's inbox row still
    * waits and the app opens a new conversation to serve it, so the line says
-   * it is queued rather than to try again.
+   * it is queued and goes in again by itself, where the other says the app
+   * tries again on its own.
    */
   queued?: true;
   /**

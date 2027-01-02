@@ -884,6 +884,19 @@ describe("the seat seam: the factory comes from the binding (W1 S4)", () => {
       expect(lines[0]).toContain(
         hold ? "queued and goes in again by itself" : "tries again on its own",
       );
+      // The fresh conversation took the message: the waiting line is down.
+      expect(f.tasks.capture.lastTurn()?.reply?.waiting).toBeUndefined();
+      sessions[1]!.emit({
+        type: "turn_failed",
+        taskId: "firstmate",
+        error: "The conversation refilled three times",
+        contextOverflow: true,
+      });
+      sessions[1]!.resolveNextPrompt();
+      await tick();
+      expect(opened).toHaveLength(2);
+      expect(f.tasks.capture.lastTurn()?.reply?.text).toContain("tries again on its own");
+      expect(f.tasks.capture.lastTurn()?.reply?.waiting).toBeUndefined();
     },
   );
 

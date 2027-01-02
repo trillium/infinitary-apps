@@ -857,10 +857,15 @@ describe("FirstmateAgent reply line", () => {
     f.session.emit({ type: "turn_end", taskId: "firstmate" });
     f.session.resolveNextPrompt();
     await tick();
-    const line = plainProblem(words, { contextOverflow: true });
+    const line = plainProblem(words, { contextOverflow: true, queued: true });
+    expect(line).toBe(
+      "the conversation grew too long for the model - your message is queued and goes in again by itself",
+    );
     expect(line).not.toBe(plainProblem(words));
+    expect(line).not.toMatch(/try again$/);
     expect(heard(f).slice(0, 3)).toEqual(["busy:true", `reply:${line}:problem`, "busy:false"]);
-    expect(f.tasks.capture.lastTurn()?.reply).toEqual({ text: line, problem: true });
+    // The new conversation took the message at once, so the queued line is down.
+    expect(f.tasks.capture.lastTurn()?.reply ?? null).toBeNull();
   });
 
   it("leaves the line alone for an operational wake, which answers nobody", async () => {

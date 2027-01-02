@@ -11,6 +11,18 @@ import { z } from "zod";
  * dropped and a frame it does not know is refused by name, never guessed at.
  */
 
+const namedSchema = z.object({
+  cwd: z.string().min(1),
+  scratch: z.string().min(1),
+  env: z.record(z.string(), z.string()).optional(),
+  stamp: z
+    .looseObject({ version: z.string(), promptSha: z.string(), toolsSha: z.string() })
+    .optional(),
+  edits: z.literal(true).optional(),
+  hookCopies: z.string().optional(),
+  created: z.record(z.string(), z.array(z.string()).readonly()).readonly().optional(),
+});
+
 const said = z.object({ id: z.number().int().positive() });
 /** An answer's value, or why there is none. */
 const outcome = { value: z.unknown().optional(), error: z.string().optional() };
@@ -27,9 +39,11 @@ const toHostSchema = z.discriminatedUnion("t", [
     t: z.literal("order"),
     channel: z.string(),
     args: z.unknown(),
-    /** With an open: the folders the app made for the conversation to run in. */
-    folders: z.object({ cwd: z.string().min(1), scratch: z.string().min(1) }).optional(),
+    /** With an open: what the app made or chose for the conversation (`NamedToHost`). */
+    named: namedSchema.optional(),
   }),
+  /** Stops a turn where nothing is lost (`ModelSession.stopSafely`), as the app's own sessions are. */
+  said.extend({ t: z.literal("stop-safely"), task: z.string() }),
   /** Lets a task at rest go, so another host opens its next turn. */
   said.extend({ t: z.literal("let-go"), task: z.string() }),
   /** `later`: the app cannot answer yet and did nothing, so the same ask comes again. */

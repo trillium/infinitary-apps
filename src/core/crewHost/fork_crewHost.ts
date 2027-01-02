@@ -1,8 +1,10 @@
 import { type WorkOrderRequest, workOrders } from "@shared/work";
+import { LinkedTime } from "../axi/fork_countedTime";
 import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { SessionHost } from "../helper/sessionHost";
-import type { SessionHostOptions } from "../helper/sessionHostOptions";
-import type { NamedFolders } from "./fork_hostCrossing";
+import type { HostWork, WorkPlace } from "./fork_crewWork";
+import type { AskApp } from "./fork_hostAsks";
+import type { NamedToHost } from "./fork_hostCrossing";
 import { HostedTasks } from "./fork_hostedTasks";
 import { type HostBuild, HostFolder } from "./fork_hostFolder";
 import { HostLink } from "./fork_hostLink";
@@ -23,23 +25,24 @@ import { messageOf } from "./fork_hostWire";
 /** How long a host that holds nothing waits for a task before it ends. */
 const REST_MS = 60_000;
 
-/** The commands of the crew's shells here, kept under the host's own keys. */
-export type HostCommands = {
-  commands: NonNullable<SessionHostOptions["commands"]>;
-  close(): void;
-};
-
-export type CrewHostOptions = Pick<SessionHostOptions, "factories" | "bind"> & {
+export type CrewHostOptions = {
   dataDir: string;
   crewmatesDir: string;
   dir: string;
   id: string;
   build: HostBuild;
-  commands?: (keysDir: string) => Promise<HostCommands>;
+  /** What it holds conversations with (`openCrewWork`), opened in the host's own folder. */
+  work(place: WorkPlace): Promise<HostWork>;
   restMs?: number;
   now?: () => number;
   log: (line: string) => void;
 };
+
+/** The stay an ask of the host's own is made in, as every work request says it. */
+function stayIn(tasks: HostedTasks, task: string): { stay?: number } {
+  const { stay } = tasks.list().includes(task) ? tasks.state(task) : {};
+  return stay === undefined ? {} : { stay };
+}
 
 /** Which task an order is about, or undefined for the roster. */
 function taskOf(args: unknown): string | undefined {
@@ -64,7 +67,7 @@ export class CrewHost {
     private readonly tasks: HostedTasks,
     private readonly host: SessionHost,
     private readonly link: HostLink,
-    private readonly shells: HostCommands | undefined,
+    private readonly work: HostWork,
   ) {
     this.ended = new Promise((resolve) => {
       this.hasEnded = resolve;
@@ -82,35 +85,64 @@ export class CrewHost {
     const me = { host: folder.id, pid: process.pid, startedAt: folder.startedAt };
     const tasks = new HostedTasks({ ...options, hostDir: options.dir, me, now });
     await tasks.reclaim();
-    const shells = await options.commands?.(folder.places.taskChannel);
     const made: { crew?: CrewHost; link?: HostLink } = {};
+    const ask = (
+      channel: Parameters<HostLink["ask"]>[0],
+      asked: unknown,
+      signal?: AbortSignal,
+    ): Promise<unknown> => {
+      if (!made.link) throw new Error("The crew host asked its home before its link was open.");
+      return made.link.ask(channel, asked, signal);
+    };
+    // Typed by its channel alone (`OwnAsks`): both ends are this build or the one before it.
+    const askApp = ((channel, asked, signal) =>
+      ask(
+        channel,
+        [{ ...asked, ...("task" in asked ? stayIn(tasks, asked.task) : {}) }],
+        signal,
+      )) as AskApp;
+    const counted = new LinkedTime();
+    const homeChanges = () => made.link?.homeChanges() ?? null;
+    const work = await options.work({
+      folder,
+      tasks,
+      ask,
+      askApp,
+      linked: () => made.link?.linked() === true,
+      named: (task) => tasks.named(task),
+      homeChanges,
+      counted,
+      log: options.log,
+    });
     const host = new SessionHost({
       tasks,
-      factories: options.factories,
-      bind: options.bind,
-      ask: (channel, args, signal) => {
-        if (!made.link) throw new Error("The crew host asked its home before its link was open.");
-        return made.link.ask(channel, args, signal);
-      },
+      ...work.session,
+      ask,
       secretRunsDir: folder.places.secretRuns,
       homeVersion: () => made.link?.homeVersion() ?? null,
-      homeChanges: () => made.link?.homeChanges() ?? null,
-      ...(shells ? { commands: shells.commands } : {}),
+      homeChanges,
       now,
       log: options.log,
     });
+    work.attach?.(host);
     const link = await HostLink.open({
       folder,
-      order: async (channel, args, folders) => {
+      order: async (channel, args, named) => {
         if (!made.crew) throw new Error("This crew host is still starting.");
-        return made.crew.order(channel, args, folders);
+        return made.crew.order(channel, args, named);
       },
       letGo: async (task) => (await made.crew?.letGo(task)) ?? false,
-      reached: () => host.reached(),
+      stopSafely: (task) => host.stopSafely(task),
+      reached: () => {
+        counted.back();
+        host.reached();
+        work.greeted?.();
+      },
+      away: () => counted.away(),
       log: options.log,
     });
     made.link = link;
-    made.crew = new CrewHost(options, folder, tasks, host, link, shells);
+    made.crew = new CrewHost(options, folder, tasks, host, link, work);
     return made.crew;
   }
 
@@ -122,17 +154,22 @@ export class CrewHost {
   private async order(
     channel: string,
     args: unknown,
-    folders: NamedFolders | undefined,
+    named: NamedToHost | undefined,
   ): Promise<unknown> {
     this.ordering += 1;
     try {
       const task = taskOf(args);
       const held = task === undefined || this.tasks.list().includes(task);
-      if (channel === "inf:session:open") await this.takeUp(args, folders);
+      if (channel === "inf:session:open") await this.takeUp(args, named);
       else if (!held) throw new ConversationNotOpenError();
       const answer = await this.host.answer(channel, args);
-      // What an earlier host left unsaid of a task taken just now goes on, once the app has this answer.
-      if (!held) setImmediate(() => this.host.reached());
+      // What an earlier host left unsaid of a task taken just now goes on, once the app has this
+      // answer, and so does the end of each job that host was still running as it ended.
+      if (!held && task !== undefined)
+        setImmediate(() => {
+          this.host.tellCutJobs(task);
+          this.host.reached();
+        });
       return answer;
     } finally {
       this.ordering -= 1;
@@ -140,25 +177,29 @@ export class CrewHost {
   }
 
   /** The task is this host's before its conversation opens, in the folders the app made for it. */
-  private async takeUp(args: unknown, folders: NamedFolders | undefined): Promise<void> {
+  private async takeUp(args: unknown, named: NamedToHost | undefined): Promise<void> {
     const [{ task }]: WorkOrderRequest<"inf:session:open"> =
       workOrders["inf:session:open"].request.parse(args);
-    if (!folders) throw new Error("An open for a crew host names the folders it runs in.");
+    if (!named) throw new Error("An open for a crew host names the folders it runs in.");
     await this.tasks.claim(task);
-    this.tasks.name(task, folders);
+    this.tasks.name(task, named);
   }
 
   private async letGo(task: string): Promise<boolean> {
     if (!this.tasks.list().includes(task)) return true;
     if (this.working(task) || !(await this.host.letGo(task))) return false;
-    this.shells?.commands.close(task);
+    this.work.letGo?.(task);
     await this.tasks.release(task);
     return true;
   }
 
   /** A turn, the client's own background work, or a job whose end the app has not answered. */
   private working(task: string): boolean {
-    return this.host.working(task) || this.tasks.jobs(task).length > 0;
+    return (
+      this.host.working(task) ||
+      this.tasks.jobs(task).length > 0 ||
+      this.work.working?.(task) === true
+    );
   }
 
   /**
@@ -204,7 +245,7 @@ export class CrewHost {
       this.host.stopping();
       await this.link.close();
       await this.host.close();
-      this.shells?.close();
+      await this.work.close();
       for (const task of this.tasks.list()) await this.tasks.release(task);
       this.folder.close();
       this.hasEnded();

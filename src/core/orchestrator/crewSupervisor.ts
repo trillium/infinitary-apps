@@ -12,6 +12,7 @@ import { compareSemver } from "@shared/semver";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
 import type { StaleFact } from "@shared/staleCards";
 import type { EffectiveTaskPolicies, TaskPolicyEdits } from "@shared/taskPolicies";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { resolveFirstmateCardId } from "../pi/cardTool";
 import type { PlacedHost } from "../placed/crewMachines";
 import type { HoursEnd } from "../placed/hoursEnd";
@@ -1714,7 +1715,8 @@ export class CrewSupervisor {
         task.turn.running &&
         task.turn.rows.length === 0 &&
         task.turn.pause?.row === undefined &&
-        this.facts.machineOf(task.id) === LOCAL_MACHINE_ID
+        this.facts.machineOf(task.id) === LOCAL_MACHINE_ID &&
+        !heldBeside(task.id)
       )
         this.options.inbox.enqueue(task.id, { facts: { kind: "turn-resumed", stopped: "quit" } });
       this.sessions.releaseSession(task);

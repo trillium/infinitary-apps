@@ -7,6 +7,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { readSetupToken, setupTokenRoute } from "../claude/claudeSetupToken";
 import { createClaudeSessionFactory } from "../claude/session";
 import { accountSessionToken, tokenCommandSet } from "../claude/setupTokens";
+import { type Lent, lend } from "../crewHost/fork_hostedCrew";
 import type { JobManager } from "../jobs/jobManager";
 import type { AccountStore } from "../models/accountStore";
 import type { OpenCodeHome } from "../opencode/opencodeHome";
@@ -62,6 +63,18 @@ export function startHomeSessionFactories({
   resolveWorkSettings?: ResolveClaudeSettings;
 }): SessionFactories {
   const bounds = new BoundsWatcher(clock);
+  // Heard of the app's own Claude sessions and of those its crew hosts hold.
+  const hears: Lent["claude"] = {
+    onRateLimit: recordClaudeRateLimit,
+    onLimitRefused: homeQuota.limitRefused,
+    onServed: (accountId) => vault.noteAccepted(accountId),
+    onLoginMissing: (accountId) => {
+      void checkMissingLogin(vault, accountId, homeQuota.noteCutOff).catch((error: unknown) =>
+        console.warn(`[claude-session] a missing login was not checked: ${String(error)}`),
+      );
+    },
+    onBypassWithheld: addBypassCard,
+  };
   return {
     pi: bounds.factory(
       createPiSessionFactory({
@@ -77,20 +90,12 @@ export function startHomeSessionFactories({
     ),
     claude: bounds.factory(
       createClaudeSessionFactory({
+        ...lend("claude", hears),
         configDir: defaultClaudeConfigDir(),
         configDirOf: (accountId) => claudeStoreDirOf(vault, accountId) ?? defaultClaudeConfigDir(),
         loginFolders,
         clock,
         runBash: (input) => jobs.run(input),
-        onRateLimit: recordClaudeRateLimit,
-        onLimitRefused: homeQuota.limitRefused,
-        onServed: (accountId) => vault.noteAccepted(accountId),
-        onLoginMissing: (accountId) => {
-          void checkMissingLogin(vault, accountId, homeQuota.noteCutOff).catch((error: unknown) =>
-            console.warn(`[claude-session] a missing login was not checked: ${String(error)}`),
-          );
-        },
-        onBypassWithheld: addBypassCard,
         log: (line) => console.warn(`[claude-session] ${line}`),
         ...claudePersonSetupDeps(),
         ...(resolveWorkSettings ? { resolveWorkSettings } : {}),

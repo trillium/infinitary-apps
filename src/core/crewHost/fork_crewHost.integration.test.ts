@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, expect, test, vi } from "vitest";
 import {
@@ -139,7 +139,7 @@ test("a conversation that opens as the host ends opens in another one", async ()
   const opened = new Promise<ModelSession>((resolve, reject) => {
     atEnd = () => {
       atEnd = () => {};
-      app.sessions.open(TASK).then(resolve, reject);
+      crew.open(app).then(resolve, reject);
     };
   });
   await (await opened).prompt(JSON.stringify(crew.script.turn));
@@ -162,7 +162,7 @@ test("a turn stays in the host that started it, and the next one opens in the ne
   // The older host gives the resting conversation up, and then holds nothing.
   await expect.poll(crew.hostIds).toEqual([]);
 
-  const session = await app.sessions.open(TASK);
+  const session = await crew.open(app);
   const [newHost] = await crew.hostIds();
   expect(newHost).not.toBe(oldHost);
   const spoken: string[] = [];
@@ -176,4 +176,41 @@ test("a turn stays in the host that started it, and the next one opens in the ne
       join(crew.paths.crewmatesDir, TASK, "sessions", `${session.sessionId}.scripted.jsonl`),
     ),
   ).toBe(true);
+});
+
+/**
+ * The fork's difference map (2026-12-30), row 14: words from outside are
+ * replaced in a conversation's own files, so nothing beside them may keep the
+ * same words once its host let it go.
+ */
+test("a conversation its host let go keeps its record alone, and the next one counts from 1", async () => {
+  const crew = world({ turn: { words: 20, everyMs: 0 } });
+  const app = await crew.startApp();
+  await crew.play(app);
+  const folder = (...names: string[]) => join(crew.paths.crewmatesDir, TASK, ...names);
+  const [record = ""] = readdirSync(folder("sessions"));
+  expect(readFileSync(folder("host", "outbox.jsonl"), "utf8")).not.toBe("");
+
+  expect(await app.letGo(TASK)).toBe(true);
+  expect(app.holds(TASK)).toBe(false);
+  expect(existsSync(folder("host"))).toBe(false);
+  expect(existsSync(folder("placed"))).toBe(false);
+  expect(readdirSync(folder("sessions"))).toEqual([record]);
+
+  await (await crew.open(app)).prompt(JSON.stringify({ words: 2, everyMs: 0 }));
+  const state = JSON.parse(readFileSync(folder("host", "state.json"), "utf8"));
+  expect(state.turn).toBe(1);
+  expect(app.holds(TASK)).toBe(true);
+});
+
+test("a host keeps a conversation that is in a turn, whoever asks for it", async () => {
+  const crew = world({ turn: { words: 400, everyMs: 5 } });
+  const app = await crew.startApp();
+  const played = crew.play(app);
+  await expect.poll(() => crew.words(app.run).length).toBeGreaterThan(0);
+  const asked = app.letGo(TASK);
+  await played;
+  // Only once the turn was over, with every word of it heard.
+  expect(await asked).toBe(true);
+  expect(crew.words(app.run)).toBe(everyWord(400));
 });

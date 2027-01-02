@@ -1,0 +1,377 @@
+import { randomUUID } from "node:crypto";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { FEEDBACK_COMMAND } from "@shared/feedback";
+import type { WorkInvokeChannel } from "@shared/ipc";
+import { SHARE_COMMAND } from "@shared/listingShare";
+import { LOAD_COMMAND } from "@shared/load";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import type { PlacedSpec } from "@shared/work";
+import type { ChannelRelay } from "../axi/channel";
+import type { CountedTime } from "../axi/fork_countedTime";
+import { AXI_MAX_TIME_ENV } from "../axi/names";
+import { resolvePlacedClaudePolicyFixture } from "../claude/claudeAccess";
+import { claudeReportingDeps } from "../claude/claudeCostPolicy";
+import { claudePersonSetupDeps } from "../claude/claudePersonEnv";
+import { defaultClaudeConfigDir } from "../claude/claudeQuota";
+import { readSetupToken, setupTokenRoute } from "../claude/claudeSetupToken";
+import { shareStores } from "../claude/claudeStoreLease";
+import { installedTokenFolder } from "../claude/claudeTokenFolder";
+import { SharedStores, sharedStoresDir } from "../claude/fork_sharedStores";
+import { createClaudeSessionFactory } from "../claude/session";
+import {
+  accountSessionToken,
+  readAccountSetupToken,
+  readSetupTokenMarker,
+  tokenCommandSet,
+} from "../claude/setupTokens";
+import { protectedPlaces } from "../files/fileReach";
+import { ForgeSignInStore, forgeSignInProviders, forgeSignInServers } from "../forge";
+import { forgeGitHosts } from "../forge/forgeHostsOnFile";
+import { ComputerBrowsers, type ComputerBrowsersOptions } from "../helper/browsers";
+import { claudeFoldersHere } from "../helper/claudeFolders";
+import { PLACED_CLAUDE_ENV } from "../helper/conversations";
+import type { SessionHost } from "../helper/sessionHost";
+import type { SessionHostOptions } from "../helper/sessionHostOptions";
+import { hostEnv } from "../hostEnv";
+import { JOB_ID, JobManager } from "../jobs/jobManager";
+import { Ticker } from "../orchestrator/ticker";
+import { appPathsFor } from "../paths";
+import { CREWMATE_TOOLS, HOME_ONLY_TOOLS, RUN_THERE_TOOLS } from "../pi/crewmateTaskTools";
+import { CREW_GUIDE_TOOL_NAME } from "../prompts/crewGuides";
+import type { SessionFactories, SessionSpec } from "../session/session";
+import { boundTool, type CrewmateTool } from "../session/tools";
+import { readStandIns } from "../standIns";
+import { sendTaskCallsHome } from "../toolActivity/sendHome";
+import { ACCOUNT_NEWS, type AskApp } from "./fork_hostAsks";
+import type { NamedToHost } from "./fork_hostCrossing";
+import type { HostFolder } from "./fork_hostFolder";
+import { openHostGit } from "./fork_hostGit";
+import { ToldPrograms } from "./fork_hostPrograms";
+
+/**
+ * What a crew host holds the home's Claude crewmates with
+ * (docs/helper/fork_crew-host.md): this computer's own Claude client on the
+ * home's account folders, a shell whose long commands are background jobs here,
+ * the task's browser, its command channel and a git endpoint, each kept in this
+ * process so none of them ends with the app. It is a computer that runs work
+ * with the home's own things: every rule of the home's record, accounts and
+ * allowances is asked of the app (`fork_hostAsks.ts`).
+ */
+
+/** What only the program that starts a host can hand it: its windows and its own files. */
+export type CrewWorkParts = {
+  dataDir: string;
+  version: string;
+  packaged: boolean;
+  /** The folder of the app's own commands (`resources/axi-bin`). */
+  binDir: string;
+  /** The shipped git credential helper. */
+  gitHelper: string;
+  browser: Pick<ComputerBrowsersOptions, "host" | "spawner" | "localDialProcess">;
+  probes?: Pick<SessionHostOptions, "mediaProbe" | "typefaceProbe">;
+};
+
+/** The host as its work reads it. */
+export type WorkPlace = {
+  folder: HostFolder;
+  ask(channel: WorkInvokeChannel, args: unknown, signal?: AbortSignal): Promise<unknown>;
+  askApp: AskApp;
+  linked(): boolean;
+  /** What the app named as the task's conversation opened. */
+  named(task: string): NamedToHost | undefined;
+  tasks: SessionHostOptions["tasks"];
+  homeChanges(): readonly string[] | null;
+  counted: CountedTime;
+  log(line: string): void;
+};
+
+/** What a crew host is given to hold conversations with. */
+export type HostWork = {
+  session: Pick<SessionHostOptions, "factories" | "bind"> & Partial<SessionHostOptions>;
+  /** The `SessionHost` exists: what runs here tells it from now on. */
+  attach?(host: SessionHost): void;
+  /** An app was welcomed. */
+  greeted?(): void;
+  /** Whether programs of the task still run here beside its conversation. */
+  working?(task: string): boolean;
+  /** The task is another host's from now on, or nobody's. */
+  letGo?(task: string): void;
+  close(): Promise<void> | void;
+};
+
+/** The load line's, feedback's and sharing's commands, which the app answers on its own channel. */
+const RELAYED: ReadonlySet<string> = new Set([LOAD_COMMAND, FEEDBACK_COMMAND, SHARE_COMMAND]);
+
+export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Promise<HostWork> {
+  const { folder, ask, askApp, linked, log, tasks } = place;
+  const { dataDir, packaged } = parts;
+  const paths = appPathsFor(dataDir);
+  const standIns = readStandIns(packaged, process.env);
+  const ticker = new Ticker();
+  ticker.start();
+  shareStores(new SharedStores(sharedStoresDir(dataDir)));
+  const programs = new ToldPrograms(folder.id, askApp, linked);
+  let host: SessionHost | undefined;
+  const jobs = new JobManager({
+    shellGroups: programs.shellGroups,
+    rows: tasks.jobRowStore,
+    onChange: () => host?.jobsChanged(),
+    onExit: (exit) => host?.jobExit(exit),
+    now: ticker.now,
+    // Beside the window that draws the character, as the app's own are.
+    belowUi: true,
+  });
+  const forges = new ForgeSignInStore(paths.forgesDir);
+  const git = await openHostGit({
+    dir: folder.places.gitEndpoint,
+    helper: parts.gitHelper,
+    packaged,
+    store: forges,
+    gitHosts: () =>
+      forgeGitHosts(
+        {
+          store: forges,
+          providers: forgeSignInProviders({ packaged }),
+          servers: forgeSignInServers({ packaged }),
+        },
+        { servers: true },
+      ),
+    ask: askApp,
+    linked,
+    log,
+  });
+  const relay: ChannelRelay = {
+    serves: (tool) => RELAYED.has(tool),
+    ask: (task, command, message) => {
+      if (!RELAYED.has(command.tool)) return undefined;
+      // Its own background jobs are this process's to stop.
+      const { hold } = (message.input ?? {}) as { hold?: unknown };
+      if (message.op === "load.own") return undefined;
+      if (message.op === "load.cancel" && typeof hold === "string" && JOB_ID.test(hold))
+        return undefined;
+      return programs
+        .tell()
+        .then(() => askApp("host:command", { task, callId: randomUUID(), ...command, message }));
+    },
+  };
+  const browsers = await ComputerBrowsers.open({
+    ...parts.browser,
+    binDir: parts.binDir,
+    version: parts.version,
+    keysDir: folder.places.taskChannel,
+    beside: { counted: place.counted, relay },
+    // Claims go to the app's line (`relay`); what is here is the stop of a job of this process.
+    load: { forTask: () => NO_LINE },
+    stopJob: (task, jobId) => jobs.stopOwned(task, jobId),
+    signInsDir: paths.webSignInsDir,
+    homeKeyFile: join(folder.dir, "home-browser-engine.json"),
+    evidenceDir: (task) => tasks.folders(task).evidence,
+    // The home's own folder of the task, where its stops and kept page already are.
+    taskFolder: (task) => join(paths.crewmatesDir, task),
+    heldTasks: () => tasks.list(),
+    workingCopy: (task) => tasks.folders(task).work,
+    answering: (shell) => jobs.answering(shell),
+    shellGroups: programs.shellGroups,
+    // Said once, while an app is there: the next fact or picture says it whole.
+    tell: (channel, args) =>
+      linked() ? ask(channel, args) : Promise.reject(new Error("No app is there to hear it.")),
+    ask,
+    homeChanges: place.homeChanges,
+    log: (line) => log(`browser: ${line}`),
+  });
+  const claudeFolders = claudeFoldersHere(dataDir, defaultClaudeConfigDir);
+  const tokenDir = installedTokenFolder(packaged);
+  const told = Object.fromEntries(
+    ACCOUNT_NEWS.map((name) => [
+      name,
+      (...args: unknown[]) =>
+        void askApp("host:note", { note: "account", told: name, args }).catch(() => undefined),
+    ]),
+  );
+  const factories: Partial<SessionFactories> = {
+    claude: createClaudeSessionFactory({
+      configDir: defaultClaudeConfigDir(),
+      configDirOf: claudeFolders.folderOf,
+      loginFolders: claudeFolders.all,
+      clock: ticker,
+      runBash: (input) => jobs.run(input),
+      env: () => hostEnv(PLACED_CLAUDE_ENV),
+      ...told,
+      setupToken: (accountId) =>
+        accountSessionToken({
+          accountId,
+          route: setupTokenRoute(),
+          readRunToken: () => readSetupToken(),
+          commandSet: tokenCommandSet,
+          // Read from the file itself, as the app reads it: no token passes between the two.
+          fileToken: async (id) => {
+            const marker = readSetupTokenMarker(join(dataDir, "accounts", CLAUDE_PROVIDER_ID, id));
+            return marker && tokenDir ? readAccountSetupToken(tokenDir, marker.file) : undefined;
+          },
+        }),
+      log: (line) => log(`claude: ${line}`),
+      ...claudePersonSetupDeps(),
+      ...(standIns.claudePolicy
+        ? { resolveWorkSettings: resolvePlacedClaudePolicyFixture(standIns.claudePolicy) }
+        : {}),
+      ...claudeReportingDeps(),
+    }),
+  };
+  const stopCalls = sendTaskCallsHome(
+    (channel, args) => ask(channel, args),
+    () => place.homeChanges(),
+  );
+  const session: HostWork["session"] = {
+    factories,
+    // The very account the home books its turns to, never another that serves the model.
+    bind: async (binding) => {
+      if (binding.backend !== "claude")
+        throw new Error("A crew host holds no conversation but Claude's.");
+      if (!binding.accountId) throw new Error("The app named no account for this conversation.");
+      return { backend: "claude", accountId: binding.accountId };
+    },
+    accounts: {
+      of: (binding) => binding.accountId,
+      // The home chose it by its own rules, and records what its turns meet.
+      allows: async () => true,
+      noteCutOff: () => {},
+    },
+    commands: {
+      keepsBrowserEngine: browsers.keepsBrowserEngine(),
+      grant: (task, tools) => browsers.grant(task, tools),
+      grantAppTools: (task, appTools, appHome) => browsers.grantAppTools(task, appTools, appHome),
+      close: (task) => browsers.close(task),
+      pageKeys: browsers.browsers.pageKeys,
+    },
+    commandFolders: [parts.binDir],
+    runningJobCount: (task) => jobs.runningJobCount(task),
+    runningOutputs: (task) => jobs.runningOutputs(task),
+    killJobs: (task) => jobs.killForOwner(task),
+    claudeConfigDirs: claudeFolders.all,
+    protectedPlaces: protectedPlaces({
+      userData: dataDir,
+      home: hostEnv().HOME ?? homedir(),
+    }),
+    ...parts.probes,
+    beside: {
+      counted: place.counted,
+      fit: (spec, asked) => {
+        const named = place.named(spec.owner);
+        // Its pushes may move what it made through the app's endpoint or an earlier host's.
+        if (named?.created) git.endpoint.carryCreated(spec.owner, named.created);
+        return fitted(spec, asked, named, askApp);
+      },
+      tools: (task) => toolsOf(task, askApp),
+    },
+  };
+  return {
+    session,
+    attach: (made) => {
+      host = made;
+    },
+    greeted: () => programs.greeted(),
+    working: (task) => jobs.hasRunningJobs(task),
+    letGo: (task) => {
+      browsers.close(task);
+      programs.forget(task);
+    },
+    close: async () => {
+      stopCalls();
+      programs.close();
+      browsers.closeAll();
+      jobs.disposeAll();
+      git.close();
+      ticker.stop();
+      shareStores(undefined);
+    },
+  };
+}
+
+/** What the channel reads of a line it never asks: every operation but a job's stop goes to the app. */
+const notHere = (): never => {
+  throw new Error("The app keeps the load line.");
+};
+const NO_LINE = {
+  receipt: notHere,
+  claim: notHere,
+  read: notHere,
+  groups: notHere,
+  cancel: notHere,
+  peak: notHere,
+};
+
+/** The home's own instructions and stamp, and what it chose for the shell, over what this process made. */
+function fitted(
+  spec: SessionSpec,
+  asked: PlacedSpec,
+  named: NamedToHost | undefined,
+  askApp: AskApp,
+): SessionSpec {
+  if (!named || spec.shape.turns !== "rolling") return spec;
+  const { shape } = spec;
+  const env = {
+    ...spec.shell?.env,
+    ...named.env,
+    // Its commands wait through a start of the app, which no limit of the launcher's may cut.
+    [AXI_MAX_TIME_ENV]: String(COMMAND_WAIT_S),
+    // A new task's shell is not inside the program that started the app.
+    ...(asked.load ? { INFINITARY_LOAD_HOLD: "" } : {}),
+  };
+  return {
+    ...spec,
+    instructions: { base: asked.instructions },
+    shape: {
+      ...shape,
+      record: { ...shape.record, ...(named.stamp ? { stamp: named.stamp } : {}) },
+    },
+    ...(spec.fenced ? {} : { shell: { ...spec.shell, env, path: spec.shell?.path ?? [] } }),
+    ...(spec.hooks && named.hookCopies
+      ? { hooks: { ...spec.hooks, context: { ...spec.hooks.context, copies: named.hookCopies } } }
+      : {}),
+    ...(named.edits
+      ? {
+          edits: (path) =>
+            void askApp("host:note", { note: "edit", task: spec.owner, path }).catch(
+              () => undefined,
+            ),
+        }
+      : {}),
+  };
+}
+
+/** Above any time the host itself lets a command take, whose bound stands still while no app is there. */
+const COMMAND_WAIT_S = 24 * 60 * 60;
+
+/** The crewmate's tools that run in the app: each is a panel of the app's or spends an account's allowance. */
+const IN_APP = new Set<string>(
+  [...Object.keys(HOME_ONLY_TOOLS), ...Object.keys(RUN_THERE_TOOLS)].filter(
+    (name) => name !== CREW_GUIDE_TOOL_NAME,
+  ),
+);
+
+export const runsInApp = (tool: string): boolean => IN_APP.has(tool);
+
+function toolsOf(task: string, askApp: AskApp): readonly CrewmateTool[] {
+  return CREWMATE_TOOLS.map(
+    (tool): CrewmateTool =>
+      runsInApp(tool.name)
+        ? {
+            ...tool,
+            bind: () =>
+              boundTool({
+                name: tool.name,
+                label: tool.label,
+                description: tool.description,
+                parameters: tool.parameters,
+                run: (args, signal) =>
+                  askApp(
+                    "host:tool",
+                    { task, callId: randomUUID(), name: tool.name, args: args as object },
+                    signal,
+                  ),
+              }),
+          }
+        : tool,
+  );
+}

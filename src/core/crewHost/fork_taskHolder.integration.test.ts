@@ -87,7 +87,7 @@ test.each([
   const crew = world({ dataDir, startMs: 1_000, turn: { words: 3, everyMs: 0 } });
   if (restarts) await crew.startHost(id, buildNamed("one"));
   const app = await crew.startApp(buildNamed(restarts ? "one" : "two"));
-  const session = await app.sessions.open(TASK);
+  const session = await crew.open(app);
   const ends: unknown[] = [];
   session.subscribe((event) => {
     if (event.type === "continuation_ended") ends.push(event);
@@ -117,7 +117,7 @@ test("a conversation last written before this computer started begins a new stay
       ? startAgain()
       : startAgain(join(side, "state.json"), join(crewmatePlacedDir(crew.paths, TASK), "stay")));
     const app = await crew.startApp();
-    const session = await app.sessions.open(TASK);
+    const session = await crew.open(app);
     const spoken: string[] = [];
     session.subscribe((event) => {
       if (event.type === "assistant_delta") spoken.push(event.text);
@@ -129,4 +129,28 @@ test("a conversation last written before this computer started begins a new stay
     expect(state).toMatchObject({ stay, turn: 1 });
     expect(state.seq).toBeLessThan(20);
   }
+});
+
+/**
+ * The goal of the plan's part 6, from part 5's own report: "tell a crewmate
+ * when a late claim cut its background jobs".
+ */
+test("a job a crashed host was running is told to its crewmate as cut, once, by the host that takes the task", async () => {
+  const { dataDir } = await crashedMidTurn();
+  const side = hostSideOf(join(dataDir, "crewmates"), TASK);
+  const suite = { id: "job_suite0001", command: "pnpm test", startedAt: Date.now() - 5_000 };
+  writeFileSync(join(side, "jobs.json"), JSON.stringify([suite]));
+
+  const crew = world({ dataDir, startMs: 1_000, turn: { words: 3, everyMs: 0 } });
+  const app = await crew.startApp(buildNamed("two"));
+  await crew.play(app);
+  const ended = () => crew.heard().filter((line) => "jobEnded" in line);
+  await expect
+    .poll(ended)
+    .toEqual([{ run: app.run, jobEnded: suite.id, interrupted: expect.any(String) }]);
+
+  await app.close();
+  const next = await crew.startApp(buildNamed("two"));
+  await (await crew.open(next)).prompt(JSON.stringify({ words: 1, everyMs: 0 }));
+  expect(ended()).toHaveLength(1);
 });

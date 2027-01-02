@@ -1,41 +1,46 @@
-import { randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { HERE } from "@shared/deviceNames";
-import { invokeContract, type WorkInvokeChannel } from "@shared/ipc";
-import {
-  type PlacedRosterTask,
-  type PlacedSpec,
-  type WorkOrderChannel,
-  type WorkOrderResponse,
-  workOrders,
-} from "@shared/work";
+import { invokeContract, PROTOCOL_VERSION, type WorkInvokeChannel } from "@shared/ipc";
+import { type PlacedRosterTask, workOrders } from "@shared/work";
 import { staySchema } from "@shared/workStay";
 import { z } from "zod";
 import { DeviceOutOfReachError } from "../connection/connection";
+import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { predatesBoot } from "../helper/lock";
-import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
-import type { PlacedHost } from "../placed/crewMachines";
+import { crewmateResume } from "../orchestrator/crewSession";
+import { type AppPaths, crewmatePlacedDir } from "../paths";
+import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
+import type { AnsweredWait, PlacedHost } from "../placed/crewMachines";
 import { NotHeldHere } from "../placed/placedCallbacks";
+import type { PlacedCopies } from "../placed/placedCopies";
 import { PlacedLedger } from "../placed/placedLedger";
+import { PlacedOpens } from "../placed/placedOpens";
 import { PlacedRequests } from "../placed/placedRequests";
-import { PlacedSession } from "../placed/placedSession";
+import type { PlacedSession } from "../placed/placedSession";
+import type { OpenTakes } from "../placed/placedSpecs";
 import { heldSession, loadPlaced, newDevice, type Placed } from "../placed/placedState";
 import { RecordCopy } from "../placed/recordCopy";
 import type { WorkDevices } from "../placed/workDevices";
-import type { ControlProfile } from "../session/session";
-import type { CrewmateToolDelegate } from "../session/tools";
+import {
+  type ControlProfile,
+  LOCAL_MACHINE_ID,
+  type ModelSession,
+  type SafeStopOutcome,
+  type SessionResume,
+  type SessionSpec,
+} from "../session/session";
 import { writePlainly } from "../storage/fork_plainWrites";
 import type { TaskService } from "../tasks/taskService";
 import { AskLater, type HostClient } from "./fork_hostClient";
-import type { NamedFolders } from "./fork_hostCrossing";
+import type { NamedToHost } from "./fork_hostCrossing";
 import { hostSideOf } from "./fork_hostedTasks";
 import { messageOf } from "./fork_hostWire";
 
 /**
  * The app's side of the conversations crew hosts hold
  * (docs/helper/fork_crew-host.md): what `PlacedSessions` is for another
- * computer's, with the same parts doing the work - `PlacedSession` for each
+ * computer's, with the same parts doing the work - `PlacedOpens` opening each
  * conversation, `PlacedRequests` answering each ask once, `PlacedLedger`
  * keeping both - over whichever host holds the task. What differs on one
  * computer is here:
@@ -50,15 +55,7 @@ import { messageOf } from "./fork_hostWire";
  */
 
 /** The one computer every crew host stands for in the placed transport. */
-const CREW_HOST = "crew-host";
-
-/** What the app opens a task's conversation with. */
-export type HeldOpening = {
-  spec: PlacedSpec;
-  folders: NamedFolders;
-  callbacks?: CrewmateToolDelegate;
-  controlProfile: ControlProfile;
-};
+export const CREW_HOST = "crew-host";
 
 /** What a task's row says to the transport, and where a resumed stream of its completions goes. */
 export type HeldTasks = Pick<TaskService, "get" | "resumeObservations">;
@@ -66,18 +63,52 @@ export type HeldTasks = Pick<TaskService, "get" | "resumeObservations">;
 export type HeldSessionsOptions = {
   paths: AppPaths;
   tasks: HeldTasks;
-  opening(task: string): HeldOpening;
+  /** The crew's side; its `adopt` opens the task's conversation through `open` when a host asks first. */
+  crew(): PlacedHost | undefined;
+  /** What the app names beside the spec as a conversation opens (`NamedToHost`). */
+  named(spec: SessionSpec): NamedToHost;
   hosts: {
     get(id: string): HostClient | undefined;
     /** The host the next conversation opens in, started when there is none. */
     newest(): Promise<HostClient>;
   };
+  /** Answers an ask only a crew host makes (`fork_hostAsks.ts`); undefined for every other. */
+  answerOwn?(
+    side: HeldSide,
+    channel: string,
+    request: Record<string, unknown>,
+  ): Promise<unknown> | undefined;
+  browsers?: ConstructorParameters<typeof PlacedRequests>[0]["browsers"];
   now(): number;
   log(line: string): void;
 };
 
+/** One held task, as the asks of its host alone read it. */
+export type HeldSide = {
+  readonly task: string;
+  readonly ledger: PlacedLedger;
+  /** The newest event taken here. */
+  through(): number;
+  /** Its conversation, opened in the app first when nothing here holds it. */
+  live(): Promise<PlacedSession>;
+};
+
 const keptStaySchema = z.object({ stay: staySchema.optional() });
 const stayLineSchema = keptStaySchema.extend({ state: keptStaySchema.optional() });
+
+/** A host and the app are this one build or the one before it, which the same contract serves. */
+const EVERYTHING: OpenTakes = {
+  takesStops: () => true,
+  takesKeeps: () => true,
+  takesIntegrations: () => true,
+  takesFiles: () => true,
+  takesClientCopy: () => true,
+  takesSecrets: () => true,
+  takesSecretUses: () => true,
+  takesSecretAsks: () => true,
+  takesSecretBrings: () => true,
+  listsChange: () => true,
+};
 
 /** No copy: the record the home reads is the one the host writes. */
 class KeptInPlace extends RecordCopy {
@@ -98,85 +129,114 @@ export class HeldSessions {
   /** Which host holds each task, by the hosts' own rosters and what was opened since. */
   private readonly holders = new Map<string, string>();
   private readonly rows = new Map<string, PlacedRosterTask>();
-  /** Where each conversation goes on from in another open, as its host last said. */
-  private readonly resumes = new Map<string, string>();
+  /** Tasks whose host was greeted: how many events it had counted, until every one is taken here. */
+  private readonly behind = new Map<string, number>();
   private readonly stays = new Map<string, number>();
-  private readonly opening = new Map<string, Promise<PlacedSession>>();
+  /**
+   * Tasks whose next open begins a new stay: one whose host was gone for good
+   * as the app started, whose count ended with it, and one closed since.
+   */
+  private readonly cut = new Set<string>();
+  private readonly named = new Map<string, NamedToHost>();
+  /** What `refuse` said of a task whose stay was not read yet, kept as its next open reads it. */
+  private readonly refusals = new Map<string, boolean>();
   private readonly plain: (() => void)[] = [];
   private readonly requests: PlacedRequests;
+  private readonly device = newDevice(CREW_HOST, 0);
   private closed = false;
 
   constructor(private readonly options: HeldSessionsOptions) {
     // Always there and read: which host is in reach is asked of that host's own link.
-    const device = newDevice(CREW_HOST, options.now());
-    device.roster = { tasksDir: "", tasks: this.rows, browsers: false, taskCommands: true };
-    const host: PlacedHost = {
-      adopt: async (task) => {
-        await this.open(task);
-      },
-      caughtUp: () => {},
-      settled: () => {},
-      reopened: () => {},
-      jobExit: (task, exit) =>
-        options.log(
-          // i18n-exempt: a line of the log, which developers read
-          `${task}'s job ${exit.jobId} ended in a crew host, where no crewmate waits for it`,
-        ),
-    };
+    this.device.roster = { tasksDir: "", tasks: this.rows, browsers: true, taskCommands: true };
+    const host = () => this.crew();
     this.requests = new PlacedRequests(
       {
         tasks: this.asPlaced(),
         devices: { inReach: () => true } as Partial<WorkDevices> as WorkDevices,
         now: options.now,
+        ...(options.browsers ? { browsers: options.browsers } : {}),
       },
       {
         callbackReach: {
           paths: options.paths,
-          host: () => host,
-          browsers: () => undefined,
+          host,
+          browsers: () => options.browsers?.(),
           takesSharedCards: () => true,
           takesCheckDeclarations: () => true,
           asksRunWatch: () => true,
         },
-        host: () => host,
+        host,
         log: options.log,
         load: (task) => this.load(task),
-        device: () => device,
+        device: () => this.device,
         nameOf: () => HERE.this,
-        release: () => {},
-        settleSaid: async () => false,
-        reopenIfOwed: () => {},
+        release: () => this.release(),
+        settleSaid: (placed) => this.settleSaid(placed),
+        reopenIfOwed: (placed) => this.reopenIfOwed(placed),
         recount: async () => {},
         numbersStays: () => true,
       },
     );
   }
 
-  /** The task's conversation: the one held here, else opened in its host, or in the newest one. */
-  open(task: string): Promise<PlacedSession> {
-    const held = this.stays.has(task) ? heldSession(this.load(task)) : undefined;
-    if (held) return Promise.resolve(held);
-    const under = this.opening.get(task);
-    if (under) return under;
-    const opening = this.openNow(task).finally(() => this.opening.delete(task));
-    this.opening.set(task, opening);
-    return opening;
+  /** Before any host is greeted: what each task's folder says holds it, and which of those hosts are gone for good. */
+  recall(found: readonly { task: string; host: string; gone: boolean }[]): void {
+    for (const { task, host, gone } of found)
+      if (gone) this.cut.add(task);
+      else this.holders.set(task, host);
+  }
+
+  holds(task: string): boolean {
+    return this.holders.has(task);
+  }
+
+  held(): string[] {
+    return [...this.holders.keys()];
+  }
+
+  ready(task: string): boolean {
+    if (!this.holderOf(task)?.inReach) return false;
+    const side = this.sides.get(task);
+    return !this.behind.has(task) && !side?.adopting && !side?.ledgerRead;
+  }
+
+  /** The conversation the app opens for the task, in the host that holds it or in the newest one. */
+  async open(spec: SessionSpec, controlProfile: ControlProfile): Promise<ModelSession> {
+    const task = spec.owner;
+    await this.readStay(task);
+    const refused = this.refusals.get(task);
+    if (refused !== undefined) this.load(task).ledger.keepRefused(refused);
+    this.refusals.delete(task);
+    this.named.set(task, this.options.named(spec));
+    const session = await this.opens(task).open(CREW_HOST, "claude", controlProfile, {
+      ...spec,
+      machine: CREW_HOST,
+    });
+    this.cut.delete(task);
+    // Not one of the orders another computer takes: the app's own stop at a cost limit.
+    const stopSafely = async (): Promise<SafeStopOutcome> => {
+      const host = this.holderOf(task);
+      if (host?.inReach) await host.stopSafely(task);
+      else await session.abort();
+      return "stopped";
+    };
+    return Object.assign(session, { stopSafely });
   }
 
   /** The tasks `host` holds that no turn runs for, as far as this side knows. */
   restingIn(host: string): string[] {
     return [...this.holders].flatMap(([task, id]) =>
-      id === host && !this.opening.has(task) && !this.working(task) ? [task] : [],
+      id === host && !this.sides.get(task)?.asking && !this.working(task) ? [task] : [],
     );
   }
 
-  /**
-   * An older host let the task go: its session here ends, and its next one
-   * opens in the newest host from where the conversation stands.
-   */
+  /** The task is no host's now: its session here ends, and its next one opens in the newest host. */
   letGone(task: string): void {
     this.holders.delete(task);
-    heldSession(this.load(task))?.dispose();
+    this.behind.delete(task);
+    this.rows.delete(task);
+    const side = this.sides.get(task);
+    if (side) heldSession(side)?.dispose();
   }
 
   /**
@@ -185,46 +245,149 @@ export class HeldSessions {
    * opens there again, and a turn no session here follows is adopted.
    */
   async takeUp(host: HostClient): Promise<void> {
-    const roster = workOrders["inf:session:roster"].response.parse(
-      await host.order("inf:session:roster", []),
-    );
-    for (const [task, id] of this.holders) if (id === host.id) this.holders.delete(task);
-    for (const row of roster.tasks) {
+    const rows = await this.rosterOf(host);
+    for (const [task, id] of this.holders)
+      if (id === host.id && !rows.some((row) => row.task === task)) this.letGone(task);
+    for (const row of rows) {
       await this.readStay(row.task);
       this.holders.set(row.task, host.id);
       this.rows.set(row.task, row);
-      this.keepResume(row.task, row.state?.resume);
-      startFrom(this.load(row.task), row.kept ?? 0);
+      const side = this.load(row.task);
+      startFrom(side, row.kept ?? 0);
+      side.released = false;
+      this.behind.set(row.task, row.seq);
     }
     await this.carryOn(
-      roster.tasks.map((row) => row.task),
+      rows.map((row) => row.task),
       (task) => this.rows.get(task)?.open === true,
     );
+    this.release();
   }
 
   /** The host is gone for good: what it held opens in the newest one, which ends the turns it cut. */
   async lost(host: string): Promise<void> {
     const tasks = [...this.holders].flatMap(([task, id]) => (id === host ? [task] : []));
-    for (const task of tasks) this.holders.delete(task);
-    await this.carryOn(tasks, () => false);
+    const open = tasks.filter((task) => {
+      const side = this.sides.get(task);
+      // One never greeted since this start may have been in a turn, which its next host ends as cut.
+      return !this.rows.has(task) || (side && heldSession(side)) || unfinished(this.rows.get(task));
+    });
+    for (const task of tasks) if (!open.includes(task)) this.letGone(task);
+    for (const task of open) this.holders.delete(task);
+    await this.carryOn(open, () => false);
+    // One that opened nowhere is this process's to recover, as any conversation it cut short.
+    for (const task of open) if (!this.holders.has(task)) this.letGone(task);
+    this.release();
   }
 
   /** Answers one work request of a host, as the home answers a paired computer's. */
   async answer(channel: string, args: unknown): Promise<unknown> {
     // i18n-exempt: words between the app and its crew host, which no person reads
     if (this.closed) throw new AskLater("The app is stopping.");
-    const contract = invokeContract[channel as WorkInvokeChannel];
-    if (!contract || !channel.startsWith("inf:work:"))
-      throw new Error(`${channel} is not a request a crew host may ask.`);
-    const [request] = contract.request.parse(args) as [never];
-    const { task } = request as { task?: unknown };
-    if (typeof task === "string") await this.readStay(task);
     try {
+      const own = await this.answerOwn(channel, args);
+      if (own) return own.value;
+      const contract = invokeContract[channel as WorkInvokeChannel];
+      if (!contract || !channel.startsWith("inf:work:"))
+        throw new Error(`${channel} is not a request a crew host may ask.`);
+      const [request] = contract.request.parse(args) as [never];
+      const { task } = request as { task?: unknown };
+      if (typeof task === "string") await this.readStay(task);
       return await this.requests.answer(CREW_HOST, channel as WorkInvokeChannel, request);
     } catch (error) {
       if (error instanceof NotHeldHere) throw new AskLater(error.message);
+      // What failed because this process is ending is asked again of the next one.
+      if (this.closed) throw new AskLater(messageOf(error));
       throw error;
     }
+  }
+
+  /** The host that holds the task, by its id. */
+  holderName(task: string): string | undefined {
+    return this.holders.get(task);
+  }
+
+  /** Whether this start of the app is ending. */
+  get ending(): boolean {
+    return this.closed;
+  }
+
+  /** The app ends from here on: an answer that fails now is the next start's to give. */
+  stopping(): void {
+    this.closed = true;
+  }
+
+  /** Whether the task's turn still runs, by its host's own answer. */
+  async confirm(task: string): Promise<boolean> {
+    const host = this.holderOf(task);
+    const side = this.sides.get(task);
+    if (!host?.inReach || !side) return false;
+    const row = (await this.rosterOf(host)).find((each) => each.task === task);
+    if (!row) return false;
+    side.said = { seq: row.seq, working: working(row) };
+    return this.settleSaid(side);
+  }
+
+  async answerReads(task: string): Promise<AnsweredWait[]> {
+    const host = this.holderOf(task);
+    if (!host?.inReach) return [];
+    const asked = { task, through: this.load(task).through };
+    return workOrders["inf:session:answer-reads"].response.parse(
+      await host.order("inf:session:answer-reads", [asked]),
+    ).answered;
+  }
+
+  refused(task: string): boolean {
+    return this.holds(task) && this.load(task).ledger.refused();
+  }
+
+  refuse(task: string, refused: boolean): void {
+    if (this.stays.has(task)) this.load(task).ledger.keepRefused(refused);
+    else this.refusals.set(task, refused);
+  }
+
+  /** Where the task's conversation goes on from in another open, as its host last said. */
+  resumeOf(task: string): SessionResume | undefined {
+    return crewmateResume(this.rows.get(task)?.state?.resume, "claude");
+  }
+
+  /** Has every live conversation write its client's record down now (`mirrorBeforeLogout`). */
+  async refreshRecords(): Promise<void> {
+    await Promise.all(
+      this.held().map((task) =>
+        this.orderOf(task, "inf:session:copy", [{ task, refresh: true, from: [] }]).catch(
+          () => undefined,
+        ),
+      ),
+    );
+  }
+
+  /** Closes a finished task's conversation for good in its host. */
+  async closeTask(task: string): Promise<void> {
+    await this.readStay(task);
+    await this.orderOf(task, "inf:session:close", [
+      { orderId: `close:${task}:${this.stayOf(task)}`, task },
+    ]);
+    // A conversation closed for good opens no more in this stay: one of the task reopened begins the next.
+    this.cut.add(task);
+    this.stays.delete(task);
+  }
+
+  /**
+   * Removes what both sides kept of a conversation no host holds now, whose
+   * words its own files alone may keep (`LIVE_PLACES`). The next one begins
+   * the next stay.
+   */
+  async forgetSaid(task: string): Promise<void> {
+    await this.readStay(task);
+    await this.sides.get(task)?.ledger.written();
+    if (this.holds(task)) return;
+    const { paths } = this.options;
+    this.sides.delete(task);
+    this.cut.delete(task);
+    this.stays.set(task, this.stayOf(task) + 1);
+    for (const dir of [hostSideOf(paths.crewmatesDir, task), crewmatePlacedDir(paths, task)])
+      await rm(dir, { recursive: true, force: true });
   }
 
   /** The app stops: every conversation and its turn go on in its host. Resolves once what was answered is kept. */
@@ -234,16 +397,35 @@ export class HeldSessions {
     for (const stop of this.plain.splice(0)) stop();
   }
 
+  private crew(): PlacedHost | undefined {
+    const crew = this.options.crew();
+    if (!crew) return undefined;
+    return {
+      ...crew,
+      // The task is this computer's: its models and accounts are the home's own.
+      reopenModel: (task, _machine, attach) => crew.reopenModel?.(task, LOCAL_MACHINE_ID, attach),
+      modelKept: (task, _machine) =>
+        crew.modelKept?.(task, LOCAL_MACHINE_ID) ?? Promise.resolve(true),
+    };
+  }
+
   private async carryOn(tasks: readonly string[], open: (task: string) => boolean): Promise<void> {
     await Promise.all(
       tasks.map(async (task) => {
+        await this.readStay(task);
         const side = this.load(task);
         const session = heldSession(side);
         const row = this.rows.get(task);
         try {
-          if (session && open(task) && row) session.adopt(row, row.seq >= side.through);
-          else if (session) session.reopened((await this.askOpen(task)).state);
-          else if (row && unfinished(row)) await this.open(task);
+          if (row?.closed) return;
+          if (session && open(task) && row) {
+            side.said = { seq: row.seq, working: working(row) };
+            session.adopt(row, row.seq >= side.through);
+            await this.settleSaid(side);
+          } else if (session) {
+            this.requests.secretUsesGone(task, CREW_HOST);
+            await this.opens(task).reopen(side, session, CREW_HOST);
+          } else if (!row || unfinished(row)) await this.requests.live(side);
           session?.reached();
         } catch (error) {
           // i18n-exempt: a line of the log, which developers read
@@ -253,78 +435,125 @@ export class HeldSessions {
     );
   }
 
-  private async openNow(task: string): Promise<PlacedSession> {
-    await this.readStay(task);
-    const side = this.load(task);
-    await side.ledgerRead;
-    const { state, asked } = await this.askOpen(task);
-    const session: PlacedSession = new PlacedSession(
-      {
-        task,
-        backend: state.backend,
-        recordDir: crewmateSessionsDir(this.options.paths, task),
-        callbacks: asked.callbacks,
-        order: (channel, args) => this.order(task, channel, args),
-        inReach: () => this.holderOf(task)?.inReach === true,
-        takesIdleLetGo: () => true,
-        takesFirstSteer: () => true,
-        takesBackgroundCommands: () => true,
-        copy: () => side.record.copy(),
-        // i18n-exempt: words of a scripted conversation alone, which no person reads
-        interrupted: () => "The crew host ended before this turn finished.",
-        // i18n-exempt: as above
-        unheard: () => "The crew host no longer runs this turn, and its end never arrived.",
-        released: (released) => {
-          this.keepResume(task, released.resumeToken());
-          if (side.session === released) side.session = undefined;
-        },
-      },
-      asked.controlProfile,
-      state,
-    );
-    side.session = session;
-    // The turn the host runs for it, from the roster that found it, unless events since ended it.
-    const row = this.rows.get(task);
-    if (row?.state?.sessionId === state.sessionId) {
-      const { running, ...rest } = row;
-      const current = row.seq >= side.through;
-      const runs = running && (current || state.streaming);
-      session.adopt({ ...rest, state, ...(runs ? { running } : {}) }, current);
+  /** Lets each task whose every event is taken go on, its waiting words first. */
+  private release(): void {
+    const caught = [...this.behind].flatMap(([task, seq]) => {
+      const side = this.load(task);
+      return side.through >= seq && !side.adopting && !side.ledgerRead ? [task] : [];
+    });
+    for (const task of caught) {
+      this.behind.delete(task);
+      this.load(task).released = true;
     }
-    return session;
+    if (caught.length > 0) this.options.crew()?.caughtUp(caught);
   }
 
-  private async askOpen(task: string) {
-    const asked = this.options.opening(task);
-    const resume = this.resumes.get(task);
-    const spec = { ...asked.spec, ...(resume ? { resume } : {}) };
-    const order = { orderId: `open:${task}:${randomUUID()}`, task, stay: this.stayOf(task), spec };
-    const askOf = (host: HostClient) => host.order("inf:session:open", [order], asked.folders);
+  /** As `PlacedSessions` settles a computer's answer, once the home took every event it had counted. */
+  private async settleSaid(side: Placed): Promise<boolean> {
+    const { said } = side;
+    if (!said || side.through < said.seq) return false;
+    side.said = undefined;
+    if (said.working || side.through > said.seq) return false;
+    const session = heldSession(side);
+    if (!session) return false;
+    const following = session.isStreaming();
+    if (following) await session.endedThere();
+    this.reopenIfOwed(side);
+    return following && !session.isStreaming();
+  }
+
+  private reopenIfOwed(side: Placed): void {
+    const session = heldSession(side);
+    if (!side.reopenOwed || !session || session.isStreaming()) return;
+    side.reopenOwed = false;
+    void this.opens(side.task).reopen(side, session, CREW_HOST, { owed: true });
+  }
+
+  /** One per task, since which host is in reach is that task's own question. */
+  private opens(task: string): PlacedOpens {
+    const devices: Partial<WorkDevices> = {
+      inReach: () => !this.holders.has(task) || this.holderOf(task)?.inReach === true,
+      version: () => ({
+        takesWork: true,
+        contract: PROTOCOL_VERSION,
+        changes: [...CONTRACT_CHANGES.names],
+      }),
+      takesCurrentWork: () => true,
+      ask: (_device: string, channel: string, args: unknown) => this.orderOf(task, channel, args),
+    };
+    return new PlacedOpens(
+      {
+        tasks: this.asPlaced(),
+        devices: devices as WorkDevices,
+        profiles: { pi: PI_CONTROL_PROFILE },
+        now: this.options.now,
+      },
+      {
+        host: () => this.crew(),
+        log: this.options.log,
+        load: () => this.load(task),
+        device: () => this.device,
+        nameOf: () => HERE.this,
+        listsChange: () => true,
+        refuseHeld: (_task, refused) => this.load(task).ledger.keepRefused(refused),
+        takes: EVERYTHING,
+        personal: undefined,
+        // Its working copy is the home's own, whose project it already is.
+        copies: {
+          followProject: async (_device, _task, from) => from,
+        } as Partial<PlacedCopies> as PlacedCopies,
+      },
+    );
+  }
+
+  private async orderOf(task: string, channel: string, args: unknown): Promise<unknown> {
+    const [fields] = args as [object];
+    const asked = [{ ...fields, stay: this.stayOf(task) }];
+    if (channel === "inf:session:open") return this.askOpen(task, asked);
+    const host = this.holderOf(task);
+    if (!host) throw new DeviceOutOfReachError("No crew host holds that conversation now.");
+    return host.order(channel, asked);
+  }
+
+  private async askOpen(task: string, args: unknown): Promise<unknown> {
+    const named = this.named.get(task);
+    const ask = (host: HostClient) => host.order("inf:session:open", args, named);
     let host = this.holderOf(task) ?? (await this.options.hosts.newest());
-    const raw = await askOf(host).catch(async (error: unknown) => {
+    const answer = await ask(host).catch(async (error: unknown) => {
       if (!(error instanceof DeviceOutOfReachError) || this.holders.has(task)) throw error;
       // It held nothing and ended as it was asked: the newest host is another one now.
       host = await this.options.hosts.newest();
-      return askOf(host);
+      return ask(host);
     });
-    const answer = workOrders["inf:session:open"].response.parse(raw);
-    if (!answer.state) throw new Error(`The crew host opened no conversation for ${task}.`);
-    this.holders.set(task, host.id);
-    this.keepResume(task, answer.state.resume);
-    return { state: answer.state, asked };
+    if ((answer as { state?: unknown }).state) this.holders.set(task, host.id);
+    return answer;
   }
 
-  private async order<C extends WorkOrderChannel>(
-    task: string,
-    channel: C,
-    args: unknown,
-  ): Promise<WorkOrderResponse<C>> {
-    const host = this.holderOf(task);
-    if (!host) throw new DeviceOutOfReachError("No crew host holds that conversation now.");
-    const [fields] = args as [object];
-    return (await host.order(channel, [
-      { ...fields, stay: this.stayOf(task) },
-    ])) as WorkOrderResponse<C>;
+  private async rosterOf(host: HostClient): Promise<PlacedRosterTask[]> {
+    return workOrders["inf:session:roster"].response.parse(
+      await host.order("inf:session:roster", []),
+    ).tasks;
+  }
+
+  private async answerOwn(channel: string, args: unknown): Promise<{ value: unknown } | undefined> {
+    const [request] = Array.isArray(args) ? (args as [Record<string, unknown>?]) : [];
+    if (!request || !this.options.answerOwn) return undefined;
+    const task = String(request.task ?? "");
+    const side: HeldSide = {
+      task,
+      get ledger() {
+        return load().ledger;
+      },
+      through: () => load().through,
+      live: async () => {
+        await this.readStay(task);
+        return this.requests.live(load());
+      },
+    };
+    const load = () => this.load(task);
+    if (task) await this.readStay(task);
+    const answering = this.options.answerOwn(side, channel, request);
+    return answering && { value: await answering };
   }
 
   private holderOf(task: string): HostClient | undefined {
@@ -333,11 +562,8 @@ export class HeldSessions {
   }
 
   private working(task: string): boolean {
-    return heldSession(this.load(task))?.isStreaming() === true;
-  }
-
-  private keepResume(task: string, resume: string | undefined): void {
-    if (resume) this.resumes.set(task, resume);
+    const side = this.sides.get(task);
+    return side !== undefined && heldSession(side)?.isStreaming() === true;
   }
 
   private load(task: string): Placed {
@@ -354,10 +580,10 @@ export class HeldSessions {
       this.stayOf(task),
     );
     if (side !== known) {
-      const dir = crewmateSessionsDir(paths, task);
       const copied = { task, deviceId: CREW_HOST, devices, now, log };
       const never = { following: () => false, callOpen: () => false };
-      Object.assign(side, { record: new KeptInPlace({ ...copied, ...never }, dir) });
+      Object.assign(side, { record: new KeptInPlace({ ...copied, ...never }, side.record.dir) });
+      void side.ledgerRead?.then(() => this.release());
     }
     return side;
   }
@@ -365,16 +591,19 @@ export class HeldSessions {
   /**
    * The stay both sides count, chosen once per start of the app. What either
    * wrote last before this computer started may have been lost with the power,
-   * so its numbers are never gone on from: the next stay begins past both.
+   * so its numbers are never gone on from: the next stay begins past both. So
+   * does one whose host was gone as the app started, whose turn this start
+   * recovers as its own.
    */
   private async readStay(task: string): Promise<void> {
     if (this.stays.has(task)) return;
     const { paths } = this.options;
     const kept = new PlacedLedger(crewmatePlacedDir(paths, task)).stay();
     const side = hostSideOf(paths.crewmatesDir, task);
-    const stay = predatesBoot(join(side, "state.json"))
-      ? Math.max(kept, await hostStay(side)) + 1
-      : kept;
+    const stay =
+      this.cut.has(task) || predatesBoot(join(side, "state.json"))
+        ? Math.max(kept, await hostStay(side)) + 1
+        : kept;
     if (!this.stays.has(task)) this.stays.set(task, stay);
   }
 
@@ -390,7 +619,8 @@ export class HeldSessions {
     const read: HeldTasks & { placement: Pick<TaskService["placement"], "stayOf"> } = {
       get: (task) => {
         const record = tasks.get(task);
-        return record && { ...record, deviceId: CREW_HOST };
+        // A record that moved to another computer is no longer a host's.
+        return record && !record.deviceId ? { ...record, deviceId: CREW_HOST } : record;
       },
       resumeObservations: (task, stream, sequence) =>
         tasks.resumeObservations(task, stream, sequence),
@@ -433,6 +663,9 @@ function startFrom(side: Placed, kept: number): void {
   side.placeFrom = "events";
 }
 
+const working = (row: PlacedRosterTask): boolean =>
+  row.running !== undefined || row.state?.streaming === true;
+
 /** A turn runs for it there, or it said something the app has not kept. */
-const unfinished = (row: PlacedRosterTask): boolean =>
-  row.running !== undefined || row.state?.streaming === true || row.seq > (row.kept ?? 0);
+const unfinished = (row: PlacedRosterTask | undefined): boolean =>
+  row !== undefined && (working(row) || row.seq > (row.kept ?? 0));

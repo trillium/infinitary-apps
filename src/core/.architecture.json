@@ -243,7 +243,7 @@
     {
       "name": "crewHost",
       "path": "src/core/crewHost",
-      "about": "A process beside the app that holds conversations while the app is stopped, and the app's side of it",
+      "about": "A process beside the app that holds the home's Claude crew while the app is stopped, and the app's side of it",
       "group": "Other computers"
     },
     {
@@ -552,6 +552,71 @@
       "from": "crewHost",
       "to": "shared",
       "why": "reads the work orders' and events' shapes"
+    },
+    {
+      "from": "crewHost",
+      "to": "claude",
+      "why": "runs the crew's Claude client, and marks who uses each account's folder"
+    },
+    {
+      "from": "crewHost",
+      "to": "session",
+      "why": "opens each conversation through a session factory"
+    },
+    {
+      "from": "crewHost",
+      "to": "orchestrator",
+      "why": "ticks what it holds, and reads a conversation's resume token"
+    },
+    {
+      "from": "crewHost",
+      "to": "jobs",
+      "why": "runs its shells' background jobs"
+    },
+    {
+      "from": "crewHost",
+      "to": "forge",
+      "why": "opens a git endpoint of its own over the home's sign-ins"
+    },
+    {
+      "from": "crewHost",
+      "to": "pi",
+      "why": "serves the crewmate's tools, and asks the app to run those only it can"
+    },
+    {
+      "from": "crewHost",
+      "to": "prompts",
+      "why": "serves the crew guides"
+    },
+    {
+      "from": "crewHost",
+      "to": "files",
+      "why": "keeps the places a conversation may never read or write"
+    },
+    {
+      "from": "crewHost",
+      "to": "tasks",
+      "why": "closes a finished task's conversation, and keeps long output in the task's folder"
+    },
+    {
+      "from": "orchestrator",
+      "to": "crewHost",
+      "why": "asks whether a conversation is held outside the app before it ends, confirms or moves it"
+    },
+    {
+      "from": "placed",
+      "to": "crewHost",
+      "why": "lends it the crew's answers"
+    },
+    {
+      "from": "session",
+      "to": "crewHost",
+      "why": "lends it what a Claude client's account news does"
+    },
+    {
+      "from": "tasks",
+      "to": "crewHost",
+      "why": "leaves a turn a host still runs as it is when the app starts"
     },
     {
       "from": "dispatcher",
@@ -2121,7 +2186,7 @@
     {
       "from": "main",
       "to": "crewHost",
-      "why": "starts a crew host, and follows the hosts in a development run that asks for it"
+      "why": "starts a crew host, and holds the crew in hosts in a development run that asks for it"
     },
     {
       "from": "main",

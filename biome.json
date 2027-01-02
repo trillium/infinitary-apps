@@ -396,6 +396,7 @@
         "!src/core/crewHost/fork_crewHost.integration.test.ts",
         "!src/core/crewHost/fork_crewHost.owners.integration.test.ts",
         "!src/core/crewHost/fork_taskHolder.integration.test.ts",
+        "!src/core/claude/fork_sharedStores.integration.test.ts",
         "!src/core/claude/claudeProjectResources.integration.test.ts",
         "!src/core/claude/claudeToolWait.integration.test.ts",
         "!src/core/claude/claudeCrewCard.integration.test.ts",

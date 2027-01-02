@@ -65,6 +65,8 @@ export type GitEndpointOptions = {
   keysDir: string;
   /** Where the branches each task created through the endpoint are kept across runs. */
   createdFile: string;
+  /** Fork: told each task whose branches here grew, which a crew host passes on to the app's endpoint. */
+  onCreated?: ((taskId: string) => void) | undefined;
   /** The hosts git reaches through the endpoint: those with a sign-in here now. */
   hosts: () => readonly string[];
   /**
@@ -1123,6 +1125,7 @@ export class GitEndpoint {
     this.created[owner.taskId] = task;
     task[repo] = [...new Set([...(task[repo] ?? []), ...made])];
     this.writeCreated();
+    this.options.onCreated?.(owner.taskId);
   }
 }
 

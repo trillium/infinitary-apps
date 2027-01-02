@@ -20,6 +20,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
+import { crewHostEverywhere } from "./fork_crewHosts";
 import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
@@ -799,6 +800,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         ? { INFINITARY_CODEX_CLI: join(userDataDir, "no-codex-cli") }
         : {}),
       ...screen?.env,
+      ...crewHostEverywhere(userDataDir, options),
       ...options.env,
     },
   });

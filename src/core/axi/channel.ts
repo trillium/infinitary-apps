@@ -77,6 +77,7 @@ import type { ClientCopyOpInput } from "./clientCopyCommands";
 import { CommandProcess } from "./commandProcess";
 import type { FeedbackOpInput } from "./feedbackCommands";
 import type { FilesOpInput } from "./fileCommands";
+import { type CountedTime, everyMoment, timeoutIn } from "./fork_countedTime";
 import { type LoadConnection, loadAxi } from "./loadCommands";
 import {
   AXI_ADDRESS_ENV,
@@ -230,6 +231,18 @@ export type CaptainTool = {
   [Op in CaptainOp]: (input: CaptainOpInput[Op]) => Promise<Record<string, unknown>>;
 };
 
+/** Fork: how a crew host's channel reaches the app's, which keeps the load line, feedback and sharing. */
+export type ChannelRelay = {
+  serves(tool: string): boolean;
+  /** Undefined for an operation this channel answers itself. */
+  ask(
+    taskId: string,
+    command: { tool: string; cwd: string },
+    message: AxiCallMessage,
+    signal?: AbortSignal,
+  ): Promise<OpAnswer> | undefined;
+};
+
 export type AxiChannelOptions = {
   /** A stale browser command must refuse even if the rest of its shell still has a key. */
   browserDisabled?: (taskId: string) => boolean;
@@ -261,6 +274,10 @@ export type AxiChannelOptions = {
    * runs work, whose answers come from the first mate's own.
    */
   onDisk?: () => Promise<void>;
+  /** Fork: how a command's bound counts time; in a crew host it stands still while no app is there. */
+  counted?: CountedTime;
+  /** Fork: in a crew host, the commands whose operations the app answers on its own channel (`relayed`). */
+  relay?: ChannelRelay;
   /** On Windows, the Git Bash the task commands' `.cmd` launchers run in (tests); absent asks `windowsBash`. */
   windowsBash?: () => string | undefined;
   /** Platform override for tests; defaults to `hostPlatform()`. */
@@ -376,17 +393,23 @@ function shellDeadline(
 async function within<T>(
   work: Promise<T>,
   deadline: number | undefined,
+  /** Ends the wait too: the command's own bound is near. */
+  nearly?: AbortSignal,
 ): Promise<T | typeof TIMEOUT> {
-  if (deadline === undefined) return work;
-  const left = Math.max(0, deadline - Date.now());
+  if (deadline === undefined && !nearly) return work;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<typeof TIMEOUT>((resolve) => {
-    timer = setTimeout(() => resolve(TIMEOUT), left);
+  let late = () => {};
+  const over = new Promise<typeof TIMEOUT>((resolve) => {
+    late = () => resolve(TIMEOUT);
+    if (deadline !== undefined) timer = setTimeout(late, Math.max(0, deadline - Date.now()));
+    nearly?.addEventListener("abort", late, { once: true });
+    if (nearly?.aborted) late();
   });
   try {
-    return await Promise.race([work, late]);
+    return await Promise.race([work, over]);
   } finally {
     if (timer) clearTimeout(timer);
+    nearly?.removeEventListener("abort", late);
   }
 }
 
@@ -509,6 +532,7 @@ export class AxiChannel {
   /** How many operations have begun, which places each one. */
   private begun = 0;
   private closed = false;
+  private readonly counted: CountedTime;
 
   private constructor(
     private readonly options: AxiChannelOptions,
@@ -518,6 +542,7 @@ export class AxiChannel {
     private readonly server: Server,
   ) {
     this.commands = new CommandProcess(options.spawner);
+    this.counted = options.counted ?? everyMoment;
   }
 
   static async open(options: AxiChannelOptions): Promise<AxiChannel> {
@@ -786,7 +811,8 @@ export class AxiChannel {
       (tool === FEEDBACK_COMMAND && grant.tools.feedback !== undefined) ||
       (tool === SHARE_COMMAND && grant.tools.share !== undefined) ||
       (tool === CLIENT_COPY_COMMAND && grant.tools.clientCopy !== undefined) ||
-      (appSpecs !== undefined && appSpecs.length > 0);
+      (appSpecs !== undefined && appSpecs.length > 0) ||
+      this.options.relay?.serves(tool) === true;
     if (!has) {
       answer(
         failed(
@@ -845,14 +871,13 @@ export class AxiChannel {
     if (command.tool === LOAD_COMMAND && loadOperation(command.argv))
       return this.answerLoad(grant, command);
     // An operation that waits on another computer answers before this is stopped.
-    const stopsAt = Date.now() + PROCESS_BOUND_MS;
+    const nearly = timeoutIn(this.counted, PROCESS_BOUND_MS - CAP_MARGIN_MS);
     return new Promise((resolve) => {
       let giveUp = (): void => {};
-      const bound = setTimeout(() => {
+      const unbound = this.counted.after(PROCESS_BOUND_MS, () => {
         giveUp();
         resolve(lateOutcome(command));
-      }, PROCESS_BOUND_MS);
-      bound.unref?.();
+      });
       try {
         giveUp = this.commands.run(
           {
@@ -863,16 +888,16 @@ export class AxiChannel {
             version: this.options.version,
             ...(command.toolSpecs ? { toolSpecs: command.toolSpecs } : {}),
           },
-          (message) => this.call(grant, command, message, stopsAt),
+          (message) => this.call(grant, command, message, nearly),
           (done) => {
-            clearTimeout(bound);
+            unbound();
             resolve(
               done ? { exitCode: done.exitCode, stdout: done.stdout } : stoppedOutcome(command),
             );
           },
         );
       } catch {
-        clearTimeout(bound);
+        unbound();
         resolve(interruptedOutcome(command, `${HERE.This} could not start the command right now.`));
       }
     });
@@ -888,10 +913,10 @@ export class AxiChannel {
     grant: Grant,
     command: { tool: string; argv: string[]; cwd: string; deadline?: number },
   ): Promise<Outcome> {
-    const stopsAt = Date.now() + PROCESS_BOUND_MS;
+    const nearly = timeoutIn(this.counted, PROCESS_BOUND_MS - CAP_MARGIN_MS);
     const controller = new AbortController();
     this.hostAnswered.set(controller, grant);
-    let bound: ReturnType<typeof setTimeout> | undefined;
+    let unbound = (): void => {};
     try {
       const cli = loadAxi(this.options.version, async () => ({
         call: (name, op, input) =>
@@ -899,13 +924,12 @@ export class AxiChannel {
             grant,
             command,
             { type: "call", run: 0, id: 0, command: name, op, input },
-            stopsAt,
+            nearly,
             controller.signal,
           ) as ReturnType<LoadConnection["call"]>,
       }));
       const late = new Promise<Outcome>((resolve) => {
-        bound = setTimeout(() => resolve(lateOutcome(command)), PROCESS_BOUND_MS);
-        bound.unref?.();
+        unbound = this.counted.after(PROCESS_BOUND_MS, () => resolve(lateOutcome(command)));
       });
       const ended = new Promise<Outcome>((resolve) =>
         controller.signal.addEventListener("abort", () => resolve(stoppedOutcome(command))),
@@ -915,7 +939,7 @@ export class AxiChannel {
       );
       return await Promise.race([answered, late, ended]);
     } finally {
-      clearTimeout(bound);
+      unbound();
       this.hostAnswered.delete(controller);
     }
   }
@@ -929,7 +953,8 @@ export class AxiChannel {
     grant: Grant,
     command: { tool: string; cwd: string; deadline?: number },
     message: AxiCallMessage,
-    stopsAt: number,
+    /** Aborts just before this command's process is stopped. */
+    nearly: AbortSignal,
     signal?: AbortSignal,
   ): Promise<ChannelReply<OpAnswer>> {
     const { tool, deadline } = command;
@@ -970,15 +995,14 @@ export class AxiChannel {
     }
     this.begun += 1;
     const place = this.begun;
-    // Aborts just before this command's process is stopped.
-    const stops = () => AbortSignal.timeout(Math.max(0, stopsAt - CAP_MARGIN_MS - Date.now()));
     const work: Promise<OpAnswer> = (
-      tool === LOAD_COMMAND
+      this.options.relay?.ask(grant.taskId, { tool, cwd: command.cwd }, message, signal) ??
+      (tool === LOAD_COMMAND
         ? this.load(grant, message, command.cwd, signal)
         : tool === INTEGRATIONS_COMMAND
-          ? this.integrate(grant, message, stops())
+          ? this.integrate(grant, message, nearly)
           : tool === SECRETS_COMMAND
-            ? this.secret(grant, message, command.cwd, stops())
+            ? this.secret(grant, message, command.cwd, nearly)
             : tool === INFINITARY_COMMAND || tool === INBOX_COMMAND
               ? message.op.startsWith("inbox.")
                 ? this.inbox(grant, message)
@@ -995,7 +1019,7 @@ export class AxiChannel {
                         ? this.clientCopy(grant, message, command.cwd)
                         : isAppToolCommand(tool)
                           ? this.appTool(grant, tool, message)
-                          : this.operate(grant, message, command.cwd)
+                          : this.operate(grant, message, command.cwd))
     ).then(async (answer) => {
       // An app tool's own answer waited already (`onceOnDisk`), and a refused
       // command saved nothing. Any other waits, a read too: nothing here says
@@ -1017,9 +1041,8 @@ export class AxiChannel {
     const putBy = startedDeadline(deadline);
     const settled = await within(
       work,
-      tool === FILES_COMMAND || isAppToolCommand(tool)
-        ? Math.min(putBy ?? Number.POSITIVE_INFINITY, stopsAt - CAP_MARGIN_MS)
-        : putBy,
+      putBy,
+      tool === FILES_COMMAND || isAppToolCommand(tool) ? nearly : undefined,
     );
     if (settled === TIMEOUT) {
       const kept = grant.parked.get(parkedKey) ?? [];
@@ -1030,6 +1053,23 @@ export class AxiChannel {
       return { kind: "running", command: message.command };
     }
     return { kind: "answer", answer: settled };
+  }
+
+  /** Fork: one operation of a shell a crew host holds (`ChannelRelay`), on what this channel granted its task. */
+  async relayed(
+    taskId: string,
+    command: { tool: string; cwd: string },
+    message: AxiCallMessage,
+  ): Promise<OpAnswer> {
+    const grant = this.grants.get(taskId);
+    if (!grant) return { text: "This task's commands are closed.", refused: "refused" };
+    const answer = await (command.tool === LOAD_COMMAND
+      ? this.load(grant, message, command.cwd)
+      : command.tool === FEEDBACK_COMMAND
+        ? this.feedback(grant, message, command.cwd)
+        : this.share(grant, message));
+    await this.options.onDisk?.();
+    return answer;
   }
 
   /**

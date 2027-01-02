@@ -5,6 +5,7 @@ import type { CrewApproval } from "@shared/approvalMode";
 import { HOOK_SET_ROOT, type HookRun } from "@shared/hooks";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { type EffectivePolicy, NO_POLICY } from "@shared/managedPolicy";
+import { type CountedTime, everyMoment, timeoutIn } from "../axi/fork_countedTime";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { organizationRuns } from "../hooks/organizationHooks";
 import type { SessionSpec } from "../session/session";
@@ -14,7 +15,7 @@ const ACTION_GATE = contractChange("action-gate");
 /** A home that sends the person's hooks with each crewmate's prompts (`personal-hooks.md`). */
 const PERSONAL_HOOKS = contractChange("personal-hooks");
 /** How long a call waits for the home's gate, its reviewer included; past it the call does not run. */
-const ACTION_GATE_ASK_MS = 60_000;
+export const ACTION_GATE_ASK_MS = 60_000;
 
 /** Whether the home decides this computer's crewmate calls through its action gate. */
 export function homeGates(homeChanges: readonly string[] | null | undefined): boolean {
@@ -29,6 +30,8 @@ export function homeGates(homeChanges: readonly string[] | null | undefined): bo
 export function homeActionGate(
   homeChanges: readonly string[] | null | undefined,
   call: (channel: WorkInvokeChannel, fields: object, signal: AbortSignal) => Promise<unknown>,
+  /** Fork: a crew host counts the wait only while its app is there. */
+  counted: CountedTime = everyMoment,
 ): Pick<SessionSpec, "actionGate"> {
   if (!homeGates(homeChanges)) return {};
   return {
@@ -37,7 +40,7 @@ export function homeActionGate(
         await call(
           "inf:work:action-gate",
           { callId: randomUUID(), action, ...(approval ? { approval } : {}) },
-          AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(ACTION_GATE_ASK_MS)]),
+          AbortSignal.any([...(signal ? [signal] : []), timeoutIn(counted, ACTION_GATE_ASK_MS)]),
         ),
       ),
   };

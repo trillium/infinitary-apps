@@ -52,6 +52,8 @@ export const AXI_ADDRESS_ENV = "INFINITARY_AXI_ADDRESS";
 export const AXI_KEY_ENV = "INFINITARY_AXI_KEY";
 export const AXI_VERSION_ENV = "INFINITARY_AXI_VERSION";
 export const AXI_BASH_ENV = "INFINITARY_AXI_BASH";
+/** Fork: how many seconds a launcher waits for its answer, where a crew host sets more than its own 120. */
+export const AXI_MAX_TIME_ENV = "INFINITARY_AXI_MAX_TIME";
 
 export function ownTaskCommand(name: string): string {
   return name.startsWith("fm-") ? `infinitary-${name.slice("fm-".length)}` : name;

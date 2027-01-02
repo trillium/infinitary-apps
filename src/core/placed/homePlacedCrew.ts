@@ -1,7 +1,9 @@
+import { lend } from "../crewHost/fork_hostedCrew";
 import { saveThereFor } from "../devices/saveThere";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { LeftoverPrograms } from "../tasks/leftoverPrograms";
+import type { PlacedHost } from "./crewMachines";
 import type { PlacedSessions } from "./placedSessions";
 
 /**
@@ -21,7 +23,7 @@ export function servePlacedToCrew({
   ticker: Pick<Ticker, "register">;
   leftovers: Pick<LeftoverPrograms, "decideKept">;
 }): void {
-  placed.serve({
+  const crew: PlacedHost = {
     adopt: (taskId) => supervisor.adoptPlaced(taskId),
     caughtUp: (taskIds, ahead) => supervisor.placedCaughtUp(taskIds, ahead),
     settled: (taskId) => supervisor.placedSettled(taskId),
@@ -43,7 +45,8 @@ export function servePlacedToCrew({
     workHome: () => supervisor.placedWorkHome(),
     letGoUpdate: (deviceId) =>
       supervisor.updates.letGoReturned(deviceId, saveThereFor(workDevices, deviceId)),
-  });
+  };
+  placed.serve(lend("crew", crew));
   // A computer with work out of reach for a minute is said once in the feed.
   ticker.register("placed-reach", TICK_PERIOD_MS, (now) => placed.tick(now));
 }

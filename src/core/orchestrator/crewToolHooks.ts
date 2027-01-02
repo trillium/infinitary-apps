@@ -12,6 +12,7 @@ import { planOf } from "@shared/taskPlan";
 import { branchWorkGoesInto, goesIntoOwnBranch } from "@shared/workingBranch";
 import { CARD_AXI_COMMAND, CHANGE_AXI_COMMAND, TASK_AXI_COMMAND } from "../axi/appToolRegistry";
 import { type ContractChangeName, contractChange } from "../connection/contractChanges";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { protectedPlaces } from "../files/fileReach";
 import type {
   DownloadArtifactInput,
@@ -569,6 +570,30 @@ export class CrewToolHooks {
     };
   }
 
+  /**
+   * Fork: what a task whose shell a crew host holds is served beside the hooks
+   * of a crewmate here, whose own channel has each of them whole
+   * (docs/helper/fork_crew-host.md).
+   */
+  hostedCallbacks(
+    taskId: string,
+  ): Pick<CrewmateSpec, "clientCopyPage" | "secretsCatalog" | "secretUses"> {
+    const { secrets, clientCopy } = this.core.options;
+    const command = secrets?.forTask(taskId);
+    return {
+      ...(clientCopy ? { clientCopyPage: clientCopy } : {}),
+      ...(command
+        ? {
+            secretsCatalog: {
+              list: () => command.list(),
+              ...(command.storage ? { storage: command.storage } : {}),
+            },
+          }
+        : {}),
+      ...(command && secrets?.elsewhere ? { secretUses: secrets.elsewhere(taskId) } : {}),
+    };
+  }
+
   /** Grants bound app tools (after openReads.serve and serveAnswerFiles) and commit name on this Mac. */
   async homeShell(
     taskId: string,
@@ -849,7 +874,8 @@ export class CrewToolHooks {
         this.core.options.broadcastEvent(enrichEvent(task, event));
       },
       this.core.now,
-      this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID,
+      // Fork: the record of a task a crew host holds is that host's to read and count.
+      this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID && !heldBeside(task.id),
       join(this.core.options.paths.crewmatesDir, task.id, "completions.sqlite"),
     );
     // Only a crewmate let go meanwhile stops its start here. One a cancel

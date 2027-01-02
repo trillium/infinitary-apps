@@ -290,6 +290,7 @@ export class SessionHostOpen {
         held.openReads.serve(
           bindTools(
             (
+              this.options.beside?.tools(held.task) ??
               this.options.tools ??
               CREWMATE_TOOLS.filter(
                 (tool) =>
@@ -434,8 +435,10 @@ export class SessionHostOpen {
           this.options.personal?.root(),
           ownPolicy,
         ),
-        ...homeActionGate(this.options.homeChanges?.(), (channel, fields, signal) =>
-          this.host.home.call(held, channel, fields, signal),
+        ...homeActionGate(
+          this.options.homeChanges?.(),
+          (channel, fields, signal) => this.host.home.call(held, channel, fields, signal),
+          this.options.beside?.counted,
         ),
       };
       held.skippedProjectFiles = undefined;
@@ -443,12 +446,11 @@ export class SessionHostOpen {
       let session: ModelSession;
       try {
         session = await factory.open(
-          await containedOpen(this.options.environments, sessionSpec, [
-            folders.evidence,
-            folders.temp,
-            folders.cardBodies,
-            folders.sourceCards,
-          ]),
+          await containedOpen(
+            this.options.environments,
+            this.options.beside?.fit(sessionSpec, spec) ?? sessionSpec,
+            [folders.evidence, folders.temp, folders.cardBodies, folders.sourceCards],
+          ),
         );
       } catch (caught) {
         personal?.release();

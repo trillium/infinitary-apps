@@ -446,7 +446,7 @@ if [ "$load_operation" = receipt ]; then
   trap cancel_receipt TERM INT HUP
   output=$(mktemp) || exit 1
   transport=starting
-  "$curl" -q --silent --show-error --noproxy '*' --max-time 120 \
+  "$curl" -q --silent --show-error --noproxy '*' --max-time "${INFINITARY_AXI_MAX_TIME:-120}" \
     -H @"$key" --data-urlencode "tool=$tool" --data-urlencode "bin=$0" \
     --data-urlencode "cwd=$cwd" --data-urlencode "cap=$cap" \
     --data-urlencode "started=$started" --data-urlencode "shell=$shell" \
@@ -461,7 +461,7 @@ if [ "$load_operation" = receipt ]; then
   trap - TERM INT HUP
 else
   starting=1
-  answer=$("$curl" -q --silent --show-error --noproxy '*' --max-time 120 \
+  answer=$("$curl" -q --silent --show-error --noproxy '*' --max-time "${INFINITARY_AXI_MAX_TIME:-120}" \
     -H @"$key" \
     --data-urlencode "tool=$tool" \
     --data-urlencode "bin=$0" \

@@ -17,6 +17,7 @@ import type { HandoverFile } from "@shared/work";
 import { seatTool } from "../axi/appToolWords";
 import { computerBehind } from "../connection/contractChanges";
 import { OrderTooLongError } from "../connection/orderFrame";
+import { heldBeside, hostedCrew } from "../crewHost/fork_hostedCrew";
 import { capWithOverflow } from "../overflow";
 import { crewmateHandoverDir } from "../paths";
 import { NotOpenThere, UseOnRefusal } from "../placed/crewMachines";
@@ -880,13 +881,15 @@ export class CrewTurns {
    */
   confirmTurn(task: TaskRuntime, answered?: (ended: boolean) => void): void {
     if (!task.turn.busy) return;
-    if (this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID) {
+    if (this.core.facts.machineOf(task.id) === LOCAL_MACHINE_ID && !heldBeside(task.id)) {
       if (task.turn.stage === "continuation" && task.session && !task.session.isStreaming())
         this.endAutonomousTurn(task, undefined, undefined, true);
       return;
     }
-    const asked = this.core.options.machines?.confirm?.(task.id) ?? Promise.resolve(false);
-    void asked
+    const asked = heldBeside(task.id)
+      ? hostedCrew()?.confirm(task.id)
+      : this.core.options.machines?.confirm?.(task.id);
+    void (asked ?? Promise.resolve(false))
       .catch((caught: unknown) => {
         const error = caught instanceof Error ? caught.message : String(caught);
         console.warn(`[crew] could not ask whether ${task.id}'s turn still works: ${error}`);

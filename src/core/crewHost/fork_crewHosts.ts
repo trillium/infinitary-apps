@@ -1,12 +1,14 @@
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { predatesBoot } from "../helper/lock";
 import { HeldSessions, type HeldSessionsOptions } from "./fork_heldSessions";
 import { HostClient } from "./fork_hostClient";
+import { hostSideOf } from "./fork_hostedTasks";
 import {
   type HostBuild,
   type HostSeen,
   hostsDir,
+  ifMissing,
   newHostId,
   sameBuild,
   seeHost,
@@ -15,6 +17,7 @@ import {
 import type { HostJobs } from "./fork_hostJob";
 import { messageOf } from "./fork_hostWire";
 import { takeRunNumber } from "./fork_runNumber";
+import { readHolder } from "./fork_taskHolder";
 
 /**
  * The crew hosts on this computer as the app keeps them
@@ -30,12 +33,19 @@ import { takeRunNumber } from "./fork_runNumber";
 const START_MS = 30_000;
 const LOOK_MS = 1_000;
 
+/** No crew host could be started, so nothing was asked of one. */
+export class NoCrewHost extends Error {}
+
 export type CrewHostsOptions = Omit<HeldSessionsOptions, "hosts"> & {
   dataDir: string;
   build: HostBuild;
   jobs: HostJobs;
   /** A newer start of the app speaks to the hosts now, so this one orders nothing more. */
   superseded(run: number): void;
+  /** Resolves once the crew can answer a host; what one asks meanwhile waits. */
+  crewReady?: Promise<void>;
+  /** A host is greeted, or its process is gone for good. */
+  followed?(id: string, gone: boolean, pid: number | null): void;
   startMs?: number;
 };
 
@@ -62,12 +72,14 @@ export class CrewHosts {
     /** This start's number (`takeRunNumber`). */
     readonly run: number,
     seen: readonly HostSeen[],
+    held: readonly { task: string; host: string; gone: boolean }[],
   ) {
     this.startMs = options.startMs ?? START_MS;
     this.sessions = new HeldSessions({
       ...options,
       hosts: { get: (id) => this.followed.get(id)?.client, newest: () => this.newest() },
     });
+    this.sessions.recall(held);
     for (const host of seen) this.follow(host.id);
     this.timer = setInterval(() => void this.look(), LOOK_MS);
   }
@@ -76,7 +88,16 @@ export class CrewHosts {
   static async start(options: CrewHostsOptions): Promise<CrewHosts> {
     const seen = await seeHosts(options.dataDir);
     const heard = seen.flatMap(({ note }) => (note ? [note.run] : []));
-    return new CrewHosts(options, await takeRunNumber(options.dataDir, heard), seen);
+    const run = await takeRunNumber(options.dataDir, heard);
+    return new CrewHosts(options, run, seen, await recalled(options.paths.crewmatesDir, seen));
+  }
+
+  /** Has the task's host let its conversation go; false while it works or has more to tell. */
+  async letGo(task: string, host: string): Promise<boolean> {
+    const client = this.followed.get(host)?.client;
+    if (!client?.inReach || !(await client.letGo(task))) return false;
+    this.sessions.letGone(task);
+    return true;
   }
 
   /** Resolves once every host that was there as the app started is greeted, or found gone. */
@@ -117,7 +138,7 @@ export class CrewHosts {
         await jobs.start(id, dir);
       } catch (error) {
         await jobs.forget(id, dir);
-        throw error;
+        throw new NoCrewHost(messageOf(error));
       }
       this.follow(id);
     }
@@ -130,7 +151,7 @@ export class CrewHosts {
       }),
     ]);
     clearTimeout(late);
-    if (!host?.client.inReach) throw new Error(`The crew host ${id} did not open its door.`);
+    if (!host?.client.inReach) throw new NoCrewHost(`The crew host ${id} did not open its door.`);
     return host.client;
   }
 
@@ -151,7 +172,9 @@ export class CrewHosts {
       welcomed: async () => {
         followed.awaySince = undefined;
         try {
+          await this.options.crewReady;
           await this.sessions.takeUp(client);
+          this.options.followed?.(client.id, false, null);
         } finally {
           settle();
         }
@@ -203,16 +226,47 @@ export class CrewHosts {
     }
   }
 
-  private async forget(client: HostClient, { id, dir }: HostSeen): Promise<void> {
+  private async forget(client: HostClient, { id, dir, note }: HostSeen): Promise<void> {
     client.close();
-    this.followed.get(id)?.settle();
+    const settle = this.followed.get(id)?.settle;
     this.followed.delete(id);
-    await this.options.jobs.forget(id, dir);
-    await this.sessions.lost(id);
+    try {
+      await this.options.jobs.forget(id, dir);
+      this.options.followed?.(id, true, note?.pid ?? null);
+      await this.sessions.lost(id);
+    } finally {
+      // Found gone only once what it held is taken from it.
+      settle?.();
+    }
   }
 
   private async empty(client: HostClient): Promise<void> {
     for (const task of this.sessions.restingIn(client.id))
       if (await client.letGo(task)) this.sessions.letGone(task);
   }
+}
+
+/**
+ * Which tasks' folders name a host as the app starts, and whether that host is
+ * gone for good: it ended, or this computer started again since. A host that
+ * only crashed is not: its job starts it again, and it ends the turns it cut.
+ */
+async function recalled(
+  crewmatesDir: string,
+  seen: readonly HostSeen[],
+): Promise<{ task: string; host: string; gone: boolean }[]> {
+  const tasks = await readdir(crewmatesDir).catch(ifMissing<string[]>([]));
+  const held = await Promise.all(
+    tasks.map(async (task) => {
+      const holder = await readHolder(hostSideOf(crewmatesDir, task));
+      if (!holder) return [];
+      const host = seen.find((each) => each.id === holder.host);
+      const gone =
+        !host?.note ||
+        host.note.endedAt !== undefined ||
+        (host.pid === null && predatesBoot(join(host.dir, "host.json")));
+      return [{ task, host: holder.host, gone }];
+    }),
+  );
+  return held.flat();
 }

@@ -25,6 +25,7 @@ import type { TaskTime } from "@shared/taskTime";
 import { savedShortTitle, savedTaskTitle, shortTitleRefusal } from "@shared/taskTitle";
 import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
 import { recordsCopy } from "../computers/recordsCopy";
+import { heldBeside, hostedCrew } from "../crewHost/fork_hostedCrew";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
@@ -426,7 +427,7 @@ export class TaskService {
     // Boot: a turn a dead process left streaming is interrupted, not
     // resurrected; an open row keeps waiting. The starts then return a
     // dispatch claimed before its worktree existed to the ready query.
-    this.writer.store.interruptLeftRunning(this.writer.now());
+    this.writer.store.interruptLeftRunning(this.writer.now(), hostedCrew()?.held());
     // A stay a close or a discard took when the process stopped ends or opens again.
     this.placement.recoverInterruptedCloses();
     this.starts = new TaskStarts(this.writer, this);
@@ -1138,12 +1139,16 @@ export class TaskService {
    * An active row a previous process left idle or interrupted: steerable by
    * resume. A row whose crewmate runs on a computer that runs work is
    * resumable whatever it was doing: a turn it was running went on there,
-   * and resuming follows it (docs/helper.md, "Holding a conversation").
+   * and resuming follows it (docs/helper.md, "Holding a conversation"). So is
+   * one a crew host of this computer holds.
    */
   static isResumable(record: TaskRecord): boolean {
     return (
       record.status === "active" &&
-      (record.activity === "idle" || record.activity === "interrupted" || Boolean(record.deviceId))
+      (record.activity === "idle" ||
+        record.activity === "interrupted" ||
+        Boolean(record.deviceId) ||
+        heldBeside(record.id))
     );
   }
 

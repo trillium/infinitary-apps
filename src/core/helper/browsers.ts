@@ -20,7 +20,7 @@ import {
   browserOrders,
   isBrowserOrderChannel,
 } from "@shared/workBrowsers";
-import { AxiChannel, type TaskShell } from "../axi/channel";
+import { AxiChannel, type AxiChannelOptions, type TaskShell } from "../axi/channel";
 import { type ComputerSize, taskBrowserLimit, thisComputerSize } from "../browser/browserLimit";
 import { browserPolicyResult } from "../browser/browserPolicy";
 import type { GuardLookup } from "../browser/connectionGuard";
@@ -95,7 +95,9 @@ export type ComputerBrowsersOptions = {
   version: string;
   /** This computer's folder for the tasks' keys, emptied when the channel opens and closes. */
   keysDir: string;
-  load?: LoadLine;
+  load?: Pick<LoadLine, "forTask">;
+  /** Fork: what a crew host's channel has that no other computer's does. */
+  beside?: Pick<AxiChannelOptions, "counted" | "relay">;
   /** The containers of this computer's tasks, where their pages are served. */
   environments?: Pick<TaskEnvironments, "enterOf" | "loopback">;
   /** Stops one of a task's own background jobs here by its id, through its load command's cancel (`JobManager.stopOwned`). */
@@ -464,6 +466,7 @@ export class ComputerBrowsers {
       keysDir: options.keysDir,
       ...(options.answering ? { answering: options.answering } : {}),
       ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
+      ...options.beside,
     });
     return new ComputerBrowsers(options, channel, disabled, (value) => {
       homeDisabled = value;
@@ -471,7 +474,7 @@ export class ComputerBrowsers {
   }
 
   /** A task's load command here, whose cancel also stops its own background jobs here. */
-  private loadFor(task: string, line: LoadLine): TaskLoad {
+  private loadFor(task: string, line: Pick<LoadLine, "forTask">): TaskLoad {
     const stopJob = this.options.stopJob;
     return {
       ...line.forTask(task),

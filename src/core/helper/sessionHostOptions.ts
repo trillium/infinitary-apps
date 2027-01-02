@@ -1,5 +1,6 @@
 import type { WorkInvokeChannel } from "@shared/ipc";
 import type { PlacedSpec } from "@shared/work";
+import type { CountedTime } from "../axi/fork_countedTime";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
 import type { ProtectedPlaces } from "../files/fileReach";
 import type { TaskFiles } from "../files/taskFiles";
@@ -10,7 +11,7 @@ import type { ShellGroups } from "../placed/shellGroups";
 import type { PageKeys } from "../secrets/bringSource";
 import type { SecretsCatalog, SecretsCommand } from "../secrets/requests";
 import type { SelfSourceReader } from "../selfSource/resolve";
-import type { SessionBinding, SessionFactories, TaskShell } from "../session/session";
+import type { SessionBinding, SessionFactories, SessionSpec, TaskShell } from "../session/session";
 import type { BoundTool, CrewmateTool } from "../session/tools";
 import type { CommitName } from "../workspace/commitName";
 import type { BesideImagesHere } from "./besideImages";
@@ -180,6 +181,17 @@ export type SessionHostOptions = {
    * own whose callbacks ask the home, unless a test stands in its own.
    */
   tools?: readonly CrewmateTool[];
+  /**
+   * Fork: what differs where the home is on this very computer
+   * (src/core/crewHost/, docs/helper/fork_crew-host.md).
+   */
+  beside?: {
+    /** The session to open: the home's own instructions, stamp, folders and shell, not this process's. */
+    fit(session: SessionSpec, asked: PlacedSpec): SessionSpec;
+    /** The crewmate tools of this task, some of which run in the home's process. */
+    tools(task: string): readonly CrewmateTool[];
+    counted: CountedTime;
+  };
   /**
    * Where this computer's Claude client keeps its transcripts - the
    * terminal's `~/.claude` and each Claude account's own folder - so the

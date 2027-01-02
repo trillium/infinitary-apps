@@ -1,6 +1,7 @@
 import { type SaidPart, said, saidPart } from "@shared/i18n/said";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import type { ComputerBehindError } from "../connection/contractChanges";
+import { heldBeside } from "../crewHost/fork_hostedCrew";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { UpdateStops, type UpdateStopsOutcome } from "../session/updateStops";
 import { isQuietTurn, QUIT_SETTLE_MS, type TaskRuntime } from "./crewRuntime";
@@ -328,7 +329,12 @@ export class CrewUpdates {
    * over, and what it is sent waits on its lane in order.
    */
   heldForUpdate(taskId: string): boolean {
-    return this.localUpdate !== undefined && this.host.machineOf(taskId) === LOCAL_MACHINE_ID;
+    return (
+      this.localUpdate !== undefined &&
+      this.host.machineOf(taskId) === LOCAL_MACHINE_ID &&
+      // Its crew host runs it on while the app is replaced.
+      !heldBeside(taskId)
+    );
   }
 
   /**
@@ -415,7 +421,12 @@ export class CrewUpdates {
    */
   wouldStopHere(): string[] {
     return [...this.host.runtimes()]
-      .filter((task) => task.turn.running && this.host.machineOf(task.id) === LOCAL_MACHINE_ID)
+      .filter(
+        (task) =>
+          task.turn.running &&
+          this.host.machineOf(task.id) === LOCAL_MACHINE_ID &&
+          !heldBeside(task.id),
+      )
       .map((task) => task.title);
   }
 

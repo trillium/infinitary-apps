@@ -1,10 +1,19 @@
 import { appendFile, readFile } from "node:fs/promises";
 import { placedTaskIdSchema } from "@shared/work";
 import { z } from "zod";
+import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import type { PlacedHost } from "../placed/crewMachines";
+import {
+  LOCAL_MACHINE_ID,
+  type ModelSession,
+  type SessionResume,
+  type SessionSpec,
+} from "../session/session";
+import { bindTools, type CrewmateToolDelegate } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { CrewHosts } from "./fork_crewHosts";
-import type { HeldOpening, HeldTasks } from "./fork_heldSessions";
-import { scriptedSessions, turnScriptSchema } from "./fork_scriptedSession";
+import type { HeldTasks } from "./fork_heldSessions";
+import { SCRIPTED_MODEL, scriptedSessions, turnScriptSchema } from "./fork_scriptedSession";
 
 /**
  * The one crewmate a crew host holds while the switch is a development one
@@ -25,6 +34,7 @@ export type CrewScript = z.infer<typeof crewScriptSchema>;
 export type Heard = { run: number } & (
   | { event: { type: string; text?: string } }
   | { progress: string }
+  | { jobEnded: string; interrupted?: string }
   | { over: true }
 );
 
@@ -41,53 +51,105 @@ function write(script: CrewScript, heard: Heard): Promise<void> {
   return writing;
 }
 
-/** `run` is read at each callback: the number is taken only once the hosts this serves are made. */
-export function scriptedCrew(
+/** The script's task, and its conversation as the app opens it. */
+export function scriptedCrew(script: CrewScript | undefined, run: () => number) {
+  const tasks: HeldTasks = {
+    get: (task) =>
+      task === script?.task
+        ? ({ id: task, key: "SCRIPT-1", status: "active" } as Partial<TaskRecord> as TaskRecord)
+        : undefined,
+    resumeObservations: () => {},
+  };
+  const spec = (dir: string, resume: SessionResume | undefined): SessionSpec => {
+    if (!script) throw new Error("No script here plays that task.");
+    const callbacks: CrewmateToolDelegate = {
+      onProgress: async (text) => {
+        await write(script, { run: run(), progress: text });
+        // i18n-exempt: an answer to a script, which no person reads
+        return "Noted.";
+      },
+    };
+    return {
+      machine: LOCAL_MACHINE_ID,
+      owner: script.task,
+      cwd: script.cwd,
+      scratch: script.scratch,
+      binding: { backend: "claude", accountId: SCRIPTED_MODEL.provider },
+      model: SCRIPTED_MODEL,
+      thinking: { level: "off" },
+      instructions: { base: "" },
+      builtins: "coding",
+      tools: [],
+      appCommands: bindTools(
+        CREWMATE_TOOLS.filter((tool) => tool.name === "note_progress"),
+        callbacks,
+      ),
+      callbacks,
+      shape: { turns: "rolling", record: { dir, ...(resume ? { resume } : {}) } },
+    };
+  };
+  return { tasks, spec };
+}
+
+/**
+ * The crew of one scripted crewmate: what opens its conversation when a host
+ * or the script asks, in the place the supervisor has for the real ones.
+ */
+export function scriptedHost(
   script: CrewScript | undefined,
-  run: () => number,
-): {
-  tasks: HeldTasks;
-  opening(task: string): HeldOpening;
-} {
+  hosts: () => CrewHosts,
+  dir: string,
+): { crew: PlacedHost; tasks: HeldTasks; open(): Promise<ModelSession> } {
+  const made = scriptedCrew(script, () => hosts().run);
+  let live: Promise<ModelSession> | undefined;
+  let resume: SessionResume | undefined;
+  const open = async () => {
+    // One a host had the crew take up is the one the script then hears: no event passes unheard.
+    if (live) return live;
+    const { sessions } = hosts();
+    resume ??= sessions.resumeOf(script?.task ?? "");
+    const opening = sessions.open(made.spec(dir, resume), scriptedSessions.controlProfile);
+    live = opening;
+    const gone = () => {
+      if (live === opening) live = undefined;
+    };
+    opening
+      .then((session) => {
+        resume = session.resume();
+        return session.closed();
+      })
+      .then(gone, gone);
+    return opening;
+  };
   return {
-    tasks: {
-      get: (task) =>
-        task === script?.task
-          ? ({ id: task, key: "SCRIPT-1", status: "active" } as Partial<TaskRecord> as TaskRecord)
-          : undefined,
-      resumeObservations: () => {},
-    },
-    opening: (task) => {
-      if (!script || task !== script.task) throw new Error(`No script here plays ${task}.`);
-      return {
-        spec: {
-          binding: { backend: "claude" },
-          model: { provider: "script", id: "script" },
-          thinking: { level: "off" },
-          instructions: "",
-          tools: ["note_progress"],
-          appCommands: true,
-          // One command of the task channel, so its shell holds a key of the host's own.
-          files: true,
-        },
-        folders: { cwd: script.cwd, scratch: script.scratch },
-        controlProfile: scriptedSessions.controlProfile,
-        callbacks: {
-          onProgress: async (text) => {
-            await write(script, { run: run(), progress: text });
-            // i18n-exempt: an answer to a script, which no person reads
-            return "Noted.";
-          },
-        },
-      };
+    tasks: made.tasks,
+    open,
+    crew: {
+      adopt: async () => {
+        await open();
+      },
+      caughtUp: () => {},
+      settled: () => {},
+      reopened: () => {},
+      jobExit: (_task, { jobId, interrupted }) => {
+        if (script)
+          void write(script, {
+            run: hosts().run,
+            jobEnded: jobId,
+            ...(interrupted ? { interrupted } : {}),
+          });
+      },
     },
   };
 }
 
 /** Plays the script's one turn, or hears the rest of it where an earlier start of the app began it. */
-export async function playScript(script: CrewScript, hosts: CrewHosts): Promise<void> {
-  const { run } = hosts;
-  const session = await hosts.sessions.open(script.task);
+export async function playScript(
+  script: CrewScript,
+  run: number,
+  open: () => Promise<ModelSession>,
+): Promise<void> {
+  const session = await open();
   session.subscribe((event) => {
     const { type } = event;
     void write(script, { run, event: { type, ...("text" in event ? { text: event.text } : {}) } });

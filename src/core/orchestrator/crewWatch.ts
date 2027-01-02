@@ -6,6 +6,7 @@ import { englishOf, type SaidPart, said, saidLine, saidPart } from "@shared/i18n
 import { cutText } from "@shared/textCut";
 import { interruptedJobNote } from "../bootRecovery";
 import { OrderTooLongError } from "../connection/orderFrame";
+import { awaitsHost, heldBeside, hostedCrew } from "../crewHost/fork_hostedCrew";
 import { FolderHoldsMount } from "../folderMounts";
 import { unstepped } from "../freeze/passSteps";
 import { commandExcerpt, crewmateJobEndWake, type JobExit } from "../jobs/jobManager";
@@ -995,7 +996,7 @@ export class CrewWatch {
     for (const task of this.core.tasks.values()) {
       if (!task.turn.busy) continue;
       // A turn on a computer out of reach goes on there, unseen here: not stuck.
-      if (this.core.facts.outOfReach(task.id)) continue;
+      if (this.core.facts.outOfReach(task.id) || awaitsHost(task.id)) continue;
       // Quiet this long, the live session is asked whether the turn still
       // works, again after each such quiet stretch, whatever jobs run: a job
       // can outlive the turn that started it (INF-2332). A task on another
@@ -1003,7 +1004,7 @@ export class CrewWatch {
       // computer answers, unless the answer ended the turn here.
       if (now - Math.max(task.lastEventAt, task.confirmedAt ?? 0) >= QUIET_CARD_MS) {
         task.confirmedAt = now;
-        if (this.core.facts.machineOf(task.id) !== LOCAL_MACHINE_ID) {
+        if (this.core.facts.machineOf(task.id) !== LOCAL_MACHINE_ID || heldBeside(task.id)) {
           task.quietAsk = true;
           this.core.turns.confirmTurn(task, (ended) => {
             if (!task.quietAsk || task.confirmedAt !== now) return;
@@ -1033,10 +1034,10 @@ export class CrewWatch {
    * as this Mac's clock reads when each began; none when it could not be asked.
    */
   private async answerReadsThere(taskId: string): Promise<AnsweredRead[]> {
-    const ask = this.core.options.machines?.answerReads;
-    if (!ask) return [];
+    const there = heldBeside(taskId) ? hostedCrew() : this.core.options.machines;
+    if (!there?.answerReads) return [];
     try {
-      const answered = await ask.call(this.core.options.machines, taskId);
+      const answered = await there.answerReads(taskId);
       const at = this.core.now();
       return answered.map((read) => ({ tool: read.tool, since: at - read.waitedMs }));
     } catch (caught) {

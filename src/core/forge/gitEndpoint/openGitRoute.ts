@@ -89,12 +89,14 @@ export async function openGitRoute(options: {
    */
   packaged: boolean;
   upstream?: GitEndpointOptions["upstream"];
+  onCreated?: GitEndpointOptions["onCreated"];
 }): Promise<GitRouteHandle> {
   let reads: Parameters<GitRouteHandle["attach"]>[0] = { ownedBranches: () => [] };
   const { signIns } = options;
   const endpoint = await GitEndpoint.open({
     keysDir: join(options.dir, "keys"),
     createdFile: join(options.dir, "created.json"),
+    onCreated: options.onCreated,
     hosts: () => signIns.routedGitHosts(options.resetHosts()),
     signInFor: (owner, host, repository) =>
       signInServing(signIns, (...asked) => reads.accountFor?.(...asked), owner, host, repository),

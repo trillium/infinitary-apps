@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "fork-crew-host",
-      "reason": "A process that can hold conversations while the app is stopped exists behind a development setting that is off and that an installed app never reads; it holds scripted conversations only, so nothing changes for a person using the app."
+      "reason": "A process that holds the crew's Claude conversations while the app is stopped exists behind a development setting that is off and that an installed app never reads, so nothing changes for a person using the app."
     }
   ]
 }

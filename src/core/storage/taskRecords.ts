@@ -395,9 +395,10 @@ export class TaskStore {
    * Tasks left mid-turn by a previous process are interrupted, not silently
    * resurrected. Open rows are untouched: waiting survives a restart. A turn
    * on a computer that runs work went on without this process, so its row
-   * is left as it was until that computer says where the turn is.
+   * is left as it was until that computer says where the turn is. Fork: so
+   * did one of `beside`, whose conversation a crew host holds.
    */
-  interruptLeftRunning(now: number): void {
+  interruptLeftRunning(now: number, beside: readonly string[] = []): void {
     const here = this.execution.exists()
       ? " AND id NOT IN (SELECT task_id FROM task_execution WHERE device_id IS NOT NULL)"
       : this.writes.columns().has("device_id")
@@ -405,9 +406,9 @@ export class TaskStore {
         : "";
     this.db
       .prepare(
-        `UPDATE tasks SET activity = 'interrupted', updated_at = ? WHERE status = 'active' AND activity IN ('running', 'starting')${here}`,
+        `UPDATE tasks SET activity = 'interrupted', updated_at = ? WHERE status = 'active' AND activity IN ('running', 'starting')${here} AND id NOT IN (SELECT value FROM json_each(?))`,
       )
-      .run(now);
+      .run(now, JSON.stringify(beside));
     this.forgetAll();
   }
 

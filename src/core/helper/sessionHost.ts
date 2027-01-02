@@ -113,6 +113,13 @@ export class SessionHost {
   /** Every job's end this computer's tasks wait on, and each open Claude client's background tasks. */
   private readonly jobEnds: JobEnds;
   readonly letGo = (task: string) => letHeldGo(task, this.held, this.copyHost);
+  /** Fork: a turn here stopped where nothing is lost, for a home on this very computer. */
+  readonly stopSafely = async (task: string): Promise<void> => {
+    const session = this.held.get(task)?.session;
+    await (session?.stopSafely ? session.stopSafely() : session?.abort());
+  };
+  /** Fork: each job the host this task came from was running as it ended, told to its crewmate as cut. */
+  readonly tellCutJobs = (task: string): void => this.jobEnds.recover(task);
 
   constructor(private readonly options: SessionHostOptions) {
     this.now = options.now ?? Date.now;

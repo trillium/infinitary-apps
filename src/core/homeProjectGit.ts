@@ -2,6 +2,7 @@ import { join, resolve } from "node:path";
 import type { KnownForgeHost } from "@shared/forge";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { homeCopyKeeper } from "./computers/computers";
+import { lend } from "./crewHost/fork_hostedCrew";
 import { type GitRouteHandle, isRepository, openGitRoute } from "./forge/gitEndpoint/openGitRoute";
 import type { ForgeSignIns } from "./forge/signIns";
 import type { HostAppInfo } from "./host";
@@ -62,7 +63,7 @@ export function attachHomeProjectGit(
   // its recorded branch and each branch it named through the app by
   // opening a change from it; a closed task's key opens nothing, and the
   // branches it created wait for its close's stops (`takeCreated`).
-  gitRoute.attach({
+  const reads: Parameters<GitRouteHandle["attach"]>[0] = {
     ownedBranches: (taskId) => ownedBranches(tasks, taskId),
     workingBranches: (forgeHost, repository) =>
       repos
@@ -88,7 +89,8 @@ export function attachHomeProjectGit(
         .find((repo) => isRepository(repo.origin ?? undefined, forgeHost, repository));
       return named ? of(named) : repos.cloningAccount(forgeHost, repository);
     },
-  });
+  };
+  gitRoute.attach(lend("gitReads", reads));
   tasks.onChange((change) => {
     for (const taskId of change.removed) gitRoute.endpoint.forget(taskId);
     for (const taskId of change.taskIds) {

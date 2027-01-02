@@ -4,7 +4,7 @@ import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { ConversationNotOpenError } from "../connection/conversationNotOpen";
 import { dialLocalDoor } from "../connection/localDoor";
-import type { NamedFolders } from "./fork_hostCrossing";
+import type { NamedToHost } from "./fork_hostCrossing";
 import { hostPlaces } from "./fork_hostFolder";
 import { messageOf, readToApp, type ToApp, type ToHost } from "./fork_hostWire";
 
@@ -60,12 +60,16 @@ export class HostClient {
     return this.open;
   }
 
-  order(channel: string, args: unknown, folders?: NamedFolders): Promise<unknown> {
-    return this.ask((id) => ({ t: "order", id, channel, args, ...(folders ? { folders } : {}) }));
+  order(channel: string, args: unknown, named?: NamedToHost): Promise<unknown> {
+    return this.ask((id) => ({ t: "order", id, channel, args, ...(named ? { named } : {}) }));
   }
 
   async letGo(task: string): Promise<boolean> {
     return (await this.ask((id) => ({ t: "let-go", id, task }))) === true;
+  }
+
+  async stopSafely(task: string): Promise<void> {
+    await this.ask((id) => ({ t: "stop-safely", id, task }));
   }
 
   close(): void {

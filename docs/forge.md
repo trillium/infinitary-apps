@@ -777,7 +777,7 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
   The health log dates it (`signed in through GitHub CLI, answered 200`).
 - **The token** (`ForgeSignIns.token`): asked of the program the file names at the moment a sign-in is needed, kept `GITHUB_CLI_KEPT_MS` (a minute) so a burst of requests asks once, and dropped on a refused request.
   GitHub CLI refreshes an expiring token of its own before it prints it, so nothing here renews it.
-- **Its git**: the git endpoint asks the named program for the host's token in the app's own process (`ForgeSignIns.gitSignIn`), kept a minute as `token` keeps it; the credential helpers stay emptied for the host, so only the app's sign-in answers it.
+- **Its git**: the git endpoint asks the named program for the host's token in the app's own process (`ForgeSignIns.gitSignIn`), kept a minute as `token` keeps it, and a crew host's endpoint asks the app (`docs/helper/fork_crew-host.md`); the credential helpers stay emptied for the host, so only the app's sign-in answers it.
   GitHub CLI's own sign-in stays where GitHub CLI keeps it, for the person's own use, so a crewmate's command can still read it; its open row in Settings -> Integrations says so.
 - **Its health and card**: the health read asks GitHub CLI afresh, then the host.
   GitHub CLI holding no sign-in, or the host's 401, is `needs_reauth`; a program gone from its path is `unknown`; one that could not be asked is `unavailable`.

@@ -23,6 +23,7 @@ import type { MoveAnswer, MoveDestination, MoveOptions, TaskView } from "@shared
 import type { MoveEnding, StayHold } from "@shared/workStay";
 import { seatTool } from "../axi/appToolWords";
 import { computerBehind } from "../connection/contractChanges";
+import { hostedCrew } from "../crewHost/fork_hostedCrew";
 import {
   crewmateCardBodiesDir,
   crewmateEvidenceDir,
@@ -783,6 +784,9 @@ export class ComputerMoves {
           out = { head: home.head, branch: home.branch, repoDir: home.repoDir };
         } else if (move.from === RUNS_ON_THIS_MAC) {
           const cwd = record.worktreeDir || "";
+          if ((await hostedCrew()?.letGo(taskId)) === false)
+            // i18n-exempt: fork: a wait of a moment, which the next look at the move ends
+            throw new Error("its conversation is still being put away");
           await bringTaskBranch(cwd, { whole: true });
           const { manifest } = await packWork(
             cwd,

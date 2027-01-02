@@ -81,6 +81,8 @@ export type LaneHold =
   | { kind: "update" }
   /** Its computer, or that computer's catching up with the builder a review reads (`ReviewReads.awaitsBuilder`). */
   | { kind: "out-of-reach" }
+  /** Fork: its crew host on this computer is not greeted yet, or has more to tell: a moment at each start. */
+  | { kind: "crew-host" }
   /** Its computer waits for its person's yes (docs/managed-policy.md, "A yes on this computer"). */
   | { kind: "local-yes"; computer: string }
   /** Its computer's own work hours ended and no computer inside its hours can take it (`WorkShape.hours_watch`). */

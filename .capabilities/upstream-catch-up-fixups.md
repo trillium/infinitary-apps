@@ -2,7 +2,7 @@
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
 - Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` `81e4f3d80` `5ced011f1` `e16b85bf0` `f218cb65a` `13a3ea24b` `e71463d0d` `c68a5ab0c` `fac495471` `838cf3d3d` `4ce79c7d7` `805d9073c` `2a02f7e65` `84cb52df7` `aaef1ef5f` `82bf148bb` `651479fcb` `e0ded5816` `c0e13d6b4` `554b90a81` `b7a959b7e` `23802cf37` `ecf5aa6bc` `ae7e49c60` `e90cb8c51` `d1fd0d6ed` `feffd087e` `a2dad0aeb` `6a4484f2d` `43dc4f4d7` `f46dbbadf` `5d3333fa3` `545a64bf6` `400f608c7` `9eaa5503a` `b246d3623` `e96fa91b8` `ef0844596` `46cc6fa86` `cfb0e04d4` `d69c3f713` `932448fbd` `3723a6a1a` `6f8a4916f` `c60234372` `e6af3b26e` `6d4b56fb6` `64ab069dd` `2b0540359` `dcab99129` `d69e7c423` `758ad8463` `ac75c522d` `c3147aea0` `fe799e17c`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1` `152aad591` `4e476844f`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` `70983ea0d` `511b88449` `9bbbc9bb1` `152aad591` `4e476844f` `74d8872cc`
 - Lifetime: temporary
 - Remove when: Drop both when upstream carries the diagram sentence itself.
 - Forwarded: no
@@ -48,6 +48,8 @@ The v0.8.25 take-in needed these outside its conflicts:
 - A merge card's risk chart scrolls with the title now, so it stands beside the card mini-map rather than over it.
 
 It takes upstream's `4e476844f` ahead of the merge that brings it: the journey that shares a new version of a panel takes its picture around the card's own title, which failed on a busy computer.
+
+It does what upstream's `74d8872cc` does ahead of the merge that brings it: the crew host test that checks the trimmed list of saved events waits until the whole list reads as trimmed, where reading it once the last line was there failed 2 runs in 6. Upstream's own lines there would take the file past the pathway check's 10 fork lines, so the fork adds six before them and changes none.
 
 A message language with no plural forms recorded is a fault of the compiler's own table, so its problem names scripts/generate-messages.ts, which keeps upstream's missing-basics check from asking an outside pull request for it.
 
@@ -98,7 +100,7 @@ The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is
 
 c8823ea9c also keeps four merged files under the 1,800-line warning line. It changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment lines. Upstream split session.ts itself: `cutShortTurn` and `ROOM_CUT_TEXT` are in its failedTurns.ts, so the fork's roomCutTurn.ts is gone.
 
-Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be, 42fea9674, b63a2f111 and 2a8c0616a change.
+Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be, 42fea9674, b63a2f111 and 2a8c0616a change. Take both of 74d8872cc's files whole, src/core/helper/sessionHost.test.ts and release-notes/changes/session-outbox-test-waits-for-trim.json: the wait is the fork's only change in the first, and the second is upstream's word for word.
 
 A merge that reaches upstream's 96f990a75 conflicts in src/core/claude/claudeModelCatalog.test.ts on its vitest import line, beside the two imports 42fea9674 added. The fork has no lines of its own in that file, so take upstream's file whole.
 

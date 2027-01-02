@@ -1,0 +1,39 @@
+name: trace-maximize-place
+on:
+  push:
+    branches: [tmp/trace-maximize-place]
+permissions:
+  contents: read
+jobs:
+  trace:
+    name: Trace (${{ matrix.fix }}, rate ${{ matrix.rate }})
+    runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        fix: [with, without]
+        rate: [1, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - uses: ./.github/actions/browser-chromium
+      - name: Trace
+        env:
+          FIX: ${{ matrix.fix }}
+          VITE_RATE: ${{ matrix.rate }}
+        run: |
+          [ "$FIX" = with ] || git apply -R zz-fix.patch
+          for i in 1 2 3; do
+            rm -f zz-trace.txt
+            pnpm exec vitest run --project browser tests/browser/zz_max_trace.test.tsx > run.log 2>&1 && echo "ROUND $i passed" || { echo "ROUND $i failed"; grep -aE "AssertionError|Error:" run.log | head -5; }
+            sed -n '/-- restore pressed/,$p' zz-trace.txt | cut -c1-420
+          done

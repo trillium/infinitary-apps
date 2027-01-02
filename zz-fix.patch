@@ -1,0 +1,107 @@
+diff --git a/src/renderer/src/cards/PrototypeBody.tsx b/src/renderer/src/cards/PrototypeBody.tsx
+index c9cb93dd156..8419327dd5c 100644
+--- a/src/renderer/src/cards/PrototypeBody.tsx
++++ b/src/renderer/src/cards/PrototypeBody.tsx
+@@ -737,7 +737,7 @@ function cardFrameSpec(
+     addresses: true,
+     privateSites,
+     onResize: takeHeight,
+-    onMagazinePlace: (top) => keepMagazinePlace(frameRef.current, top),
++    onMagazinePlace: (top, columns) => keepMagazinePlace(frameRef.current, top, columns),
+     ...(props.onFactsLine ? { onFactsLine: props.onFactsLine } : {}),
+     // A drawing counts at the frame's own width, once the frame is back at
+     // it (./drawnAtWidth).
+diff --git a/src/renderer/src/cards/fork_magazineReadingAnchor.ts b/src/renderer/src/cards/fork_magazineReadingAnchor.ts
+index fb56035a339..da2675971ac 100644
+--- a/src/renderer/src/cards/fork_magazineReadingAnchor.ts
++++ b/src/renderer/src/cards/fork_magazineReadingAnchor.ts
+@@ -29,10 +29,19 @@ const PART_MARGIN_PX = 8;
+  */
+ const TOP_OF_PAGE_PX = 48;
+ 
+-/** Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. */
+-export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number): void {
++/**
++ * Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. `columns` is whether the
++ * page was in two columns as it read that place: a page that has its new size but not yet word of the change still
++ * names the part it kept at the change before, which the reader may have left, so that place moves nothing. The page
++ * names another once it has turned.
++ */
++export function keepMagazinePlace(
++  frame: HTMLIFrameElement | null,
++  top: number,
++  columns: boolean,
++): void {
+   const scroller = frame?.closest<HTMLElement>("[data-card-body]");
+-  if (!frame || !scroller) return;
++  if (!frame || !scroller || columns !== (columnsIn(scroller) === 2)) return;
+   if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= leadHeight(scroller)) {
+     scroller.scrollTop = 0;
+   } else {
+diff --git a/src/renderer/src/plugins/frames/frameController.ts b/src/renderer/src/plugins/frames/frameController.ts
+index d25c656b38d..b0dc51770be 100644
+--- a/src/renderer/src/plugins/frames/frameController.ts
++++ b/src/renderer/src/plugins/frames/frameController.ts
+@@ -139,7 +139,7 @@ export type FrameMountSpec = DocumentSpec & {
+   /** The captain pressed inside the frame's annotated document. */
+   onPointerDown?: () => void;
+   /** Where the part being read now starts in the page, after its columns turned on or off. */
+-  onMagazinePlace?: (top: number) => void;
++  onMagazinePlace?: (top: number, columns: boolean) => void;
+   revision?: { offerId: string; starts: readonly number[] };
+   /** Read-catalog names the plugin declared (its manifest's capabilities.reads). */
+   reads: readonly string[];
+@@ -911,7 +911,7 @@ export class FrameController {
+         this.spec.onPointerDown?.();
+         return;
+       case "magazine-place":
+-        this.spec.onMagazinePlace?.(message.top);
++        this.spec.onMagazinePlace?.(message.top, message.columns);
+         return;
+       case "revealed": {
+         const pending = this.revealing;
+diff --git a/src/shared/plugins/bridge.ts b/src/shared/plugins/bridge.ts
+index 53c4a327a08..aab589b5613 100644
+--- a/src/shared/plugins/bridge.ts
++++ b/src/shared/plugins/bridge.ts
+@@ -516,6 +516,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
+     type: z.literal("magazine-place"),
+     document: z.string(),
+     top: z.number().finite().nonnegative().max(1_000_000),
++    columns: z.boolean(),
+   }),
+   z.object({
+     fm: fmMarker,
+diff --git a/src/shared/plugins/fork_frameMagazineScript.ts b/src/shared/plugins/fork_frameMagazineScript.ts
+index 9f25af477cd..b4cfe02eecf 100644
+--- a/src/shared/plugins/fork_frameMagazineScript.ts
++++ b/src/shared/plugins/fork_frameMagazineScript.ts
+@@ -30,7 +30,8 @@
+  * part win. For a moment after each relayout the bridge posts
+  * where that part now starts (`magazine-place`), or 0 when it is the card's first
+  * words so the title and chart over them stay in sight, for the host to scroll it
+- * back into view: a fraction of the height is no place once columns and cuts move text.
++ * back into view, with the layout it was read in, since the frame's new size can
++ * arrive before the width message that turns the columns: a fraction of the height is no place once columns and cuts move text.
+  */
+ export const FRAME_MAGAZINE_SCRIPT = `
+   var magazine = { on: false, page: 0, queued: false, watching: false, part: null, pending: null, kept: null, keptTimer: 0, first: null, width: 0, until: 0 };
+@@ -91,7 +92,7 @@ export const FRAME_MAGAZINE_SCRIPT = `
+   function magazinePlace() {
+     if (!magazine.part || Date.now() >= magazine.until) return;
+     var top = magazine.part === magazine.first ? 0 : Math.max(0, magazine.part.getBoundingClientRect().top);
+-    post({ type: "magazine-place", top: top });
++    post({ type: "magazine-place", top: top, columns: magazine.on });
+   }
+   // The part the top edge cuts into and the next part in view can swap places as the layout settles: on each relayout
+   // keep whichever of the two now comes first on the page, so a cut piece left at the bottom of a column does not
+diff --git a/src/shared/plugins/frameScript.ts b/src/shared/plugins/frameScript.ts
+index 0536b028c2a..c926ba49fc1 100644
+--- a/src/shared/plugins/frameScript.ts
++++ b/src/shared/plugins/frameScript.ts
+@@ -1327,4 +1327,4 @@ ${FRAME_KEYBOARD_SCRIPT}
+  * to the script moves it: re-pin it in the same change, or
+  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
+  */
+-export const FRAME_BRIDGE_SHA256 = "sha256-Z7EDUYJTSy0HPRiWs2JSqV67OkKDKlhi+CyGan3JVjU=";
++export const FRAME_BRIDGE_SHA256 = "sha256-D3zig0YEfGhd92ZP2p//PCGbye1UeYoA7f9C76LxK8Y=";

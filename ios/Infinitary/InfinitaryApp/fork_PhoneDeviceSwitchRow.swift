@@ -21,8 +21,8 @@ struct PhoneLastDeviceSwitches: View {
     }
 }
 
-/// Open card pictures on the canvas (`PhoneCardCanvas`), on until a person turns it off: cards drawn after the change
-/// open a tapped picture as the setting says.
+/// Open card pictures on the canvas (`PhoneCardCanvas`), on until a person turns it off: the next tap on a
+/// picture of a card body opens the picture viewer instead.
 struct PhoneCardCanvasRow: View {
     let device: String
     let focused: FocusState<Bool>.Binding

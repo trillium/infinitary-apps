@@ -386,6 +386,7 @@ On an iPhone, iPad or Android phone, a tap on a picture in a card opens the card
 A small map in the corner jumps to a place, and **Done** returns the card to where you stopped.
 The canvas shows the answers you have given, locked; you change them on the card.
 A diagram, a recording and a picture you sent still open full screen.
+To show a tapped picture alone, open **Settings**, then **Appearance**, and turn off **Open card pictures on the canvas**.
 
 **The risk drawing.**
 At the card's top right, a small drawing rates the change on seven things: Blast radius, Behavior, Undo, Evidence, Sensitivity, Novelty and Dependencies.

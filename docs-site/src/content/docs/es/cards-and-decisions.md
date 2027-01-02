@@ -329,6 +329,7 @@ En un iPhone, un iPad o un teléfono Android, tocar una imagen de una tarjeta ab
 Un pequeño mapa en la esquina salta a un lugar, y **Listo** devuelve la tarjeta al punto donde te quedaste.
 El lienzo muestra bloqueadas las respuestas que has dado; las cambias en la tarjeta.
 Un diagrama, una grabación y una imagen que enviaste se siguen abriendo en pantalla completa.
+Para que un toque abra solo la imagen, abre los ajustes, luego **Apariencia**, y desactiva **Abrir las imágenes de una tarjeta en el lienzo**.
 
 **El dibujo del riesgo.**
 En la esquina superior derecha de la tarjeta, un pequeño dibujo evalúa el cambio en siete aspectos: Alcance del cambio, Comportamiento, Deshacer, Evidencia, Sensibilidad, Novedad y Dependencias.

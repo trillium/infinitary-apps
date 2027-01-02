@@ -329,6 +329,7 @@ Em um iPhone, iPad ou celular Android, tocar em uma imagem de um cartão abre no
 Um pequeno mapa no canto salta para um lugar, e **Concluir** devolve o cartão ao ponto onde você parou.
 A tela mostra, bloqueadas, as respostas que você deu; você as altera no cartão.
 Um diagrama, uma gravação e uma imagem que você enviou continuam abrindo em tela cheia.
+Para que um toque abra só a imagem, abra os ajustes, depois **Aparência**, e desative **Abrir as imagens de um cartão na tela**.
 
 **O desenho de risco.**
 No canto superior direito do cartão, um pequeno desenho avalia a mudança em sete aspectos: Alcance, Comportamento, Desfazer, Evidências, Sensibilidade, Novidade e Dependências.

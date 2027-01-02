@@ -22,5 +22,5 @@ A diagram, a recording, a proof log, the pictures the captain sent and a past ca
 Open card pictures on the canvas (`PhoneCardCanvas`,
 under Settings → Appearance) is on until this phone turns it off;
 off,
-a card body drawn after the change opens a picture of its body in the picture viewer.
+the next tap on a picture of a card body opens the picture viewer.
 No Android journey opens the canvas yet.

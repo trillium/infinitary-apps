@@ -219,6 +219,7 @@ extension PhoneJourney {
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
         tapOnPhone(app.buttons["Done"])
+        verifyCardCanvasSwitch(pressing: pictureElement)
         // INF-3107 (the captain's Approve and build): a tapped diagram opens full screen, fitted; a double-tap shows it
         // at its own size where tapped and a second one fits it again; a swipe down while fitted closes it.
         let diagram = app.webViews.images["Harbour approach in three legs"].firstMatch

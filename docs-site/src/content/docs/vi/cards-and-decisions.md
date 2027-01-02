@@ -329,6 +329,7 @@ Trên iPhone, iPad hoặc điện thoại Android, chạm vào một ảnh trong
 Một bản đồ nhỏ ở góc nhảy tới một chỗ, và **Xong** đưa thẻ về đúng chỗ bạn dừng.
 Canvas hiển thị các câu trả lời bạn đã chọn ở dạng khóa; bạn thay đổi chúng trên thẻ.
 Sơ đồ, bản ghi và ảnh bạn đã gửi vẫn mở toàn màn hình.
+Để chạm chỉ mở riêng ảnh, hãy mở phần cài đặt, rồi **Giao diện**, và tắt **Mở ảnh của thẻ trên canvas**.
 
 **Hình vẽ rủi ro.**
 Ở góc trên bên phải thẻ, một hình vẽ nhỏ chấm điểm thay đổi theo bảy khía cạnh: Phạm vi ảnh hưởng, Hành vi, Hoàn tác, Bằng chứng, Độ nhạy cảm, Mức độ mới và Phụ thuộc.

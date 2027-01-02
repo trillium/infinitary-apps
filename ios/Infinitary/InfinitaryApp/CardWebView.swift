@@ -682,7 +682,7 @@ import SwiftUI
             fields["canvas"] = .object(["at": canvasAt, "past": .bool(card.isPast)])
             input = .object(fields)
         }
-        if part == .body, PhoneCardCanvas.saved(), case .object(var fields) = input {
+        if part == .body, case .object(var fields) = input {
             fields["canvasable"] = .bool(true)
             input = .object(fields)
         }
@@ -761,6 +761,8 @@ import SwiftUI
             guard part == .body, let picture = payload["at"]["picture"].numeric, picture >= 0, picture == picture.rounded() else {
                 replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return
             }
+            // Off, the page opens the picture viewer for the same press, so the switch acts at once.
+            guard PhoneCardCanvas.saved() else { replyHandler(false, nil); return }
             canvasRequest = .object(["picture": .number(picture)]); replyHandler(true, nil)
         case "canvas-view":
             guard part == .canvas else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }

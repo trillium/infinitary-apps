@@ -435,11 +435,13 @@ function heed(message: FrameMessage) {
       // FORK-468: a press on a picture of a card's body opens the card canvas at that picture; a drawing, a recording's
       // poster and a picture the body's script asked for keep the picture viewer.
       const at = input.canvasable ? canvasOpening(message.index, message.pictures, message.asked === true, isPlayableBody(input.body)) : undefined;
-      if (at) { void native({ type: "canvas", at }).catch(() => {}); break; }
       // INF-3107: a tapped diagram comes as a picture of its own; a playable preview's drawings open
       // nothing from a tap, only when its own script asks (`inf.picture`).
       const set = viewablePictures(message.index, message.pictures, message.asked === true || !isPlayableBody(input.body));
-      if (set) void native({ type: "image", ...set }).catch(() => {});
+      const viewer = () => { if (set) void native({ type: "image", ...set }).catch(() => {}); };
+      // The host answers false when the person has turned the canvas off: the same press opens the viewer.
+      if (at) { void native({ type: "canvas", at }).then((opened) => { if (opened === false) viewer(); }, () => {}); break; }
+      viewer();
       break;
     }
     case "expand":

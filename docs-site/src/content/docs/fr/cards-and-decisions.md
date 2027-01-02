@@ -329,6 +329,7 @@ Sur un iPhone, un iPad ou un téléphone Android, un appui sur une image d’une
 Une petite carte dans le coin saute à un endroit, et **OK** ramène la carte là où vous vous étiez arrêté.
 Le canevas affiche vos réponses, verrouillées ; vous les modifiez sur la carte.
 Un schéma, un enregistrement et une image que vous avez envoyée s’ouvrent toujours en plein écran.
+Pour qu’un toucher n’ouvre que l’image, ouvre les réglages, puis **Apparence**, et désactive **Ouvrir les images d’une carte sur le canevas**.
 
 **Le dessin du risque.**
 En haut à droite de la carte, un petit dessin évalue le changement sur sept points : Étendue des effets, Comportement, Annulation, Éléments, Sensibilité, Nouveauté et Dépendances.

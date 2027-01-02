@@ -464,7 +464,7 @@ class CardBody(
         if (canvasAt != null) fields["canvas"] = PhoneJson.obj(
             "at" to PhoneJson.obj("picture" to JsonPrimitive(canvasAt)), "past" to JsonPrimitive(card.isPast),
         )
-        else if (covering == null && PhoneCardCanvas.saved(PreferencesSaved(context))) fields["canvasable"] = JsonPrimitive(true)
+        else if (covering == null) fields["canvasable"] = JsonPrimitive(true)
         if (covering == null && canvasAt == null && !strip) {
             val facts = mutableMapOf<String, JsonElement>("actions" to JsonArray(card.actions))
             for (key in listOf("reviewTaskId", "risk")) card.value[key]?.takeUnless { it is JsonNull }?.let { facts[key] = it }
@@ -762,6 +762,8 @@ class CardBody(
                 // The page chose a press on a picture of the body to open the card canvas; only a card's own body may.
                 val picture = payload["at"]["picture"].whole?.takeIf { it >= 0 }
                 if (covering != null || canvasAt != null || picture == null) return answer(null, PhoneMessages.`phoneCardWebCannotDo`())
+                // Off, the page opens the picture viewer for the same press, so the switch acts at once.
+                if (!PhoneCardCanvas.saved(PreferencesSaved(context))) return answer(JsonPrimitive(false))
                 events.canvas(picture); answer(null)
             }
             "canvas-view" -> {

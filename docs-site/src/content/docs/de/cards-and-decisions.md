@@ -329,6 +329,7 @@ Auf einem iPhone, iPad oder Android-Telefon öffnet ein Tipp auf ein Bild in ein
 Eine kleine Übersicht in der Ecke springt zu einer Stelle, und **Fertig** bringt die Karte dorthin zurück, wo du aufgehört hast.
 Der Canvas zeigt deine gegebenen Antworten gesperrt; ändern kannst du sie auf der Karte.
 Ein Diagramm, eine Aufnahme und ein von dir gesendetes Bild öffnen sich weiter im Vollbild.
+Damit ein Tipp das Bild allein öffnet, öffne die Einstellungen, dann **Erscheinungsbild**, und schalte **Kartenbilder im Canvas öffnen** aus.
 
 **Die Risikozeichnung.**
 Oben rechts auf der Karte bewertet eine kleine Zeichnung die Änderung nach sieben Punkten: Reichweite, Verhalten, Rückgängig, Belege, Sensibilität, Neuheit und Abhängigkeiten.

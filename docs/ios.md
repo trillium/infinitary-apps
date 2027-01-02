@@ -1044,7 +1044,7 @@ A diagram, a recording, a proof log, the pictures the captain sent and a past ca
 Open card pictures on the canvas (`PhoneCardCanvas`,
 under Settings → Appearance) is on until this device turns it off;
 off,
-a card drawn after the change opens a picture of its body in the picture viewer.
+the next tap on a picture of a card body opens the picture viewer.
 Both web views disable system link previews as well as refusing navigation.
 A body's link leaves only on the captain's own press,
 when the parent's `isSafeCardHref` admits it with the session's Private sites list (sent to the card host at mount and on each change,

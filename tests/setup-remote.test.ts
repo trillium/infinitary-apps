@@ -11,6 +11,7 @@ import { join, resolve } from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { RUN_SETTINGS_EXIT, RUN_WORDS } from "../src/main/runCommand.ts";
 import { readRunSettings } from "../src/main/runSettings.ts";
+import { processTable } from "./helpers/processTable.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent (FORK-288): scripts/setup-remote.sh reports only true results. It keeps a run
@@ -184,11 +185,11 @@ const startAtBootRuns = (t: Target) =>
 
 /** Stops each stand-in app a run started; its own stop ends its sleep too. */
 afterEach(() => {
-  const ps = spawnSync("ps", ["-axo", "pid=,command="], { encoding: "utf8" }).stdout.split("\n");
+  const running = processTable();
   for (const t of targets.splice(0)) {
-    for (const line of ps.filter((l) => l.includes(`${t.apps}/`))) {
+    for (const { pid } of running.filter((row) => row.command.includes(`${t.apps}/`))) {
       try {
-        process.kill(Number(line.trim().split(/\s+/)[0]), "SIGTERM");
+        process.kill(pid, "SIGTERM");
       } catch {}
     }
   }

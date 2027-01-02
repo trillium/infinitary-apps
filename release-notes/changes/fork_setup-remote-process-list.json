@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-setup-remote-process-list",
+      "reason": "A test of the script that sets up a Mac over ssh now stops every stand-in app it started on a Mac running thousands of programs; it changes nothing in the app a person opens."
+    }
+  ]
+}

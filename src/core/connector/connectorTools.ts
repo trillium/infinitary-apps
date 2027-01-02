@@ -42,6 +42,7 @@ import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector } from "../askedFromTheCommand";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
+import type * as Launch from "../orchestrator/fork_launchTask";
 import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
 import type { CardHolds } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
@@ -130,17 +131,13 @@ export type ConnectorHost = {
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
-  startTask?: (
-    task: NewTask,
-  ) => Promise<{ taskId: string; lane?: import("../orchestrator/fork_launchTask").LaunchedLane }>;
+  startTask?: (task: NewTask) => Promise<{ taskId: string; lane?: Launch.LaunchedLane }>;
   /**
    * Fork: pins a task not started yet to one account of one computer and
    * starts it, as the first mate's `update_task` does (`launchTaskOn`);
    * absent where no crew runs.
    */
-  launchTask?: (
-    ask: import("../orchestrator/fork_launchTask").LaunchTaskAsk,
-  ) => Promise<import("../orchestrator/fork_launchTask").LaunchTaskAnswer>;
+  launchTask?: (ask: Launch.LaunchTaskAsk) => Promise<Launch.LaunchTaskAnswer>;
   /**
    * Fork: moves a started task onto one account, and model, of its computer
    * and reopens it there (`moveStartedTaskOn`); absent where no crew runs.

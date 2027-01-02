@@ -42,7 +42,6 @@ import * as cardWords from "../axi/cardWords";
 import * as appTools from "../pi/appTools";
 import * as cardGate from "./cardGate";
 import * as picturedAnswer from "./fork_picturedAnswer";
-import * as resources from "./fork_resources";
 import * as toolContent from "./fork_toolContent";
 import * as grants from "./grants";
 import * as store from "./store";
@@ -56,11 +55,11 @@ import * as toolRefusals from "./toolRefusals";
  * A module belongs here when a second copy would not be the same thing: it
  * holds something of the running app (who is asking now, the language, zod's
  * registry), or the app tells its values by their class (a refusal, a
- * pictured answer, a card's media). The resources are here because the
- * connector lists them itself. The consent gate (`grants.ts`, `cardGate.ts`)
- * is here so no reload can replace it. Every other module the tools import
- * from outside their own files is here too, so the build's own tools rebuild
- * with no copy at all; `tests/fork_tool-layer-build.test.ts` holds that.
+ * pictured answer, a card's media). The consent gate (`grants.ts`,
+ * `cardGate.ts`) is here so no reload can replace it. Every other module the
+ * tools import from outside their own files is here too, so the build's own
+ * tools rebuild with no copy at all; `tests/fork_tool-layer-build.test.ts`
+ * holds that.
  *
  * A name added here reaches a layer only after the app restarts into the
  * build that shares it.
@@ -73,7 +72,6 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/core/axi/cardWords.ts": cardWords,
   "src/core/connector/cardGate.ts": cardGate,
   "src/core/connector/fork_picturedAnswer.ts": picturedAnswer,
-  "src/core/connector/fork_resources.ts": resources,
   "src/core/connector/fork_toolContent.ts": toolContent,
   "src/core/connector/grants.ts": grants,
   "src/core/connector/store.ts": store,

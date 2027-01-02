@@ -72,7 +72,6 @@ import { images, withPicturesRead } from "./fork_connectorPictures";
 import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { cardMediaContent } from "./fork_mediaContent";
 import { moveTaskTool } from "./fork_moveTaskTool";
-import { resourceTool } from "./fork_resources";
 import { headingsOn, screenMoveTools } from "./fork_screenMovesTool";
 import { startTaskTool } from "./fork_startTaskTool";
 import { usageLanesTool } from "./fork_usageLanesTool";
@@ -1738,20 +1737,6 @@ export class ConnectorTools {
 
   inputOf(tool: Tool, allowed: Allowed): z.ZodType {
     return tool.offered ? tool.offered(allowed) : tool.input;
-  }
-
-  /**
-   * One resource's data, which is what its tool answers (docs/connector.md,
-   * "Resources"): a card reads in full with its thread, so a thread answer
-   * changes it too. A service's read is its tool call; without one it is the
-   * core's own read of what a subscribed resource shows now.
-   */
-  async readResource(uri: string, service?: string): Promise<unknown> {
-    const [name, input] = resourceTool(uri);
-    if (service !== undefined) return this.call(service, name, input);
-    const tool = this.tools.find((one) => one.name === name);
-    if (!tool) throw new Error(`No tool ${name}`);
-    return tool.run(input as never, { service: "" });
   }
 
   /** One tool call, as the captain's request from this service. */

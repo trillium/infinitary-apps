@@ -1,3 +1,4 @@
+import type { ConnectorTools } from "./connectorTools";
 import { ToolRefused } from "./toolRefusals";
 
 /**
@@ -58,7 +59,7 @@ function segmentOf(pattern: RegExp, uri: string, max: number): string | undefine
 }
 
 /** The tool and input that read a resource. */
-export function resourceTool(uri: string): [name: string, input: Record<string, unknown>] {
+function resourceTool(uri: string): [name: string, input: Record<string, unknown>] {
   if (uri === "infinitary://cards") return ["cards", {}];
   if (uri === "infinitary://conversation") return ["conversation", {}];
   const card = segmentOf(CARD_URI, uri, 128);
@@ -69,6 +70,24 @@ export function resourceTool(uri: string): [name: string, input: Record<string, 
   throw new ToolRefused(
     `${uri} is not a resource of this server; resources/list and resources/templates/list name them`,
   );
+}
+
+/**
+ * One resource's data, which is what its tool answers (docs/connector.md,
+ * "Resources"): a card reads in full with its thread, so a thread answer
+ * changes it too. A service's read is its tool call; without one it is the
+ * core's own read of what a subscribed resource shows now.
+ */
+export async function readResource(
+  tools: Pick<ConnectorTools, "call" | "tools">,
+  uri: string,
+  service?: string,
+): Promise<unknown> {
+  const [name, input] = resourceTool(uri);
+  if (service !== undefined) return tools.call(service, name, input);
+  const tool = tools.tools.find((one) => one.name === name);
+  if (!tool) throw new Error(`No tool ${name}`);
+  return tool.run(input as never, { service: "" });
 }
 
 /**

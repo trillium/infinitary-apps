@@ -34,6 +34,7 @@ import {
   CONNECTOR_RESOURCES,
   comparedOf,
   isResourceUri,
+  readResource,
 } from "./fork_resources";
 import { ResourceWatch } from "./fork_resourceWatch";
 import { ToolContent } from "./fork_toolContent";
@@ -267,7 +268,7 @@ export class Connector {
    * otherwise mark the buttons that service's grants hold back.
    */
   private readNow(uri: string): Promise<unknown> {
-    return asTheCore(() => this.tools.readResource(uri)).then(
+    return asTheCore(() => readResource(this.tools, uri)).then(
       (value) => comparedOf(uri, value),
       (error: unknown) => {
         if (error instanceof ToolRefused) return { refused: error.message };
@@ -941,7 +942,7 @@ export class Connector {
       );
     let value: unknown;
     try {
-      value = await this.tools.readResource(uri, service);
+      value = await readResource(this.tools, uri, service);
     } catch (error) {
       if (error instanceof ToolRefused) return notFound(error.message);
       throw error;

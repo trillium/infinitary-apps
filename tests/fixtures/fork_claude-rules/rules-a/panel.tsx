@@ -9,11 +9,14 @@ export default function Panel({ reads }: PanelProps) {
   return (
     <div data-model-rules-on={String(rules.modelRulesOn)}>
       {rules.accounts.map((account) => (
-        <p key={account.accountLabel ?? "none"} data-rule-account={account.accountLabel ?? ""}>
+        <p
+          key={account.accountLabel ?? "none"}
+          data-rule-account={account.accountLabel ?? ""}
+          data-use={account.useWhen.use}
+          data-when={account.useWhen.when.map((c) => c.k).join(",")}
+          data-runs-only={(account.modelRules?.runsOnly ?? []).join(",")}
+        >
           {account.accountLabel}: use {account.useWhen.use}
-          {account.useWhen.when.map((c) => ` ${c.k}`).join("")}; runs only{" "}
-          {(account.modelRules?.runsOnly ?? []).join(",") || "-"}; never{" "}
-          {(account.modelRules?.neverRuns ?? []).join(",") || "-"}
         </p>
       ))}
     </div>

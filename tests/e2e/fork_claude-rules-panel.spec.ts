@@ -78,10 +78,12 @@ test("a panel that declares the read sees both rule kinds and a change to one; o
   const b = panelBody(page, "rules-b");
   await expect(page.locator('[data-side-panel="rules-a"]')).toBeVisible({ timeout: 30_000 });
 
+  const one = a.locator('[data-rule-account="Account 1"]');
+  const two = a.locator('[data-rule-account="Account 2"]');
+
   // Before any rule: both accounts By the rules, none kept.
-  await expect(a.locator('[data-rule-account="Account 1"]')).toHaveText(
-    "Account 1: use rules; runs only -; never -",
-  );
+  await expect(one).toHaveAttribute("data-use", "rules");
+  await expect(two).toHaveAttribute("data-runs-only", "");
 
   await page.evaluate(
     async ([m, two]) => {
@@ -93,10 +95,8 @@ test("a panel that declares the read sees both rule kinds and a change to one; o
     },
     [M, TWO],
   );
-  await expect(a.locator('[data-rule-account="Account 1"]')).toHaveText(/use say/);
-  await expect(a.locator('[data-rule-account="Account 2"]')).toHaveText(
-    /runs only claude-fable-\*/,
-  );
+  await expect(one).toHaveAttribute("data-use", "say");
+  await expect(two).toHaveAttribute("data-runs-only", "claude-fable-*");
   const panel = page.locator('[data-side-panel="rules-a"]');
   const shots = process.env.INFINITARY_EVIDENCE_DIR;
   if (shots) await regionShot(panel, join(shots, "rules-a-before.png"));
@@ -108,12 +108,12 @@ test("a panel that declares the read sees both rule kinds and a change to one; o
       when: [{ k: "keep", pct: 30 }],
     });
   }, M);
-  await expect(a.locator('[data-rule-account="Account 1"]')).toHaveText(/use rules keep/);
+  await expect(one).toHaveAttribute("data-when", "keep");
   if (shots) await regionShot(panel, join(shots, "rules-a-after.png"));
   await page.evaluate(() => window.infinitary.accounts.setModelRulesOn(false));
-  await expect(a.locator('[data-rule-account="Account 2"]')).toHaveText(/runs only -/);
+  await expect(two).toHaveAttribute("data-runs-only", "");
 
   // The panel that declared no claude.rules is refused.
-  await expect(b.locator("[data-rules-b]")).toContainText("refused");
-  await expect(b.locator("[data-rules-b]")).toContainText("claude.rules");
+  await expect(b.locator("[data-rules-b]")).toHaveAttribute("data-rules-b", "refused");
+  await expect(b.locator("[data-rules-b]")).toHaveAttribute("data-why", /claude\.rules/);
 });

@@ -14,7 +14,14 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
 import { seedProject } from "./projectSeed";
 import { settingsSection } from "./settings";
-import { expectNoCard, showCard, shownCard, shownCardFrame, shownEntry } from "./stack";
+import {
+  expectNoCard,
+  showCard,
+  shownCard,
+  shownCardFrame,
+  shownEntry,
+  stageAtRest,
+} from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -42,7 +49,10 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  * - Data: two seeded decisions, each with its own buttons and a block of its
  *   own colour at the top of its body, which tells the pictures apart.
  * - Completion signal: the tools' answers read from the shell, the stage,
- *   and each picture's pixels read by Electron's own image decoder.
+ *   and each picture's pixels read by Electron's own image decoder. A card
+ *   counts as visible from its crossfade's first frame and `screenshot`
+ *   answers the frame drawn at the call, so a picture whose pixels are read
+ *   is taken after `stageAtRest`.
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
  * - Shared resources: none; the link goes into a scratch folder through
  *   `INFINITARY_INBOX_LINK_DIR`, never the real `/usr/local/bin`.
@@ -343,6 +353,7 @@ test("a program takes a picture of the window as it is drawn now and sends it to
   const screen = front?.screen as string;
 
   await test.step("the picture holds the release card drawn in front, and not the docs card", async () => {
+    await stageAtRest(page);
     const taken = await screenshot(line, { screen });
     keep(taken.picture, "home-release.png");
     expect(taken.row).toMatchObject({
@@ -361,6 +372,7 @@ test("a program takes a picture of the window as it is drawn now and sends it to
   await test.step("after show_card brings the docs card forward, the next picture holds it and not the release card", async () => {
     await tool(line, "show_card", { screen, card: DEPLOY.id });
     await expect(shownCard(page, DEPLOY.title)).toBeVisible();
+    await stageAtRest(page);
     const taken = await screenshot(line, { screen });
     keep(taken.picture, "home-deploy.png");
     expect(taken.row).toMatchObject({ card: { id: DEPLOY.id } });
@@ -416,6 +428,7 @@ test("a program takes a picture of the window on a Mac that controls this first 
     )
     .toEqual([`MacBook Pro: ${DEPLOY.id}`, `Office Mac mini: ${RELEASE.id}`]);
 
+  await stageAtRest(macbook.page);
   const taken = await screenshot(line, { screen: "MacBook Pro" });
   keep(taken.picture, "macbook-deploy.png");
   expect(taken.row).toMatchObject({ on: "MacBook Pro", kind: "window", card: { id: DEPLOY.id } });

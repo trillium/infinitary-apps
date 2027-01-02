@@ -171,7 +171,7 @@ tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
 
-.github/workflows/phone.yml (`BASE_REF` in the `request-select` step), scripts/affected-phone.ts (the summary's line for named parts), tests/phone-ci.test.ts ("affected request routing"), docs/testing/fork_named-phone-requests.md, docs/testing.md (the link to it in "The phone check on request"), release-notes/changes/fork_named-phone-request-skips-comparison.json
+.github/workflows/phone.yml (`BASE_REF` in the `request-select` step), scripts/affected-phone.ts (the summary's line for named parts), tests/fork_named-phone-requests.test.ts, docs/testing/fork_named-phone-requests.md, docs/testing.md (the link to it in "The phone check on request"), release-notes/changes/fork_named-phone-request-skips-comparison.json
 
 AGENTS.md (the fork-only signing, nightly home install, app replacement and fork-word rules added by `7a16fdf1e`; trimmed to stay under the 1,200-word warning line)
 

@@ -19,4 +19,4 @@ Two things follow:
 - A `base` that names no commit or branch does not refuse the request.
 
 A request that names no parts reads its `base` as `docs/testing.md`, "The phone check on request", says.
-`tests/phone-ci.test.ts` holds both.
+`tests/fork_named-phone-requests.test.ts` holds both.

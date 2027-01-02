@@ -95,6 +95,7 @@ export function startListenerSender(options: ListenerSenderOptions): () => void 
       undefined,
       Buffer.from(JSON.stringify(toolCallBodies(batch, computer).logs)),
       "application/json",
+      // i18n-exempt: an HTTP header, never shown to a person
       { authorization: `Bearer ${token}` },
       REQUEST_MS,
     );

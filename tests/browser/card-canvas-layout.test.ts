@@ -366,6 +366,7 @@ test("the map draws a block per picture and line and a box for the view; a tap o
         clientX: at.left + at.width / 2,
         clientY: at.bottom - 1,
         pointerId: 1,
+        isPrimary: true,
       }),
     );
     return new Promise<{ y: number; max: number }>((done) =>
@@ -421,6 +422,7 @@ test("after a zoom key the map is redrawn for the new page, so its box and jumps
         clientX: at.left + at.width / 2,
         clientY: at.bottom - 1,
         pointerId: 1,
+        isPrimary: true,
       }),
     );
     return {
@@ -516,6 +518,7 @@ test("a hosted canvas follows what its host says is in view and asks the host to
         clientX: at.left + at.width / 2,
         clientY: at.bottom - 1,
         pointerId: 1,
+        isPrimary: true,
       }),
     );
   }, null);
@@ -646,4 +649,27 @@ test("a Before and After pair in a canvas stays two pictures side by side at the
   expect(figureBefore.width).toBe(SHOT_WIDTH);
   expect(figureAfter.left).toBeGreaterThanOrEqual(figureBefore.left + SHOT_WIDTH);
   expect(figureAfter.top).toBe(figureBefore.top);
+});
+
+/** FORK-468's approved plan: pinch zoom from the whole width to four times, wherever the fingers land. */
+test("a second finger on the map is a pinch of the view, so the map does not jump", async () => {
+  await mounted(STAMP);
+  const moved = await inFrame(() => {
+    const map = document.querySelector("[data-inf-canvas-map]") as SVGSVGElement;
+    const at = map.getBoundingClientRect();
+    const before = window.scrollY;
+    map.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        clientX: at.left + at.width / 2,
+        clientY: at.bottom - 1,
+        pointerId: 2,
+        isPrimary: false,
+      }),
+    );
+    return new Promise<boolean>((done) =>
+      requestAnimationFrame(() => done(window.scrollY !== before)),
+    );
+  }, null);
+  expect(moved).toBe(false);
 });

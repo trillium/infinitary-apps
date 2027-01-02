@@ -5,9 +5,7 @@ import {
   accountModelLines,
 } from "@shared/fork_accountModels";
 import type { PanelAccountRulesView } from "@shared/fork_accountRules";
-import { formatNumber } from "@shared/i18n/format";
-import * as m from "@shared/i18n/messages.generated";
-import { panelSignInNames } from "../quota/panelAccountLabels";
+import { placeName, panelSignInNames } from "../quota/panelAccountLabels";
 
 /** A Claude account of the first mate's own computer as its vault lists it, in Settings' order. */
 export type OwnClaudeAccount = { id: string; label: string; identity?: string | undefined };
@@ -48,7 +46,7 @@ export function panelAccountRules(input: {
   const accountLabel = (row: AccountModelsRow): string | undefined => {
     if (!ownKeys.has(row.key)) return nameBySignIn(row);
     const place = own.findIndex((account) => account.id === row.key);
-    return m.accountsPanelPlace({ number: formatNumber(place + 1) });
+    return placeName(place);
   };
   const rows: Row[] = view.accounts.map((row) => {
     const name = accountLabel(row);

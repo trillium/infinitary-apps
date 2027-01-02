@@ -20,9 +20,9 @@ The captain's Inference use panel shows each account's rules beside its allowanc
 
 ## For the merge
 
-The fork's lines in upstream's files are the read's entry in `src/shared/reads.ts`, its name in `panelReadNames.ts`, `contracts.ts` (name, type and export) and `vocabulary.ts`, one spread in `src/core/dispatcher.ts` that sends the push after a Use when save, and the channel beside the account model rules' own (`src/shared/channels/fork_accountModels.ts`).
+The fork's lines in upstream's files are the read's one spread in `src/shared/reads.ts` (its entry is in `src/shared/fork_reads.ts`), its name in `panelReadNames.ts`, `contracts.ts` (name, type and export) and `vocabulary.ts`, one spread in `src/core/dispatcher.ts` that sends the push after a Use when save (the wrapper is in `src/core/dispatcher/fork_accountModelHandlers.ts`), and the channel beside the account model rules' own (`src/shared/channels/fork_accountModels.ts`).
 The projection is `src/core/routing/fork_panelAccountRules.ts`; the answer is built at the home, so a window and a phone add no code.
 
 ## Where it lives
 
-`src/shared/fork_accountRules.ts`, `src/shared/personal/fork_accountRulesContracts.ts`, `src/core/routing/fork_panelAccountRules.ts`, `src/core/dispatcher/fork_accountModelHandlers.ts`, `src/shared/reads.ts`, `docs/fork_account-models.md`, `docs/personal-panels.md`.
+`src/shared/fork_accountRules.ts`, `src/shared/personal/fork_accountRulesContracts.ts`, `src/core/routing/fork_panelAccountRules.ts`, `src/core/dispatcher/fork_accountModelHandlers.ts`, `src/shared/fork_reads.ts`, `docs/fork_account-models.md`, `docs/personal-panels.md`.

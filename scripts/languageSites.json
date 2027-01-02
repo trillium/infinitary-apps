@@ -624,7 +624,10 @@
           "pl home/line-ender-crewmate",
           "ar-XB home/record-find-phone",
           "en-XA home/record-find-phone",
-          "pl home/record-find-phone"
+          "pl home/record-find-phone",
+          "ar-XB home/fork_card-reading-room-records",
+          "en-XA home/fork_card-reading-room-records",
+          "pl home/fork_card-reading-room-records"
         ],
         "issues": [
           "data-gate-title vertical overflow",
@@ -2180,8 +2183,8 @@
       },
       {
         "on": [
-          "ar-XB home/fork_card-reading-room-records",
-          "pl home/fork_card-reading-room-records"
+          "ar-XB home/fork_card-lane-kept",
+          "pl home/fork_card-lane-kept"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -2196,7 +2199,7 @@
       },
       {
         "on": [
-          "en-XA home/fork_card-reading-room-records"
+          "en-XA home/fork_card-lane-kept"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",

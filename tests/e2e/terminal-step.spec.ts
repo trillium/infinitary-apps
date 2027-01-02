@@ -26,15 +26,19 @@ import { pressKey, untilFocused } from "./windowKeys";
  * ended comes back to the step's thread. Exit 0 completes the step; exit 3
  * offers it again. A window in front of none of its computers gets no button,
  * and the card names where to press it. Every window offers I ran it myself,
- * which finishes the step on the captain's word (INF-14990).
+ * which finishes the step on the captain's word (INF-14990). Those journeys
+ * run with Card commands switched off (FORK-1293), which is the behavior
+ * described above; the Run on journey runs with it on, where the button shows
+ * in every window, the press runs the command at once and nothing types Return.
  */
 
 const TITLE = "Rebuild this Mac's system";
 
-function standInOpener(root: string): string {
+/** `typesReturn` false leaves the terminal's input empty, so a wrapper that waited for Return would end not-run. */
+function standInOpener(root: string, typesReturn: boolean): string {
   const program = join(root, "open-terminal");
   const typed = join(root, "typed");
-  writeFileSync(typed, "\n");
+  writeFileSync(typed, typesReturn ? "\n" : "");
   writeFileSync(
     program,
     `#!/bin/sh\n( SHELL=/bin/sh /bin/sh "$1" < '${typed}' > /dev/null 2>&1 & )\n`,
@@ -79,11 +83,15 @@ function seed(userDataDir: string, command: string, on: string[]): { key: string
   }
 }
 
+/** `switchOn` false is today's Run in Terminal that waits for Return; true is Run on a computer, which runs at once (FORK-1293). */
 async function showStep(
   launched: Awaited<ReturnType<typeof launchApp>>,
   row: ReturnType<typeof seed>,
+  switchOn = false,
 ) {
   const { app, page } = launched;
+  if (!switchOn)
+    await page.evaluate(() => window.infinitary.devices.setCardCommands({ on: false }));
   await resizeWindow(app, page, { width: 1280, height: 900 });
   await expandDock(page, "now");
   await openGroup(page, "waiting");
@@ -94,14 +102,19 @@ async function showStep(
   return { launched, page, card, row };
 }
 
-async function open(command: string, on: string[]) {
+async function open(command: string, on: string[], switchOn = false) {
   const userDataDir = scratchDir("infinitary-terminal-step-");
   const row = seed(userDataDir, command, on);
   const launched = await launchApp({
     userDataDir,
-    env: { INFINITARY_TERMINAL_OPENER: standInOpener(scratchDir("infinitary-terminal-opener-")) },
+    env: {
+      INFINITARY_TERMINAL_OPENER: standInOpener(
+        scratchDir("infinitary-terminal-opener-"),
+        !switchOn,
+      ),
+    },
   });
-  return showStep(launched, row);
+  return showStep(launched, row, switchOn);
 }
 
 /** The step's own card, which the host draws for the task the step filed. */
@@ -141,6 +154,33 @@ test("Run in Terminal runs the step's command after Return and completes it on e
           expect.stringMatching(
             /^It ran in your terminal on .+ and exited with status 0\.\n\nswitched$/,
           ),
+        ]),
+      );
+    await expect
+      .poll(
+        async () =>
+          (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
+            (task) => task.key === row.key,
+          )?.status,
+      )
+      .toBe("done");
+  } finally {
+    await launched.close();
+  }
+});
+
+// FORK-1293: with Run card commands from any window on, the button is Run on a computer and the press is the yes.
+test("Run on runs the step's command at once, with no Return, and completes it on exit 0", async () => {
+  const { launched, page, card, row } = await open("printf 'switched\\n'", ["this-mac"], true);
+  try {
+    await expect(card.getByRole("button", { name: /^Run in Terminal/ })).toHaveCount(0);
+    await card.getByRole("button", { name: /^Run on / }).click();
+    await expect
+      .poll(() => thread(page, row.id))
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(/^Started in a terminal on .+, with no Return\./),
+          expect.stringMatching(/^It ran in your terminal on .+ and exited with status 0\./),
         ]),
       );
     await expect

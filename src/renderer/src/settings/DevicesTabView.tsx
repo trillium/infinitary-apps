@@ -44,6 +44,7 @@ import {
 import { DeviceTopology } from "./DeviceTopology";
 import { DirectedLine } from "./DirectedLine";
 import { readTailnets } from "./deviceTailnet";
+import { CardCommandsGroup } from "./fork_CardCommandsGroup";
 import { HomeMoveQuestion, useHomeMove } from "./HomeMove";
 import { ThisComputerAlone } from "./LocalTailscaleRow";
 import { StandbyQuestion, useStandbySave } from "./Standby";
@@ -611,6 +612,7 @@ export function DevicesTabView(
         tailscale={props.tailscale ?? null}
         deviceName={ownNames ? tailscaleHostname(ownNames.chosen ?? ownNames.name) : null}
       />
+      <CardCommandsGroup />
     </div>
   );
 }

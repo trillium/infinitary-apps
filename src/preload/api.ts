@@ -401,6 +401,8 @@ export function createApi(
       ownName: () => invoke("inf:devices:own-name"),
       rename: (target, name) =>
         readableRequest("inf:devices:rename", () => invoke("inf:devices:rename", target, name)),
+      cardCommands: () => invoke("inf:card-commands:get"),
+      setCardCommands: (change) => invoke("inf:card-commands:set", change),
       setAbility: (deviceId, ability, on) =>
         readableRequest("inf:devices:set-ability", () =>
           invoke("inf:devices:set-ability", deviceId, ability, on),

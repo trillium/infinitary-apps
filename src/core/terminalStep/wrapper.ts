@@ -30,6 +30,16 @@ export type WrapperInput = {
   command: string;
   folder?: string;
   version?: string;
+  /**
+   * The press was the yes (`card-commands-anywhere.md`): no Return is read,
+   * the terminal's name goes to `tty` for the password check, and the window
+   * closes on exit 0 and stays open for the person otherwise.
+   */
+  direct?: boolean;
+  /** The program that talks to Terminal.app; tests stand in for it. */
+  osascript?: string;
+  /** The program a clean run in iTerm waits with; tests stand in for it. */
+  sleep?: string;
   words: WrapperWords;
 };
 
@@ -72,7 +82,7 @@ export function shellQuote(text: string): string {
  * same variable it printed. The whole script is one function and its call
  * sits on the last line with `exit`, so the shell has read every line before
  * the first one runs and reads none after it. Only an empty line, the
- * person's Return, runs the command; end of input, other text or a closed
+ * person's Return, runs the command (a press that was the yes reads no Return); end of input, other text or a closed
  * window runs nothing. The result goes to `status` in the private folder by
  * a rename, so the app never reads half of it. `pid` and `running` let the
  * app tell a terminal that ended with no word (killed, or its window gone
@@ -80,6 +90,7 @@ export function shellQuote(text: string): string {
  */
 export function posixWrapper(input: WrapperInput): string {
   refuseUnprintable(input);
+  const direct = input.direct === true;
   const q = shellQuote;
   const w = input.words;
   const line = (name: string, text: string | undefined) =>
@@ -107,6 +118,9 @@ export function posixWrapper(input: WrapperInput): string {
     `  close_prompt() { printf '\\n%s' "$w_close"; IFS= read -r _ || true; }`,
     `  trap 'finish "not-run closed"; exit 129' HUP`,
     `  printf '%s\\n' "$$" > "$dir/pid"`,
+    ...(direct
+      ? [`  tty > "$dir/tty" 2>/dev/null || :`, `  started=$(date +%s 2>/dev/null) || started=0`]
+      : []),
     `  printf '\\n%s\\n' "$w_from"`,
     `  if [ -n "$folder" ]; then`,
     `    printf '%s\\n' "$w_folder"`,
@@ -121,18 +135,50 @@ export function posixWrapper(input: WrapperInput): string {
     "  fi",
     `  printf '\\n%s\\n\\n' "$w_command"`,
     `  printf '%s\\n' "$command"`,
-    `  printf '\\n%s ' "$w_press"`,
-    `  if ! IFS= read -r answer; then printf '\\n'; finish "not-run closed"; return; fi`,
-    `  if [ -n "$answer" ]; then printf '%s\\n' "$w_not_run"; finish "not-run declined"; close_prompt; return; fi`,
+    ...(direct
+      ? [`  printf '\\n'`]
+      : [
+          `  printf '\\n%s ' "$w_press"`,
+          `  if ! IFS= read -r answer; then printf '\\n'; finish "not-run closed"; return; fi`,
+          `  if [ -n "$answer" ]; then printf '%s\\n' "$w_not_run"; finish "not-run declined"; close_prompt; return; fi`,
+        ]),
     // A window closed while the command runs leaves its outcome unknown, never a guess.
     `  trap 'finish unknown; exit 129' HUP`,
     `  : > "$dir/running"`,
+    // Terminal.app keeps a finished window open, and keeps a freed tty's name on old windows, so its own window is found while this step is busy in it: the window whose first tab has this tty and is busy.
+    ...(direct
+      ? [
+          `  tty_name=""; if [ -s "$dir/tty" ]; then read -r tty_name < "$dir/tty"; fi`,
+          `  win_id=""`,
+          `  if [ "$TERM_PROGRAM" = Apple_Terminal ] && [ -n "$tty_name" ]; then`,
+          `    win_id=$(${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'set found to ""' -e 'if application "Terminal" is running then' -e 'tell application "Terminal"' -e 'repeat with w in windows' -e 'try' -e 'if (tty of tab 1 of w) is (item 1 of argv) and (busy of tab 1 of w) then set found to (id of w) as text' -e 'end try' -e 'end repeat' -e 'end tell' -e 'end if' -e 'return found' -e 'end run' "$tty_name" 2>/dev/null) || win_id=""`,
+          `  fi`,
+        ]
+      : []),
     `  shell_path=\${SHELL:-/bin/sh}`,
     `  { "$shell_path" -l -c "$command"; printf '%s\\n' "$?" > "$dir/exit"; } 2>&1 | tee "$dir/output"`,
     `  code=$(cat "$dir/exit" 2>/dev/null) || code=""`,
     `  if [ -z "$code" ]; then finish unknown; else finish "ran $code"; fi`,
-    `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
-    "  close_prompt",
+    ...(direct
+      ? [
+          // The result is final once written: a hang-up while the window closes must not turn ran 0 into unknown, and the background osascript inherits this.
+          `  trap '' HUP`,
+          // A clean exit closes the window found above, by its id and only while it still holds this one tab, about 3 seconds after this shell ends, from a detached process that ignores the hang-up the closing window sends. Terminal sends the event to itself, so no Automation consent is asked.
+          `  if [ "$code" = 0 ]; then`,
+          `    case "$win_id" in ''|*[!0-9]*) ;; *)`,
+          `      /usr/bin/perl -e 'use POSIX qw(setsid); $SIG{HUP}="IGNORE"; exit if fork; setsid; open STDIN,"</dev/null"; open STDOUT,">/dev/null"; open STDERR,">/dev/null"; sleep 3; exec @ARGV' -- ${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'tell application "Terminal"' -e 'set w to window id ((item 1 of argv) as integer)' -e 'if (count of tabs of w) is 1 then close w' -e 'end tell' -e 'end run' "$win_id" >/dev/null 2>&1 &`,
+          `    ;; esac`,
+          // iTerm2 keeps the window of a session that ended within 3 seconds of starting and shows its own notice (its shortLivedSessionDuration), so a quick clean run waits out the rest of 4 seconds here; its result is already written.
+          `    if [ "$TERM_PROGRAM" = iTerm.app ]; then`,
+          `      lived=$(( $(date +%s 2>/dev/null || echo 4) - started ))`,
+          `      if [ "$lived" -lt 4 ]; then ${q(input.sleep ?? "/bin/sleep")} $((4 - lived)); fi`,
+          `    fi`,
+          "    return",
+          "  fi",
+          `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
+          "  close_prompt",
+        ]
+      : [`  printf '\\n%s %s\\n' "$w_exited" "$code"`, "  close_prompt"]),
     "}",
     "infinitary_step; exit 0",
     "",
@@ -162,6 +208,7 @@ export function powershellQuote(text: string): string {
  */
 export function powershellWrapper(input: WrapperInput): string {
   refuseUnprintable(input);
+  const direct = input.direct === true;
   const q = powershellQuote;
   const w = input.words;
   const line = (name: string, text: string | undefined) =>
@@ -212,10 +259,14 @@ export function powershellWrapper(input: WrapperInput): string {
     "  Write-Host ''",
     "  Write-Host $command",
     "  Write-Host ''",
-    '  Write-Host -NoNewline "$wPress "',
-    "  $answer = [Console]::ReadLine()",
-    "  if ($null -eq $answer) { Finish 'not-run closed'; return }",
-    "  if ($answer -ne '') { Write-Host $wNotRun; Finish 'not-run declined'; Close-Prompt; return }",
+    ...(direct
+      ? []
+      : [
+          '  Write-Host -NoNewline "$wPress "',
+          "  $answer = [Console]::ReadLine()",
+          "  if ($null -eq $answer) { Finish 'not-run closed'; return }",
+          "  if ($answer -ne '') { Write-Host $wNotRun; Finish 'not-run declined'; Close-Prompt; return }",
+        ]),
     "  $output = Join-Path $dir 'output'",
     "  [IO.File]::WriteAllText((Join-Path $dir 'running'), '')",
     "  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))",
@@ -223,6 +274,7 @@ export function powershellWrapper(input: WrapperInput): string {
     `  & $shell -NoLogo -EncodedCommand $encoded 2>&1 | ForEach-Object { $line = "$_"; Write-Host $line; [IO.File]::AppendAllText($output, "$line\`n") }`,
     "  $code = $LASTEXITCODE",
     '  Finish "ran $code"',
+    ...(direct ? ["  if ($code -eq 0) { return }"] : []),
     "  Write-Host ''",
     "  Write-Host $wExited $code",
     "  Close-Prompt",

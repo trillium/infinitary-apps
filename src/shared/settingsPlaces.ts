@@ -60,6 +60,7 @@ const FONT_ROW_PREFIX = "font-";
 // A null family has no individually named places; the section owns any arrivals.
 export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | null>> = {
   [FONT_ROW_PREFIX]: FONT_SLOTS,
+  "card-commands-terminal-": null,
   "cursorless-": null,
   "community-": ["github", "discord", "x"],
   "image-generation-": null,

@@ -52,5 +52,7 @@ internal object PhoneHello {
         PhoneContract.cardPages,
         // A phone that lists it is asked to run the first mate's screen commands.
         PhoneWindowRun.change,
+        // A step card's Run on a computer, which a computer shows a phone that lists it.
+        PhoneContract.cardCommandsAnywhere,
     )
 }

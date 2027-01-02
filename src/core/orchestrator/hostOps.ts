@@ -40,8 +40,10 @@ import {
 } from "@shared/taskQueue";
 import type { CrewStop } from "@shared/tasks";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
+import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { connectorNow } from "../askedFromTheCommand";
 import { inSeatCommands, seatTool } from "../axi/appToolWords";
+import { CARD_COMMANDS_ANYWHERE } from "../connection/terminalStepCompatibility";
 import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -342,8 +344,10 @@ export class HostOps {
   /**
    * Refuses a press of Run in Terminal before its card closes, and passes
    * every other choice: it opens only from the step's own button, in a window
-   * in front of a computer the step names (docs/required-actions.md, "A step
-   * that runs in your terminal"); elsewhere the card stays up and says where.
+   * in front of a computer the step names, or, with Run card commands from any
+   * window on, from any window while a named computer is connected
+   * (docs/required-actions.md, "A step that runs in your terminal"); otherwise
+   * the card stays up and says where.
    */
   checkTerminalStep(
     chosen: CardAction,
@@ -354,8 +358,10 @@ export class HostOps {
     // Only the captain's own click runs a step in their terminal; a call's voice never does (`clickOnlyForVoice`).
     if (source !== "chrome" || chosen.id !== REQUIRED_ACTION_TERMINAL)
       throw new CardChoiceUnavailableError("undeclared");
+    // A window or the captain's typed words press Run on a computer; a view that does not list it presses today's Run in Terminal.
+    const anywhere = !askedFromAView() || askingViewLists(CARD_COMMANDS_ANYWHERE);
     const refusal: TerminalStepRefusal | undefined = this.terminalSteps
-      ? this.terminalSteps.check(chosen.effect.arg, cardTaskId)
+      ? this.terminalSteps.check(chosen.effect.arg, cardTaskId, anywhere)
       : { refused: "changed" };
     if (refusal?.refused === "changed") throw new CardChoiceUnavailableError("action-changed");
     if (refusal) throw new Error(refusal.words);

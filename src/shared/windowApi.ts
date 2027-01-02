@@ -86,6 +86,7 @@ import type { MoveLeave } from "./firstMateRoles";
 import type { FirstMatesView, ShowFirstMateAnswer } from "./firstMates";
 import type { FirstmateTurnView, InterruptFirstmateResult, TryAgainResult } from "./firstmateTurn";
 import type { CrewWord, FirstRunView } from "./firstRun";
+import type { CardCommandsChange, CardCommandsView } from "./fork_cardCommands";
 import type { ForkWindowApi } from "./fork_windowApi";
 import type { GenerationSettingsApi } from "./generationSettings";
 import type { SecretAsk, ShownSecret } from "./hiddenSecrets";
@@ -693,6 +694,9 @@ export type FirstmateApi = SignInsApi & {
     ) => Promise<SchedulerAnswer>;
     /** A computer's work hours, or `"this"` for the first mate's own; null is any time. */
     setHours: (target: string, hours: WorkHours | null) => Promise<{ ok: true }>;
+    /** Run card commands from any window and each computer's terminal (Settings, Devices, Card commands). */
+    cardCommands: () => Promise<CardCommandsView>;
+    setCardCommands: (change: CardCommandsChange) => Promise<CardCommandsView>;
     /** Keep it: a computer waiting to be removed once it is back stays. */
     keep: (deviceId: string) => Promise<DeviceView>;
     /**

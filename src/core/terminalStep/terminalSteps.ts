@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { AdminSource } from "@shared/adminStep";
+import { type CardTerminal, pickComputer } from "@shared/fork_cardCommands";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { CaptainAction, StepReceipt } from "@shared/requiredActions";
@@ -21,6 +22,18 @@ export type TerminalStepComputer = {
   name: string;
   /** False for a computer that runs work on an Infinitary from before terminal steps. */
   opens: boolean;
+  /** Whether it is in reach now: the home always, a computer that runs work while its connection is up. */
+  connected: boolean;
+  /** Whether it lists Run on a computer (`card-commands-anywhere.md`). */
+  current: boolean;
+};
+
+/** What Settings, Devices keeps for card commands (`card-commands-anywhere.md`). */
+export type CardCommandsRead = {
+  /** The switch Run card commands from any window. */
+  on: boolean;
+  /** The terminal a computer's presses open in. */
+  terminal: (computerId: string) => CardTerminal;
 };
 
 export type TerminalStepsHost = {
@@ -43,6 +56,9 @@ export type TerminalStepsHost = {
   open: (computerId: string, run: TerminalStepRun) => Promise<TerminalStepResult>;
   /** Tells the first mate a run that did not complete the step. */
   tell: (wake: TypedWake) => void;
+  cardCommands: () => CardCommandsRead;
+  /** Hears the end of a run that answered waiting. */
+  end: (computerId: string, runId: string) => Promise<TerminalStepResult>;
 };
 
 /**
@@ -54,7 +70,10 @@ export type TerminalStepsHost = {
  */
 export class TerminalSteps {
   /** The computer each pressed step opens on, from its click's check to its start. */
-  private readonly chosen = new Map<string, string>();
+  private readonly chosen = new Map<
+    string,
+    { computer: string; direct: boolean; forward: boolean }
+  >();
   /** A local terminal and a paired window cannot claim the same step. */
   private readonly running = new Map<string, StepReceipt>();
 
@@ -81,7 +100,12 @@ export class TerminalSteps {
    * of none of its computers (naming where to press), a computer that cannot
    * open it, or a step already running locally or over SSH.
    */
-  check(arg: string | undefined, cardTaskId: string | undefined): TerminalStepRefusal | undefined {
+  check(
+    arg: string | undefined,
+    cardTaskId: string | undefined,
+    /** The press comes from a view that lists the change, or from words, and the switch is on: no window needs to be in front. */
+    anywhere = false,
+  ): TerminalStepRefusal | undefined {
     const press = this.press(arg);
     if (!press) return { refused: "changed" };
     const task = this.host.task(press.task);
@@ -105,6 +129,7 @@ export class TerminalSteps {
           computer: this.name(open.computer),
         }),
       };
+    if (anywhere && this.host.cardCommands().on) return this.checkAnywhere(press.task, terminal.on);
     const here = terminal.on.find((id) => this.host.inFrontOf(id));
     if (!here)
       return {
@@ -120,7 +145,31 @@ export class TerminalSteps {
         refused: "words",
         words: m.cardRequiredActionTerminalOlder({ computer: computer.name }),
       };
-    this.chosen.set(press.task, here);
+    this.chosen.set(press.task, { computer: here, direct: false, forward: true });
+    return undefined;
+  }
+
+  /** The press of Run on a computer: the computer the button names must be in reach and current. */
+  private checkAnywhere(taskId: string, on: readonly string[]): TerminalStepRefusal | undefined {
+    const computers = this.host.computers();
+    const states = (id: string) => {
+      const found = computers.find((entry) => entry.id === id);
+      return found && { id, name: found.name, connected: found.connected, current: found.current };
+    };
+    const here = on.filter((id) => this.host.inFrontOf(id));
+    const pick = pickComputer(on, here, states);
+    if (!pick) return { refused: "changed" };
+    if (!pick.connected)
+      return {
+        refused: "words",
+        words: m.cardRequiredActionTerminalOffline({ computer: pick.name }),
+      };
+    if (!pick.current)
+      return {
+        refused: "words",
+        words: m.cardRequiredActionTerminalOlder({ computer: pick.name }),
+      };
+    this.chosen.set(taskId, { computer: pick.id, direct: true, forward: here.includes(pick.id) });
     return undefined;
   }
 
@@ -171,7 +220,8 @@ export class TerminalSteps {
   async start(arg: string | undefined): Promise<void> {
     const press = this.press(arg);
     if (!press) return;
-    const computerId = this.chosen.get(press.task);
+    const picked = this.chosen.get(press.task);
+    const computerId = picked?.computer;
     this.chosen.delete(press.task);
     const task = this.host.task(press.task);
     const action = task?.action;
@@ -186,21 +236,55 @@ export class TerminalSteps {
       command: terminal.command,
       ...(terminal.folder ? { folder: terminal.folder } : {}),
       ...(terminal.version ? { version: terminal.version } : {}),
+      ...(picked.direct
+        ? {
+            direct: true as const,
+            terminal: this.host.cardCommands().terminal(computerId),
+            forward: picked.forward,
+          }
+        : {}),
     };
     const computer = this.name(computerId);
     const receipt = { runId: run.runId, computer: computerId };
     this.running.set(press.task, receipt);
     this.host.opened(press.task, receipt);
-    this.host.say(action.cardId, m.cardRequiredActionTerminalOpened({ computer }));
+    this.host.say(
+      action.cardId,
+      picked.direct
+        ? m.cardRequiredActionTerminalStarted({ computer })
+        : m.cardRequiredActionTerminalOpened({ computer }),
+    );
     let result: TerminalStepResult;
     try {
       result = await this.host.open(computerId, run);
+      // A direct run that came back waiting goes on, so the card is offered again and the run's end is heard by its id.
+      while (result.status === "waiting") {
+        this.waiting(press.task, action, computer, result);
+        result = await this.host
+          .end(computerId, run.runId)
+          .catch(() => ({ status: "unknown" }) as const);
+      }
     } catch {
       result = { status: "unknown" };
     } finally {
       this.running.delete(press.task);
     }
     this.heard(press.task, action, run.generation, receipt, result);
+  }
+
+  /** A direct run that has not ended: says why in the thread and offers the step's card again, the run still out. */
+  private waiting(
+    taskId: string,
+    action: CaptainAction,
+    computer: string,
+    result: Extract<TerminalStepResult, { status: "waiting" }>,
+  ): void {
+    const line =
+      result.why === "password"
+        ? m.cardRequiredActionTerminalPassword({ computer })
+        : m.cardRequiredActionTerminalLong({ computer });
+    this.host.say(action.cardId, result.output ? `${line}\n\n${result.output}` : line);
+    this.host.offerAgain(taskId);
   }
 
   /**
@@ -268,6 +352,8 @@ export class TerminalSteps {
         });
       return;
     }
+    // A wait is answered inside `start`, never handed here.
+    if (result.status === "waiting") return;
     // Both lines tell the captain what to do next, which a finished step no longer asks.
     if (finished) return;
     say(

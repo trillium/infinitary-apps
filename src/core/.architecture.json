@@ -3409,6 +3409,21 @@
       "why": "opens a named terminal step on a work computer"
     },
     {
+      "from": "connection",
+      "to": "terminalStep",
+      "why": "reads the card commands switch and each computer's terminal when it shapes a step card for a view"
+    },
+    {
+      "from": "dispatcher",
+      "to": "terminalStep",
+      "why": "reads and changes the card commands setting for Settings"
+    },
+    {
+      "from": "orchestrator",
+      "to": "terminalStep",
+      "why": "reads whether card commands are on before typed words press a step's run button"
+    },
+    {
       "from": "helper",
       "to": "privacy",
       "why": "starts the microphone and camera watch and the watch for macOS's questions on a Mac that runs work, and ends a program macOS holds there"

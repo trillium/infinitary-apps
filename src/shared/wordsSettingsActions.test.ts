@@ -284,6 +284,21 @@ describe("the Settings buttons that run on the captain's words", () => {
     );
   });
 
+  // FORK-1305 review: undoing a terminal pick by words restores that computer's earlier terminal, not the switch.
+  it("takes back a terminal pick with the computer's earlier terminal, and a switch change with the switch", () => {
+    const line = wordsSettingsLines["card-commands"];
+    const before =
+      line.readValue?.({
+        on: true,
+        computers: [{ id: "dev-1", terminal: "wezterm" }],
+      }) ?? {};
+    expect(line.reverse?.({ args: [{ computer: "dev-1", terminal: "iterm" }] }, before)).toEqual({
+      args: [{ computer: "dev-1", terminal: "wezterm" }],
+    });
+    expect(line.reverse?.({ args: [{ on: false }] }, before)).toEqual({ args: [{ on: true }] });
+    expect(line.reverse?.({ args: [{ computer: "dev-9", terminal: "iterm" }] }, before)).toBeNull();
+  });
+
   it("serves each hook's id and fingerprint, and takes back only the Hooks switch", () => {
     const line = wordsSettingsLines["hooks-change"];
     const before = line.readValue?.(hooks) ?? {};

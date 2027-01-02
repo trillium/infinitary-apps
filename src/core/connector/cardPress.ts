@@ -42,6 +42,8 @@ export type CardPressHost = {
   showOpenCard(id: string): void;
   /** Whether a connected program holds a consent the captain ticked for it. */
   holds(service: string, kind: string): boolean;
+  /** Whether Run card commands from any window is on, so the captain's typed words may press Run on a computer. */
+  cardCommandsOn?: () => boolean;
   /** Whether a window can take a page a button opens, asked before such a button is pressed. */
   windowTakes(words: WordsPassed): Promise<{ ran: boolean; message: string }>;
 };
@@ -99,7 +101,10 @@ export async function readCardPress(
       `Card ${id} has no button ${buttonId}; buttons: ${(card.actions ?? []).map((one) => one.id).join(", ") || "none"}`,
     );
   const asked = windowOnlyReason(button as never);
-  if (asked) {
+  // Run on a computer opens where the step names, not where a window stands, so the captain's own typed words press it; a connected program's words never do.
+  const onTheirWords =
+    asked === "terminal" && host.cardCommandsOn?.() === true && words.screen.kind !== "connector";
+  if (asked && !onTheirWords) {
     host.showOpenCard(id);
     return refuse(
       // i18n-exempt: served to the first mate, a model, never shown

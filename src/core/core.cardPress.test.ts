@@ -3,6 +3,7 @@ import type { HandoverOffer } from "@shared/actions";
 import { ANYTHING_ELSE_ANSWER, type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
 import { logLines } from "@shared/logActions";
+import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import type { Through } from "@shared/through";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -324,6 +325,38 @@ describe("the captain's words press a card's button, driven through the whole co
     const read = await readCardPress(
       host(true),
       { card: "fake", version: "o/l", button: "fix" },
+      wordsOf(),
+    );
+    expect(read).toMatchObject({ ok: false });
+    expect(shown).toEqual(["fake"]);
+  });
+
+  // FORK-1293: with Card commands on, Run on opens where the step names, so the captain's typed words press it.
+  const runOn = {
+    id: "run",
+    label: "Run on Studio",
+    effect: {
+      kind: "host" as const,
+      op: TERMINAL_STEP_OP,
+      arg: JSON.stringify({ task: "task-1", generation: 1, on: ["dev-studio"] }),
+    },
+  };
+
+  it("lets the captain's typed words press Run on while Card commands is on, and never a connected program's", async () => {
+    const { host } = fake([runOn]);
+    const on = { ...host(true), cardCommandsOn: () => true };
+    const press = { card: "fake", version: "o/l", button: "run" };
+    expect(await readCardPress(on, press, wordsOf())).toMatchObject({ ok: true });
+    expect(
+      await readCardPress(on, press, wordsOf({ kind: "connector", service: "zapier" })),
+    ).toMatchObject({ ok: false });
+  });
+
+  it("keeps Run on for the captain at the window when Card commands is off", async () => {
+    const { shown, host } = fake([runOn]);
+    const read = await readCardPress(
+      host(true),
+      { card: "fake", version: "o/l", button: "run" },
       wordsOf(),
     );
     expect(read).toMatchObject({ ok: false });

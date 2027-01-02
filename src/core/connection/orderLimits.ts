@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import type { SignInOrderChannel } from "@shared/signIns";
+import { FORK_ORDER_LIMITS } from "./fork_orderLimits";
 
 const MINUTE_MS = 60_000;
 
@@ -43,7 +44,11 @@ const SETTINGS_ORDER_LIMITS: Partial<Record<SignInOrderChannel, number>> = {
 };
 
 export function orderLimitMs(channel: string): number {
-  return SETTINGS_ORDER_LIMITS[channel as SignInOrderChannel] ?? ORDER_ANSWER_LIMIT_MS;
+  return (
+    FORK_ORDER_LIMITS[channel] ??
+    SETTINGS_ORDER_LIMITS[channel as SignInOrderChannel] ??
+    ORDER_ANSWER_LIMIT_MS
+  );
 }
 
 /**

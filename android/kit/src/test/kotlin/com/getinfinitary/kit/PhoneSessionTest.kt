@@ -168,6 +168,16 @@ class PhoneSessionTest {
         assertTrue("The hello lists $changes", "card-pages" in changes)
     }
 
+    // FORK-1293: a home shows a phone a step card's Run on a computer only when its hello lists card-commands-anywhere.
+    @Test fun theHelloListsCardCommandsAnywhereSoTheHomeShowsRunOnAComputer() = runTest {
+        val h = harness()
+        val computer = h.computer()
+        h.session.start()
+        runCurrent()
+        val changes = computer.sent.first()["changes"].list.map { it.text }
+        assertTrue("The hello lists $changes", "card-commands-anywhere" in changes)
+    }
+
     @Test fun silencePastThePatienceCutsTheConnectionAndTheWordsSayOutOfReach() = runTest {
         val h = harness()
         val first = h.computer()

@@ -6,7 +6,7 @@ export default [
   {
     rule: "a terminal step shows its command whole, and I ran it myself or exit status 0 completes it",
     home: { guide: "required-actions" },
-    says: "which the card shows whole with Copy, Run in Terminal and I ran it myself, which completes the step on the captain's word, as exit status 0 also does for completion terminal",
+    says: "which the card shows whole with Copy, Run in Terminal (Run on a computer, which runs it at once, while Run card commands from any window is on) and I ran it myself, which completes the step on the captain's word, as exit status 0 also does for completion terminal",
   },
   {
     rule: "a step names the website it is done on so the captain can hand it to a task's browser",

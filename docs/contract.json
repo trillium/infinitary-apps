@@ -86594,6 +86594,189 @@
         ]
       }
     },
+    "inf:card-commands:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "computers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "connected": {
+                  "type": "boolean"
+                },
+                "current": {
+                  "type": "boolean"
+                },
+                "installed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "herdr",
+                      "wezterm",
+                      "iterm",
+                      "system"
+                    ]
+                  }
+                },
+                "terminal": {
+                  "type": "string",
+                  "enum": [
+                    "herdr",
+                    "wezterm",
+                    "iterm",
+                    "system"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "connected",
+                "current",
+                "installed",
+                "terminal"
+              ]
+            }
+          }
+        },
+        "required": [
+          "on",
+          "computers"
+        ]
+      }
+    },
+    "inf:card-commands:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "computer": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "terminal": {
+                    "type": "string",
+                    "enum": [
+                      "herdr",
+                      "wezterm",
+                      "iterm",
+                      "system"
+                    ]
+                  }
+                },
+                "required": [
+                  "computer",
+                  "terminal"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "computers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "connected": {
+                  "type": "boolean"
+                },
+                "current": {
+                  "type": "boolean"
+                },
+                "installed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "herdr",
+                      "wezterm",
+                      "iterm",
+                      "system"
+                    ]
+                  }
+                },
+                "terminal": {
+                  "type": "string",
+                  "enum": [
+                    "herdr",
+                    "wezterm",
+                    "iterm",
+                    "system"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "connected",
+                "current",
+                "installed",
+                "terminal"
+              ]
+            }
+          }
+        },
+        "required": [
+          "on",
+          "computers"
+        ]
+      }
+    },
     "inf:connector:zoom:get": {
       "effect": "read",
       "reach": "views",
@@ -293022,6 +293205,22 @@
                 },
                 "version": {
                   "type": "string"
+                },
+                "direct": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "terminal": {
+                  "type": "string",
+                  "enum": [
+                    "herdr",
+                    "wezterm",
+                    "iterm",
+                    "system"
+                  ]
+                },
+                "forward": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -293111,6 +293310,31 @@
               },
               "required": [
                 "status"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "waiting"
+                },
+                "why": {
+                  "type": "string",
+                  "enum": [
+                    "password",
+                    "long"
+                  ]
+                },
+                "output": {
+                  "type": "string",
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "status",
+                "why",
+                "output"
               ]
             }
           ]
@@ -293210,6 +293434,150 @@
           "required": [
             "tasks"
           ]
+        }
+      }
+    }
+  },
+  "cardCommandOrders": {
+    "change": "card-commands-anywhere",
+    "requests": {
+      "inf:computer:terminal-step-end": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "ran"
+                },
+                "exit": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "output": {
+                  "type": "string",
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "status",
+                "exit",
+                "output"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "not-run"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "declined",
+                    "closed",
+                    "folder-missing",
+                    "folder-version",
+                    "folder-edits"
+                  ]
+                },
+                "head": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "status",
+                "reason"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "no-terminal"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "const": "waiting"
+                },
+                "why": {
+                  "type": "string",
+                  "enum": [
+                    "password",
+                    "long"
+                  ]
+                },
+                "output": {
+                  "type": "string",
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "status",
+                "why",
+                "output"
+              ]
+            }
+          ]
+        }
+      },
+      "inf:computer:terminals": {
+        "effect": "read",
+        "request": {
+          "type": "array",
+          "items": false,
+          "maxItems": 0
+        },
+        "response": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "herdr",
+              "wezterm",
+              "iterm",
+              "system"
+            ]
+          }
         }
       }
     }

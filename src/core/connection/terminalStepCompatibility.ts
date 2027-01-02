@@ -1,5 +1,7 @@
 import { channelIn, type Spelling } from "@shared/codeNames";
+import { type CardComputerState, type CardTerminal, pickComputer } from "@shared/fork_cardCommands";
 import * as m from "@shared/i18n/messages.generated";
+import { said, saidMark } from "@shared/i18n/said";
 import { TERMINAL_STEP_OP, terminalStepPressSchema } from "@shared/terminalStep";
 import { contractChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
@@ -7,13 +9,30 @@ import { type JournalEntry, pushFrameIn } from "./journal";
 /** A step that runs in the captain's terminal (`terminal-step.md`). */
 export const TERMINAL_STEP = contractChange("terminal-step");
 
+/** Run on a computer from any window (`card-commands-anywhere.md`). */
+export const CARD_COMMANDS_ANYWHERE = contractChange("card-commands-anywhere");
+
+/**
+ * What a window that lists `card-commands-anywhere` reads while the switch is on:
+ * the computers as the home holds them now. Such a window sees Run on, then the
+ * computer, wherever it stands.
+ */
+export type AnywhereReads = {
+  states: (computerId: string) => CardComputerState | undefined;
+  terminal: (computerId: string) => CardTerminal;
+};
+
 /**
  * What a window reads of a terminal step: whether it lists the change, and
  * the computers it stands in front of (the home's own window and a view on
  * the same Mac stand in front of the home; a paired window, of its own
  * computer). Run in Terminal shows only where it would open.
  */
-export type TerminalStepReads = { reads: boolean; here: readonly string[] };
+export type TerminalStepReads = {
+  reads: boolean;
+  here: readonly string[];
+  anywhere?: AnywhereReads;
+};
 
 // A step's `terminal` and a captain action's `ran` and `opened` are objects, and JSON.stringify writes no spaces.
 const MARKS = [TERMINAL_STEP_OP, '"terminal":{', '"ran":{', '"opened":{'];
@@ -32,7 +51,81 @@ function shownHere(action: { effect?: { arg?: unknown } }, reads: TerminalStepRe
     return false;
   }
   const parsed = terminalStepPressSchema.safeParse(press);
-  return parsed.success && parsed.data.on.some((id) => reads.here.includes(id));
+  if (!parsed.success) return false;
+  return !!reads.anywhere || parsed.data.on.some((id) => reads.here.includes(id));
+}
+
+const WHERE_KEY = "cardRequiredActionTerminalWhere";
+const WHERE_LINE = /<p([^>]*?) data-inf-said="([^"]*)">[^<]*<\/p>/g;
+
+/**
+ * The step card's body as a window that reads Run on sees it: the line that
+ * promised a second chance at Return says the command runs at once, in the
+ * terminal picked for the one computer the button names, since the press is
+ * the yes. `computer` is that computer and its terminal.
+ */
+function runsAtOnce(body: string, computer: { name: string; terminal: CardTerminal }): string {
+  return body.replace(WHERE_LINE, (line, attributes: string, mark: string) => {
+    let fact: { m?: string };
+    try {
+      fact = JSON.parse(
+        mark
+          .replace(/&quot;/g, '"')
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&amp;/g, "&"),
+      );
+    } catch {
+      return line;
+    }
+    if (fact.m !== WHERE_KEY) return line;
+    const words =
+      computer.terminal === "system"
+        ? said("cardRequiredActionTerminalWhereAtOnceSystem", { computer: computer.name })
+        : computer.terminal === "iterm"
+          ? said("cardRequiredActionTerminalWhereAtOnceIterm", { computer: computer.name })
+          : // i18n-exempt: terminal program names, the same in every language
+            said("cardRequiredActionTerminalWhereAtOnce", {
+              terminal: computer.terminal === "herdr" ? "Herdr" : "WezTerm",
+              computer: computer.name,
+            });
+    return saidMark(words, "p", attributes.trim());
+  });
+}
+
+/** The computer a step's run action presses on, as this window reads it, with the terminal picked there. */
+function pressedComputer(
+  action: unknown,
+  reads: TerminalStepReads,
+): { name: string; terminal: CardTerminal } | undefined {
+  if (!reads.anywhere) return undefined;
+  let on: string[];
+  try {
+    on = terminalStepPressSchema.parse(
+      JSON.parse(String((action as { effect?: { arg?: unknown } }).effect?.arg)),
+    ).on;
+  } catch {
+    return undefined;
+  }
+  const picked = pickComputer(on, reads.here, reads.anywhere.states);
+  return picked && { name: picked.name, terminal: reads.anywhere.terminal(picked.id) };
+}
+
+/** The step's button as a window that reads Run on sees it: named for the computer it would run on. */
+function runOnLabel(item: Record<string, unknown>, reads: TerminalStepReads): unknown {
+  if (!reads.anywhere) return item;
+  let on: string[];
+  try {
+    on = terminalStepPressSchema.parse(
+      JSON.parse(String((item.effect as { arg?: unknown }).arg)),
+    ).on;
+  } catch {
+    return item;
+  }
+  const computer = pickComputer(on, reads.here, reads.anywhere.states);
+  return computer
+    ? { ...item, label: m.cardRequiredActionTerminalRunOn({ computer: computer.name }) }
+    : item;
 }
 
 /**
@@ -43,6 +136,7 @@ function shownHere(action: { effect?: { arg?: unknown } }, reads: TerminalStepRe
  * terminal step costs one walk and no copy.
  */
 export function terminalStepFor(value: unknown, reads: TerminalStepReads): unknown {
+  if (typeof value === "string") return value;
   if (Array.isArray(value)) {
     let changed = false;
     const kept: unknown[] = [];
@@ -56,7 +150,14 @@ export function terminalStepFor(value: unknown, reads: TerminalStepReads): unkno
         changed = true;
         continue;
       }
-      const next = terminalStepFor(item, reads);
+      let next = terminalStepFor(item, reads);
+      if (
+        reads.anywhere &&
+        item &&
+        typeof item === "object" &&
+        (item as { effect?: { op?: unknown } }).effect?.op === TERMINAL_STEP_OP
+      )
+        next = runOnLabel(next as Record<string, unknown>, reads);
       if (next !== item) changed = true;
       kept.push(next);
     }
@@ -64,6 +165,15 @@ export function terminalStepFor(value: unknown, reads: TerminalStepReads): unkno
   }
   if (!value || typeof value !== "object") return value;
   let object = value as Record<string, unknown>;
+  if (reads.anywhere && typeof object.body === "string" && object.body.includes(WHERE_KEY)) {
+    const step = Array.isArray(object.actions)
+      ? object.actions.find(
+          (action) => (action as { effect?: { op?: unknown } })?.effect?.op === TERMINAL_STEP_OP,
+        )
+      : undefined;
+    const computer = step && pressedComputer(step, reads);
+    if (computer) object = { ...object, body: runsAtOnce(object.body, computer) };
+  }
   for (const [key, inner] of Object.entries(object)) {
     const next = terminalStepFor(inner, reads);
     if (next !== inner) object = { ...object, [key]: next };
@@ -101,7 +211,9 @@ export function terminalStepFor(value: unknown, reads: TerminalStepReads): unkno
  * turns only on the computers it stands in front of, in any order.
  */
 function readsKey(reads: TerminalStepReads): string {
-  return reads.reads ? JSON.stringify([...reads.here].sort()) : "";
+  return reads.reads
+    ? `${reads.anywhere ? "anywhere " : ""}${JSON.stringify([...reads.here].sort())}`
+    : "";
 }
 
 /** A frame parsed from its text with its terminal steps as this window reads them. */

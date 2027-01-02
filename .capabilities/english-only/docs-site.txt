@@ -3,6 +3,7 @@
 # A change that adds a page or section only this fork has adds it here.
 cards-and-decisions.md#going-back-to-a-card
 cards-and-decisions.md#reading-a-card-aloud
+cards-and-decisions.md#run-card-commands-from-any-window
 cards-and-decisions.md#screen-steps
 cards-and-decisions.md#snoozing-a-card
 cards-and-decisions.md#the-mini-map

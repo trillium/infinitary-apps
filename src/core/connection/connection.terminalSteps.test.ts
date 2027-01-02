@@ -1,9 +1,10 @@
 import { cardSchema } from "@shared/cards";
 import type { CaptainAction } from "@shared/requiredActions";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { home } from "../../../tests/helpers/connectionHome";
 import { REQUIRED_ACTION_TERMINAL, requiredActionCard } from "../orchestrator/requiredActionCard";
+import { setCardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 import { CONTRACT_CHANGES, changesWithout } from "./contractChanges";
 
 // INF-15578's plan, part terminal-once: the home rewrites a push's terminal
@@ -48,6 +49,9 @@ type Pushed = {
 };
 
 describe("a terminal step pushed to windows that read it differently", () => {
+  // A home that an earlier file in the same worker started would give every window that lists card-commands-anywhere Run on; this file reads the step without one.
+  beforeEach(() => setCardCommandsHome(undefined));
+
   it("gives each window its own frame, live and on catch-up, and the window it leaves alone the card as written", async () => {
     const at = await home();
     const named = await at.join();

@@ -44,6 +44,7 @@ import {
   forgeSignInFlowSchema,
   forgesViewSchema,
 } from "../forges";
+import { cardCommandsChangeSchema, cardCommandsViewSchema } from "../fork_cardCommands";
 import { connectorMovesSchema } from "../fork_screenMoves";
 import { integrationActionNameSchema } from "../integrationActionName";
 import {
@@ -607,6 +608,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([connectorNameSchema]),
     response: integrationsViewSchema,
+  },
+  // Run card commands from any window and each computer's terminal (docs/required-actions.md, "Run on a computer from any window").
+  "inf:card-commands:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardCommandsViewSchema,
+  },
+  "inf:card-commands:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cardCommandsChangeSchema]),
+    response: cardCommandsViewSchema,
   },
   // Whether connected programs may zoom Infinitary's windows (docs/screens.md, "Zoom").
   "inf:connector:zoom:get": {

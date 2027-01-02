@@ -2,9 +2,10 @@ import * as m from "./i18n/messages.generated.ts";
 import type { SettingsPlace } from "./settingsPlaces";
 
 /**
- * The fork's own rows in the subscriptions section, which `SETTINGS_PLACES`
- * spreads in. The voice service's two sit under Live voice (`ForkVoiceServiceRow`),
- * and only a home new enough to answer draws them, so command search leaves them out.
+ * The fork's own rows, which `SETTINGS_PLACES` spreads in: those of the
+ * subscriptions section, then Card commands under Devices. The voice service's
+ * two sit under Live voice (`ForkVoiceServiceRow`), and only a home new enough
+ * to answer draws them, so command search leaves them out.
  */
 export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
@@ -28,6 +29,7 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.forkVoiceServiceFilterTitle,
     drawnOn: "state",
   },
+  { section: "devices", item: "card-commands", title: m.settingsCardCommandsOn },
 ];
 
 /**

@@ -60,6 +60,7 @@ export const FORK_CHANGE_PRESSES = {
     why: "The first mate's computer reads the file before it keeps what it holds",
   },
   "inf:integrations:command-crew:set": SAVED_VIEW,
+  "inf:card-commands:set": SAVED_VIEW,
   "inf:connector:account-setup:set": SAVED_VIEW,
   "inf:connector:batch:set": SAVED_VIEW,
   "inf:connector:moves:set": SAVED_VIEW,

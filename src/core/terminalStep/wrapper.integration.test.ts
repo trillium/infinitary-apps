@@ -43,7 +43,7 @@ function stepFolder() {
 function run(
   command: string,
   input: string,
-  extra: { folder?: string; version?: string } = {},
+  extra: { folder?: string; version?: string; direct?: boolean } = {},
 ): { shown: string; ran: string | undefined; status: string; stdout: string } {
   const { root, recorder, record } = stepFolder();
   const wrapper = join(root, "step.command");
@@ -178,6 +178,95 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
       expect(closed.ran, `case ${index}: ${JSON.stringify(text)}`).toBeUndefined();
       expect(closed.status).toBe("not-run closed\n");
     }
+  });
+
+  // FORK-1293: a press of Run on is the yes, so the wrapper reads no Return.
+  it("runs the command at once with nothing typed when the press was the yes, and not otherwise", () => {
+    const direct = run("echo hi", "", { direct: true });
+    expect(direct.ran).toBe("echo hi");
+    expect(direct.status).toBe("ran 7\n");
+    expect(direct.stdout).not.toContain(WORDS.press);
+    const typed = run("echo hi", "", {});
+    expect(typed.ran).toBeUndefined();
+    expect(typed.status).toBe("not-run closed\n");
+  });
+
+  // Terminal keeps a freed tty's name on finished windows, so the wrapper finds its own busy window while the step runs and closes that id, only while it holds one tab.
+  it("closes the Terminal.app window it found busy with its tty, by id, after a clean exit, and no other", {
+    timeout: 20_000,
+  }, async () => {
+    const root = scratchDir("infinitary-terminal-close-");
+    const log = join(root, "osascript.log");
+    const osascript = join(root, "osascript");
+    writeFileSync(
+      osascript,
+      `#!/bin/sh\ncase "$*" in *busy*) echo "$*" >> "${log}"; echo 777 ;; *) echo "$*" >> "${log}" ;; esac\n`,
+      { mode: 0o700 },
+    );
+    const shell = join(root, "login-shell");
+    writeFileSync(shell, "#!/bin/sh\nexit ${EXIT:-0}\n", { mode: 0o700 });
+    const runWith = (exit: string) => {
+      const dir = scratchDir("infinitary-terminal-close-run-");
+      const wrapper = join(dir, "step.command");
+      writeFileSync(
+        wrapper,
+        posixWrapper({ dir, command: "true", words: WORDS, direct: true, osascript }),
+        { mode: 0o700 },
+      );
+      writeFileSync(log, "");
+      spawnSync("/bin/sh", [wrapper], {
+        input: "",
+        env: hostEnv({ SHELL: shell, EXIT: exit, TERM_PROGRAM: "Apple_Terminal" }),
+        encoding: "utf8",
+      });
+      return readFileSync(join(dir, "status"), "utf8");
+    };
+    expect(runWith("0")).toBe("ran 0\n");
+    const lookup = readFileSync(log, "utf8");
+    expect(lookup).toContain("busy");
+    expect(lookup).not.toContain("whose");
+    await new Promise((resolve) => setTimeout(resolve, 4_500));
+    expect(readFileSync(log, "utf8")).toContain("count of tabs of w) is 1 then close w");
+    expect(readFileSync(log, "utf8")).toContain("777");
+    expect(runWith("3")).toBe("ran 3\n");
+    await new Promise((resolve) => setTimeout(resolve, 4_500));
+    expect(readFileSync(log, "utf8")).not.toContain("then close w");
+  });
+
+  // Live proof on a MacBook: iTerm2 keeps the window of a session that ended within 3 seconds of starting and shows its own notice (its shortLivedSessionDuration), so a quick command's window stayed open after exit 0.
+  it("keeps a quick clean run alive in iTerm past the 3 seconds iTerm calls short-lived, and nowhere else", () => {
+    const root = scratchDir("infinitary-terminal-iterm-");
+    const waits = join(root, "waits");
+    const sleep = join(root, "sleep");
+    writeFileSync(sleep, `#!/bin/sh\nprintf '%s\\n' "$1" >> "${waits}"\n`, { mode: 0o700 });
+    const shell = join(root, "login-shell");
+    writeFileSync(shell, "#!/bin/sh\nexit ${EXIT:-0}\n", { mode: 0o700 });
+    const runIn = (terminal: string, exit: string) => {
+      const dir = scratchDir("infinitary-terminal-iterm-run-");
+      const wrapper = join(dir, "step.command");
+      writeFileSync(
+        wrapper,
+        posixWrapper({ dir, command: "true", words: WORDS, direct: true, sleep }),
+        { mode: 0o700 },
+      );
+      writeFileSync(waits, "");
+      spawnSync("/bin/sh", [wrapper], {
+        input: "",
+        env: hostEnv({ SHELL: shell, EXIT: exit, TERM_PROGRAM: terminal }),
+        encoding: "utf8",
+      });
+      return {
+        status: readFileSync(join(dir, "status"), "utf8"),
+        waited: readFileSync(waits, "utf8").trim(),
+      };
+    };
+    const quick = runIn("iTerm.app", "0");
+    expect(quick.status).toBe("ran 0\n");
+    // The run took under a second, so it waits out the rest of 4: 4 seconds, or 3 where the clock's second turned meanwhile.
+    expect(["3", "4"]).toContain(quick.waited);
+    expect(runIn("WezTerm", "0")).toEqual({ status: "ran 0\n", waited: "" });
+    // Another status keeps the window open for the person, so nothing waits.
+    expect(runIn("iTerm.app", "3")).toEqual({ status: "ran 3\n", waited: "" });
   });
 
   it("runs nothing when anything but Return is typed first", () => {

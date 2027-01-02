@@ -4,11 +4,18 @@ import { chmod, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
-import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
+import {
+  outputTail,
+  TERMINAL_RUN_WAIT_MS,
+  type TerminalStepResult,
+  type TerminalStepRun,
+} from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
+import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./fork_cardTerminals";
+import { type DirectOptions, directWatch, dropKeptRun, keepRun, keptRun } from "./fork_directRun";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */
@@ -160,17 +167,20 @@ export type OpenerOptions = {
   openWaitMs?: number;
   /** How long a run may wait for the person before its outcome is unknown. */
   waitMs?: number;
+  /** How long a direct run goes on before it answers waiting (tests); the wait the contract names otherwise. */
+  directWaitMs?: number;
   signal?: AbortSignal;
 };
 
-const DAY_MS = 86_400_000;
+const DAY_MS = TERMINAL_RUN_WAIT_MS;
 const OPEN_WAIT_MS = 30_000;
 
 /**
  * Opens one step in the person's own terminal and waits for how it ended:
  * a fresh private folder holds the wrapper and, once the person acts, its
  * result; the folder goes once the result is read. Nothing here runs the
- * command: only the wrapper does, after the person's Return.
+ * command: only the wrapper does, after the person's Return, or at once when
+ * the press was the yes (`run.direct`).
  */
 export async function runInTerminal(
   run: TerminalStepRun,
@@ -184,6 +194,7 @@ export async function runInTerminal(
   const own = options.platform === "win32" ? withoutModulePath(base) : base;
   const env = terminalEnv(own, getWorkDisplay());
   const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
+  let keep = false;
   try {
     await chmod(dir, 0o700);
     const windows = options.platform === "win32";
@@ -193,14 +204,20 @@ export async function runInTerminal(
       command: run.command,
       ...(run.folder ? { folder: run.folder } : {}),
       ...(run.version ? { version: run.version } : {}),
+      ...(run.direct ? { direct: true } : {}),
       words: wrapperWords(run),
     };
     await writeFile(file, windows ? powershellWrapper(input) : posixWrapper(input), {
       mode: 0o700,
     });
+    // A terminal the computer lacks is its own default (Herdr, WezTerm, then the system's own), never the system's own by rote.
+    const have = installedTerminals(options.platform, onPath(env), () => true);
+    const chosen = run.terminal && terminalToOpen(run.terminal, have);
     const open = options.standIn
       ? { program: options.standIn, args: [file] }
-      : openCommand(file, options.platform, env, onPath(env));
+      : (chosen &&
+          terminalOpenCommand(chosen, file, options.platform, run.forward === true, onPath(env))) ||
+        openCommand(file, options.platform, env, onPath(env));
     if (!open) return { status: "no-terminal" };
     if (!(await started(open, env))) return { status: "no-terminal" };
     if (windows) {
@@ -208,9 +225,33 @@ export async function runInTerminal(
       if (ready === "timeout") return { status: "no-terminal" };
       if (ready === "aborted") return { status: "unknown" };
     }
+    const watch = run.direct ? directWatch({ ...options } as DirectOptions) : undefined;
+    const result = await waitForResult(dir, options, watch);
+    if (result.status === "waiting") {
+      keepRun(run.runId, dir, options.waitMs ?? DAY_MS);
+      keep = true;
+    }
+    return result;
+  } finally {
+    if (!keep) await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+  }
+}
+
+/**
+ * The end of a direct run that answered waiting: the second order's answer
+ * (docs/required-actions.md, "Run on a computer from any window"). A run
+ * this computer does not hold, such as one an app restart lost, is unknown.
+ */
+export async function endOfDirectRun(
+  runId: string,
+  options: OpenerOptions,
+): Promise<TerminalStepResult> {
+  const dir = keptRun(runId);
+  if (!dir) return { status: "unknown" };
+  try {
     return await waitForResult(dir, options);
   } finally {
-    await rm(dir, { recursive: true, force: true }).catch(() => undefined);
+    await dropKeptRun(runId);
   }
 }
 
@@ -275,7 +316,11 @@ async function waitForWrapper(
   return "aborted";
 }
 
-async function waitForResult(dir: string, options: OpenerOptions): Promise<TerminalStepResult> {
+async function waitForResult(
+  dir: string,
+  options: OpenerOptions,
+  watch?: (dir: string) => Promise<TerminalStepResult | undefined>,
+): Promise<TerminalStepResult> {
   const deadline = Date.now() + (options.waitMs ?? DAY_MS);
   const poll = options.pollMs ?? 1_000;
   while (Date.now() < deadline && !options.signal?.aborted) {
@@ -289,6 +334,8 @@ async function waitForResult(dir: string, options: OpenerOptions): Promise<Termi
         ? { status: "unknown" }
         : { status: "not-run", reason: "closed" };
     }
+    const early = await watch?.(dir);
+    if (early) return early;
     await new Promise((resolve) => setTimeout(resolve, poll));
   }
   return { status: "unknown" };

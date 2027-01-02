@@ -163,7 +163,7 @@ export function lacksToEnd(
  * program: `typed` for a Secrets button that goes with what was typed or
  * ticked in the window's own fields, and `password` for one that opens an
  * administrator's password prompt, and `terminal` for a step's Run in
- * Terminal, which opens only where the captain sits, and `setting` for a
+ * Terminal, which with Run card commands from any window off opens only where the captain sits, and `setting` for a
  * setting's card, which only the captain's own press changes. A press without one does
  * nothing, so these are the only buttons no grant opens.
  */
@@ -209,7 +209,7 @@ const WINDOW_ONLY_WHY: Record<WindowOnlyReason, string> = {
   password:
     "it asks for an administrator's password on that computer, so the captain presses it there",
   terminal:
-    "it opens a terminal on a computer the step names, only in a window in front of it, so the captain presses it there",
+    "it runs a command in a terminal on a computer the step names, so the captain presses it, in a window in front of that computer or, with Run card commands from any window on, in any window",
   setting: "it changes a setting, which only the captain's own press on the card does",
 };
 

@@ -66,6 +66,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { dictationHandlers } from "./dispatcher/dictationHandlers";
+import { cardCommandsHandlers } from "./dispatcher/fork_cardCommandsHandlers";
 import { forkHandlers } from "./dispatcher/fork_handlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
@@ -1536,6 +1537,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...standbyHandlers(options.standbys, () => refusalUnless(policyNow(), ["work-computers"])),
     ...integrationHandlers(services, options.signInReturns, say),
     ...connectorHandlers(services),
+    ...cardCommandsHandlers(),
 
     "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
     "inf:log-links:change": (change) =>

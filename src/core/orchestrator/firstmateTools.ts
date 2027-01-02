@@ -63,6 +63,7 @@ import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
+import { cardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 import { locateProject, renderLocated } from "../workspace/projectLocator";
 import {
   ANSWER_ONLY_REFUSAL,
@@ -1117,6 +1118,7 @@ export function buildFirstmateTools(
           {
             gate: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
             showOpenCard: (id) => supervisor.cards.showOpenCard(id),
+            cardCommandsOn: () => cardCommandsHome()?.on() === true,
             holds: host.options.connectorHolds ?? (() => false),
             windowTakes: async (said) => {
               const result = await host.options.openWindow?.(windowOf(said), null);

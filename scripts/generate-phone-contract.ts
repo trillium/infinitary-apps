@@ -354,6 +354,9 @@ try {
   // The phone lists it, so its home sends an event rule's event as facts the Settings pages word in the phone's language.
   const automationEventFactChange = "automation-event-fact";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${automationEventFactChange}.md`))) throw new Error(`No contract change ${automationEventFactChange}`);
+  // The phone lists it, so its home shows a step card's Run on a computer there: the press opens the command where the step names, with no window in front.
+  const cardCommandsAnywhereChange = "card-commands-anywhere";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardCommandsAnywhereChange}.md`))) throw new Error(`No contract change ${cardCommandsAnywhereChange}`);
   // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.
   const planStepsInBodyChange = "plan-steps-in-body";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${planStepsInBodyChange}.md`))) throw new Error(`No contract change ${planStepsInBodyChange}`);
@@ -595,7 +598,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
     public static let shareHiddenWords = ${HIDDEN_WORDS_MAX}
     public static let shareHiddenWord = ${HIDDEN_WORD_MAX}
     public static let shareName = ${SHARED_NAME_MAX}
-    public static let cardPages = ${JSON.stringify(cardPagesChange)}\n    public static let dailyLock = ${JSON.stringify(dailyLockChange)}
+    public static let cardPages = ${JSON.stringify(cardPagesChange)}\n    public static let cardCommandsAnywhere = ${JSON.stringify(cardCommandsAnywhereChange)}\n    public static let dailyLock = ${JSON.stringify(dailyLockChange)}
     public static let sharePreviewWaitMs = ${LINK_PREVIEW_WAIT_MS}
     public static let namesInSentence = ${NAMES_IN_SENTENCE}
     public static let takeBackWindowMs: Double = ${TAKE_BACK_WINDOW_MS}
@@ -902,6 +905,7 @@ ${Object.entries(browserFacts).map(([name, value]) => `    public static let ${n
       pastCardFiles: pastCardFilesChange,
       planStepsInBody: planStepsInBodyChange,
       cardPages: cardPagesChange,
+      cardCommandsAnywhere: cardCommandsAnywhereChange,
       androidSystem: androidSystemChange, phoneSceneLevel: phoneSceneLevelChange, androidRunFacts: androidRunFactsChange, taskAsksRead: taskAsksReadChange, outputReport: outputReportChange,
       cardLinks: cardLinksChange, cardLinkInput: cardLinkInputChange, cardLinkPreviews: cardLinkPreviewsChange,
     }).map(([name, value]) => ktConst(name, value)),

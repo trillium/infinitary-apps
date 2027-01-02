@@ -37,13 +37,20 @@ import XCTest
     /// and watched again there. A count left to a Task queued after the assignment trailed the board and cards the
     /// wait already saw, and missed a second assignment made before that Task ran.
     @MainActor private final class Shown {
-        private(set) var boards = 0
         private(set) var cards = 0
+        // `onChange` runs before the assignment stores its value, so the board it reads is the one the change replaced.
+        private var taskIDsReplaced: [Set<String>] = []
+        var boards: Int { taskIDsReplaced.count }
         private let session: ReadOnlySession
         init(_ session: ReadOnlySession) { self.session = session; watchBoard(); watchCards() }
+        /// The board changes up to the first that shows every task in `ids`, once the board shows them.
+        func boards(untilShowing ids: [String]) -> Int { taskIDsReplaced.filter { !$0.isSuperset(of: ids) }.count }
         private func watchBoard() {
             withObservationTracking { _ = session.board } onChange: { [weak self] in
-                MainActor.assumeIsolated { self?.boards += 1; self?.watchBoard() }
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    self.taskIDsReplaced.append(Set(self.session.board?.tasks.map(\.id) ?? [])); self.watchBoard()
+                }
             }
         }
         private func watchCards() {
@@ -95,7 +102,9 @@ import XCTest
             let shownCards = Set(session.cards.map(\.id))
             return added.allSatisfy(ids.contains) && cards.allSatisfy(shownCards.contains)
         }
-        XCTAssertEqual(shown.boards, 1, "The catch-up of six board updates changed the shown board once")
+        // A busy computer can send a board update with no rows after `away-traffic` has answered, which reaches the phone
+        // live as a change of its own, so the board's count stops at the change that first shows every task from while away.
+        XCTAssertEqual(shown.boards(untilShowing: added), 1, "The catch-up of six board updates changed the shown board once")
         XCTAssertEqual(shown.cards, 1, "The catch-up of two card lists changed the shown cards once")
         let replayed = try XCTUnwrap(panelCalls.first, "The panels heard the catch-up")
         let boardUpdates = replayed.filter { $0.channel == "inf:tasks:delta" }

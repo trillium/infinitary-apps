@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-catch-up-check-count",
+      "reason": "The phone's catch-up check counts the board's changes up to the first one that shows every task from while away, so a live board update a busy test home sends afterwards no longer fails it; only the check changes."
+    }
+  ]
+}

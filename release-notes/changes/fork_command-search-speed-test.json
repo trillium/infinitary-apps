@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-command-search-speed-test",
+      "reason": "Adds a journey that times opening command search and each key typed in it on a large home; no app behavior changes."
+    }
+  ]
+}

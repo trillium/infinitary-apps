@@ -12,6 +12,7 @@ import {
   test,
 } from "@playwright/test";
 import { decisionMessage } from "../../src/core/secrets/approvals";
+import { HOME } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { SECRET_DEVICE_WORDS, SECRETS_RECOVERY_WORDS } from "../../src/shared/secrets";
 import { chromiumLaunchOptions } from "../helpers/browserChromiumTemp";
@@ -363,7 +364,7 @@ test.describe("a secret use allowed on a web view page", () => {
   test("saves no backup from Settings, Secrets on the page, and says where to make it", async () => {
     const page = await openPage(home, browser);
     await page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
-    await page.getByText("Secrets", { exact: true }).first().click();
+    await page.getByText(m.panelSettingsSecrets(), { exact: true }).first().click();
     const section = settingsSection(page, "secrets");
     await secretsArea(page, "copy");
     const recovery = section.getByRole("region", {
@@ -377,7 +378,7 @@ test.describe("a secret use allowed on a web view page", () => {
       .click();
 
     const status = secretsStatus(section);
-    await expect(status).toContainText("cannot confirm it is you");
+    await expect(status).toContainText(m.secretsPagePressUpkeep({ computer: HOME.the }));
     expect(await confirmations(home)).toBe(asked);
     await mark(status);
     await regionShot(section, test.info().outputPath("page-backup-line.png"));

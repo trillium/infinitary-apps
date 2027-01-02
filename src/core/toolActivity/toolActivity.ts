@@ -4,7 +4,7 @@ import {
   type SentToolCall,
   TOOL_NAME_SHOWN,
 } from "@shared/toolActivity";
-import { ToolContent } from "../connector/mediaContent";
+import { ToolContent } from "../connector/fork_toolContent";
 import { PicturedAnswer } from "../connector/screenshotTool";
 import { redactDeep, redactObserveText } from "../observe/redact";
 import type { BoundTool, ToolOutput } from "../session/tools";

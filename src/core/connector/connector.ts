@@ -29,10 +29,10 @@ import { AdminAsks } from "./fork_adminAsks";
 import type { AdminControlsDeps, SecretGives } from "./fork_adminControls";
 import { adminRecord } from "./fork_adminRecord";
 import { PicturedAnswer } from "./fork_picturedAnswer";
+import { ToolContent } from "./fork_toolContent";
 import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
-import { ToolContent } from "./mediaContent";
 import {
   CONNECTOR_RESOURCE_TEMPLATES,
   CONNECTOR_RESOURCES,

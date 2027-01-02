@@ -2,6 +2,7 @@ import * as actions from "@shared/actions";
 import * as cardAnswers from "@shared/cardAnswers";
 import * as cardButtonWords from "@shared/cardButtonWords";
 import * as cardOverlay from "@shared/cardOverlay";
+import * as cardPictures from "@shared/cardPictures";
 import * as cardQuestions from "@shared/cardQuestions";
 import * as cardSearch from "@shared/cardSearch";
 import * as cards from "@shared/cards";
@@ -41,7 +42,9 @@ import * as cardWords from "../axi/cardWords";
 import * as appTools from "../pi/appTools";
 import * as cardGate from "./cardGate";
 import * as picturedAnswer from "./fork_picturedAnswer";
+import * as toolContent from "./fork_toolContent";
 import * as grants from "./grants";
+import * as resources from "./resources";
 import * as store from "./store";
 import * as toolRefusals from "./toolRefusals";
 
@@ -53,7 +56,8 @@ import * as toolRefusals from "./toolRefusals";
  * A module belongs here when a second copy would not be the same thing: it
  * holds something of the running app (who is asking now, the language, zod's
  * registry), or the app tells its values by their class (a refusal, a
- * pictured answer). The consent gate (`grants.ts`, `cardGate.ts`) is here so
+ * pictured answer, a card's media). The resources are here because the
+ * connector lists them itself. The consent gate (`grants.ts`, `cardGate.ts`) is here so
  * no reload can replace it. Every other module the tools import from outside
  * their own files is here too, so the build's own tools rebuild with no copy
  * at all; `tests/fork_tool-layer-build.test.ts` holds that.
@@ -69,7 +73,9 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/core/axi/cardWords.ts": cardWords,
   "src/core/connector/cardGate.ts": cardGate,
   "src/core/connector/fork_picturedAnswer.ts": picturedAnswer,
+  "src/core/connector/fork_toolContent.ts": toolContent,
   "src/core/connector/grants.ts": grants,
+  "src/core/connector/resources.ts": resources,
   "src/core/connector/store.ts": store,
   "src/core/connector/toolRefusals.ts": toolRefusals,
   "src/core/pi/appTools.ts": appTools,
@@ -77,6 +83,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/cardAnswers.ts": cardAnswers,
   "src/shared/cardButtonWords.ts": cardButtonWords,
   "src/shared/cardOverlay.ts": cardOverlay,
+  "src/shared/cardPictures.ts": cardPictures,
   "src/shared/cardQuestions.ts": cardQuestions,
   "src/shared/cardSearch.ts": cardSearch,
   "src/shared/cards.ts": cards,

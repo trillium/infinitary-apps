@@ -39,7 +39,9 @@ describe("the window messages a change edits, on today's contract", () => {
 
   it("names every channel the window's methods ask when each channel's entry changes", () => {
     const messages = changedMessages(modules, (file) => edited.get(file) ?? read(file), read);
-    const preload = ["src/preload/api.ts", "src/preload/index.ts"].map(read).join("\n");
+    const preload = ["src/preload/api.ts", "src/preload/index.ts", "src/preload/fork_api.ts"]
+      .map(read)
+      .join("\n");
     const asked = new Set(
       [...preload.matchAll(/invoke\(\s*"((?:inf|fm):[^"]+)"/g)].map((match) => match[1]),
     );

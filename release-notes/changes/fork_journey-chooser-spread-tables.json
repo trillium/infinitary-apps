@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-journey-chooser-spread-tables",
+      "reason": "The tool that picks which end-to-end tests a change needs now also reads the fork's own files of channels, panel reads and window methods; only how the project is tested changes."
+    }
+  ]
+}

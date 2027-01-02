@@ -12,6 +12,7 @@ vi.setConfig({ testTimeout: 60_000 });
 const SCRIPTS = [
   "affected-journeys.ts",
   "change-status.ts",
+  "fork_spread-tables.ts",
   "journey-status.ts",
   "screen-journeys.ts",
   "window-messages.ts",

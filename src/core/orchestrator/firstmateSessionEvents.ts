@@ -13,6 +13,7 @@ import { servedTurn } from "./firstmateLane";
 import type { FirstmateQuiet } from "./firstmateQuiet";
 import { type FirstmateSeat, formatFlagshipError } from "./firstmateSeat";
 import { conversationSpent, type FirstmateTurn, turnFailureReason } from "./firstmateTurn";
+import type { FoldHold } from "./fork_foldHold";
 import { firstmateTimeLimitCut } from "./seat";
 import type { HeldRead } from "./turnSources";
 import type { TurnTimeLimit } from "./turnWakes";
@@ -40,6 +41,7 @@ export type FirstmateSessionEventsHost = {
   asks: AskCapture;
   decisions: DecisionCapture;
   quiet: FirstmateQuiet;
+  hold: FoldHold;
   running(): boolean;
   contextRecoveryAttempted(): boolean;
   servedSources(): ReadonlyMap<number, HeldRead>;
@@ -207,6 +209,9 @@ export class FirstmateSessionEvents {
         busy: this.host.running(),
         folding: event.type === "tool_start",
       });
+    if (event.type === "tool_start" && event.toolName === FOLD_TOOL) this.host.hold.start();
+    if (event.type === "tool_end" && event.toolName === FOLD_TOOL)
+      this.host.hold.end(event.isError);
     if (event.type !== "turn_failed") {
       this.host.options.broadcastEvent(event);
     }
@@ -305,8 +310,10 @@ export class FirstmateSessionEvents {
    * on from the summary alone; an unread steer leaves it for the next input.
    */
   private afterFold(turn: "goes-on" | "unknown" | undefined): void {
-    this.host.context.noteFold();
     this.host.seat.summaryPoint.folded();
+    // The messages that waited already went in with the recovery.
+    if (this.host.hold.takeRecovered()) return;
+    this.host.context.noteFold();
     const session = this.host.seat.session;
     if (!this.host.running() || !session) return;
     // A fold after the turn's last request, with its input read, is the

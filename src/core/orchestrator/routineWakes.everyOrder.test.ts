@@ -104,6 +104,7 @@ class Bridge {
         broadcastEvent: () => {},
       },
       now: () => Date.now(),
+      hold: { holding: false, sent: () => {} },
       disposed: () => closed,
       running: () => this.running !== undefined,
       turn: {},

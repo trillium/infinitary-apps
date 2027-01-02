@@ -19,6 +19,7 @@ import * as format from "@shared/i18n/format";
 import * as messages from "@shared/i18n/messages.generated";
 import * as said from "@shared/i18n/said";
 import * as keymap from "@shared/keymap";
+import * as lastTurn from "@shared/lastTurn";
 import * as liveVoice from "@shared/liveVoice";
 import * as modelSlots from "@shared/modelSlots";
 import * as placement from "@shared/placement";
@@ -93,6 +94,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/i18n/messages.generated.ts": messages,
   "src/shared/i18n/said.ts": said,
   "src/shared/keymap.ts": keymap,
+  "src/shared/lastTurn.ts": lastTurn,
   "src/shared/liveVoice.ts": liveVoice,
   "src/shared/modelSlots.ts": modelSlots,
   "src/shared/placement.ts": placement,

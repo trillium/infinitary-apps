@@ -8,6 +8,9 @@ import type { FirstmateSteers, HeldSteer } from "./firstmateSteers";
 import type { FirstmateTurn } from "./firstmateTurn";
 import type { TakeBacks } from "./takeBack";
 
+const askIds = (held: HeldSteer): string[] =>
+  held.steers.flatMap((steer) => (steer.askId ? [steer.askId] : []));
+
 /** What the client's own turns borrow from the agent, which opens and closes every turn. */
 export type FirstmateOwnTurnsHost = {
   options: FirstmateAgentOptions;
@@ -118,10 +121,10 @@ export class FirstmateOwnTurns {
     const held = steers.readHeld(sha);
     if (!held) return;
     if (this.host.running()) {
-      steers.accepted.push(held.steer);
+      steers.accepted.push(...held.steers);
       return;
     }
-    const asks = held.steer.askId ? [held.steer.askId] : [];
+    const asks = askIds(held);
     this.host.asks.endTurn({ asks, failed: false });
     this.host.delivery.endTurn({ asks, held: false, unread: [] });
     this.settled(asks);
@@ -131,10 +134,10 @@ export class FirstmateOwnTurns {
    * The client is gone without reading it, or read it after the conversation
    * was let go, in a turn nobody follows: its copy on the lane is the message now.
    */
-  steerHandedBack({ sha, steer }: HeldSteer): void {
+  steerHandedBack(held: HeldSteer): void {
     const { turn } = this.host;
-    turn.pendingReads = turn.pendingReads.filter((input) => input.sha !== sha);
-    this.settled(steer.askId ? [steer.askId] : []);
+    turn.pendingReads = turn.pendingReads.filter((input) => input.sha !== held.sha);
+    this.settled(askIds(held));
   }
 
   private settled(asks: readonly string[]): void {

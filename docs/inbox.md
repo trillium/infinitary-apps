@@ -889,6 +889,35 @@ A crewmate's priority notice is a fourth (`docs/report-sort.md`, "The priority n
 A review's findings verdict is a fifth (`docs/delivery-rigor.md`): it takes back the handoff of the very version it read, still waiting for the reviewer's turn to end (`Reviews.takeBackRead`).
 A standing notice is a sixth: a newer one about the same thing replaces it unread ("The standing notices" above).
 
+## Held during a condense
+
+While the first mate's conversation condenses, a message steered into it would arrive in a conversation being rewritten, each with its own context block.
+From the condense's start to its end (the progress tool `compact_context`,
+on every backend),
+a new captain message is parked on the lane instead,
+and the lane does not drain,
+so app lines that carry a context block wait with it.
+The condense's own recovery line is not held.
+
+- A waiting message's reply line says it waits and carries `waiting`, the message's id.
+  It is a status and never the reply: a call, a connected program waiting for one and `say --wait` wait past it (`answerIn`, `src/shared/lastTurn.ts`).
+  It comes down when the session takes the message.
+  A view draws a take back beside it, however old the message is and though newer ones followed it (`docs/task-capture.md`, "Taking back a message").
+- When the condense ends and a turn is running,
+  the waiting messages are steered into it as one input,
+  in order,
+  under one context block;
+  after a successful condense that block is the recovery too,
+  so no separate recovery line follows.
+  A turn that may only deliver an earlier answer takes none of them: the recovery line goes in alone, and they wait for a turn of their own.
+  With no turn running they start the next one, together.
+- A condense that fails releases them the same way, without the recovery.
+  A turn that fails while condensing queues them behind the words they followed, due no sooner than those, so the retry reads everything in order.
+- The rows are ordinary pending captain turns, so a restart in the middle of a condense serves them on the next boot.
+
+`FoldHold` (`src/core/orchestrator/fork_foldHold.ts`) holds the rule.
+Settings, General, Hold messages during a condense turns it off (on by default), and each message is then steered in as it is sent.
+
 ## The wake envelope
 
 The primitives review's P3 (captain-approved 2026-09-26): a wake carries typed facts and the ways out, and is rendered to prose once, where it is served.

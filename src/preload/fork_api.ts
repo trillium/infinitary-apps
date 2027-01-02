@@ -163,6 +163,11 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:tool-activity:set", () =>
           invoke("inf:settings:tool-activity:set", enabled),
         ),
+      getHoldDuringCondense: () => invoke("inf:settings:hold-during-condense:get"),
+      setHoldDuringCondense: (enabled) =>
+        readableRequest("inf:settings:hold-during-condense:set", () =>
+          invoke("inf:settings:hold-during-condense:set", enabled),
+        ),
     },
     models: {
       setSimpleOnly: (key, on) =>

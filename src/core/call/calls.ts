@@ -967,7 +967,13 @@ export class Calls {
       if (!event.spoken) this.turn(call, [{ at: this.clock(call), kind: "typed" }]);
     } else if (event.type === "firstmate_reply" && event.askId && event.interrupted) {
       this.failed(call, call.bridge.replied(event.askId, WORK_FAILED_RESULT));
-    } else if (event.type === "firstmate_reply" && event.askId && !event.withdrawn) {
+    } else if (
+      event.type === "firstmate_reply" &&
+      event.askId &&
+      !event.withdrawn &&
+      !event.waiting &&
+      !event.cleared
+    ) {
       // An answered request is no longer under way, so nothing said after its
       // answer finishes it: real voices flagged a new request as finishing an
       // answered one, which would take that one back and undo what it did.

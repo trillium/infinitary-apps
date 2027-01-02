@@ -472,6 +472,7 @@ panelChangeHats
 panelChangeHatsEmptyBoxes
 panelChangeHatsLineHeight
 panelChangeHatsTypeAtCursor
+panelChangeHoldDuringCondense
 panelChangeMagazineColumns
 panelChangeModelUseWhen
 panelChangeNewOpensCards
@@ -839,6 +840,8 @@ settingsDevicesTokenUpdate
 settingsEarlyResetDescription
 settingsEarlyResetTitle
 settingsForgeCommitIdentitySummary
+settingsGeneralHoldDuringCondense
+settingsGeneralHoldDuringCondenseDescription
 settingsGeneralWebView
 settingsGeneralWebViewBeside
 settingsGeneralWebViewCode
@@ -1120,6 +1123,9 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+shellLastTurnRevertWaiting
+shellLastTurnWaiting
+shellLastTurnWaitingFold
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup

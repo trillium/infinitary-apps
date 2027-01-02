@@ -1912,6 +1912,7 @@ declare module "@infinitary/contracts" {
     | "magazine-columns"
     | "card-mini-map"
     | "card-mini-map-widens"
+    | "hold-during-condense"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"

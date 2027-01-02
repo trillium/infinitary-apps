@@ -42,6 +42,7 @@ import { hostOfAddress, kindByName } from "./forge";
 import { hostOfSignInKey } from "./forgeAccounts";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
+import { holdDuringCondenseLines } from "./fork_holdDuringCondenseActions";
 import { forkIntelligenceLines } from "./fork_intelligenceActions";
 import { forkSwitchLines } from "./fork_switchActions";
 import { handoverLines } from "./handoverActions";
@@ -253,6 +254,7 @@ const actionLines = {
   ...wordsActLines,
   ...toolActivityLines,
   ...dailyLockLines,
+  ...holdDuringCondenseLines,
   ...cardPressLines,
   "project-setup": {
     area: "projects",

@@ -656,12 +656,24 @@ export function GeneralTab() {
   // before the first click (docs/knowledge.md).
   const [purgesKnowledge, setPurgesKnowledge] = useState(false);
 
+  const holdSave = useSettingSave(() => window.infinitary.settings.getHoldDuringCondense());
+  const { refresh: refreshHold } = holdSave;
   const wordsActsHere = !remote || thisMac.wordsActs === true;
+  const holdsHere = !remote || thisMac.holdsDuringCondense === true;
   useEffect(() => {
     if (!remote) void refreshPresence();
     void refreshNotifications();
     if (wordsActsHere) void refreshWordsAct();
-  }, [remote, wordsActsHere, refreshPresence, refreshNotifications, refreshWordsAct]);
+    if (holdsHere) void refreshHold();
+  }, [
+    remote,
+    wordsActsHere,
+    holdsHere,
+    refreshPresence,
+    refreshNotifications,
+    refreshWordsAct,
+    refreshHold,
+  ]);
 
   useEffect(() => {
     let live = true;
@@ -789,6 +801,26 @@ export function GeneralTab() {
                   onChange={(enabled) =>
                     void wordsActSave.save(
                       () => window.infinitary.settings.setWordsAct(enabled),
+                      () => enabled,
+                    )
+                  }
+                />
+              }
+            />
+          )}
+          {holdsHere && (
+            <SettingRow
+              id="hold-during-condense"
+              error={holdSave.error}
+              title={m.settingsGeneralHoldDuringCondense()}
+              description={m.settingsGeneralHoldDuringCondenseDescription()}
+              control={
+                <Switch
+                  checked={holdSave.value ?? true}
+                  disabled={holdSave.value === null}
+                  onChange={(enabled) =>
+                    void holdSave.save(
+                      () => window.infinitary.settings.setHoldDuringCondense(enabled),
                       () => enabled,
                     )
                   }

@@ -1,4 +1,5 @@
 import type { StripPage } from "@shared/conversation";
+import { answerIn } from "@shared/lastTurn";
 import { type ConversationEntry, stackOf } from "./stack";
 import { conversationOnScreen } from "./stage/viewColumns";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -23,7 +24,7 @@ export function answerCard(
   stack: readonly { id: string }[],
 ): string | null | undefined {
   const round = page?.rounds.find((read) => read.kind === "message" && read.at === sentAt);
-  if (round?.kind !== "message" || round.reply === null) return undefined;
+  if (round?.kind !== "message" || !answerIn(round.reply)) return undefined;
   if (!round.cards?.length) return null;
   const onStack = new Set(stack.map((entry) => entry.id));
   return round.cards.find((card) => onStack.has(card.id))?.id;

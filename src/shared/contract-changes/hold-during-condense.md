@@ -1,0 +1,3 @@
+Adds the requests `inf:settings:hold-during-condense:get` and `inf:settings:hold-during-condense:set`, the switch for whether messages wait while the first mate condenses; a window that controls another first mate asks them of that first mate, and shows the row only when the home lists this change.
+A reply line may carry `waiting`, the id of a message that waits, which a view may take back however old it is.
+The `firstmate_reply` event may carry `cleared`, which takes a waiting line down; its `text` is the saved English of Working…, so an older view that does not know the field shows that until the answer's line replaces it, and an older view shows a waiting line as an ordinary reply with no take back.

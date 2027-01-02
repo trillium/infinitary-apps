@@ -65,6 +65,13 @@ Your message then reads **Interrupted**, with **Try again** beside it, which giv
 When your first mate has said nothing for 3 minutes, a line under the message box says so, with an **Interrupt** button.
 The iPhone, iPad and Android apps have the same button, line and **Try again**.
 
+### Messages sent while it condenses
+
+A long conversation is condensed into a summary from time to time.
+A message you send meanwhile waits, says so under it, and can be taken back with the revert button beside it.
+When the condense ends, the waiting messages reach your first mate together, in the order you sent them.
+**Hold messages during a condense**, in **Settings** under **General**, turns this off.
+
 ### Add pictures and files
 
 Drag files onto the message box, or press **Add files**.

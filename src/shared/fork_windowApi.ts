@@ -168,6 +168,8 @@ export type ForkWindowApi = {
     setWordsAct: (enabled: boolean) => Promise<boolean>;
     getToolActivity: () => Promise<boolean>;
     setToolActivity: (enabled: boolean) => Promise<boolean>;
+    getHoldDuringCondense: () => Promise<boolean>;
+    setHoldDuringCondense: (enabled: boolean) => Promise<boolean>;
   };
   models: {
     /** Keeps one offering to simple work (docs/routing.md, "Simple work only"), or lets it go. */

@@ -485,7 +485,9 @@ jobs:
           failed=(); if [ -n "$FAILED" ]; then failed=(--failed "$FAILED" --failed-run "$FAILED_RUN" --failed-passes "$RUNNER_TEMP/failed-passes"); fi
           node scripts/affected-phone.ts --request --base "$BASE_REF" --head HEAD --device "$DEVICE" "${coverage[@]}" "${since[@]}" "${failed[@]}" --kept "$RUNNER_TEMP/phone-kept/passes.json" --placement "$RUNNER_TEMP/phone-placement.json" >> "$GITHUB_OUTPUT"
         env:
-          BASE_REF: ${{ inputs.base || 'origin/main' }}
+          # A request that names its parts runs them whatever the change reaches, and each version compared here costs a
+          # writing of every generated phone file, so it compares HEAD with itself, which writes none.
+          BASE_REF: ${{ inputs.parts != '' && 'HEAD' || inputs.base || 'origin/main' }}
           LAST_PASS: ${{ steps.last-pass.outputs.commit }}
           LAST_PASS_RUN: ${{ steps.last-pass.outputs.run }}
           FAILED: ${{ steps.last-pass.outputs.failed }}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "named-phone-request-skips-comparison",
+      "reason": "Internal: a phone check request that names its parts skips comparing the branch with its base, whose result it never reads; only how the project's own checks start changes."
+    }
+  ]
+}

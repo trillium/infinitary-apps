@@ -65,6 +65,8 @@ The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATO
 
 The phone's catch-up check counts the board and card changes only up to the change that first shows every board update and card from while away, so a live update after the catch-up is not counted with it (`PhoneCatchUpTests`).
 
+A phone request that names its parts compares nothing: `phone.yml`'s `request-select` step hands the chooser `HEAD` as its base when `parts` is not empty, as its `release-select` step does, and the run's summary says the named parts run whatever the change reaches. A request that chooses its own parts reads its base as before.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -113,6 +115,8 @@ A window start counts itself beside its data folder and clears the count once it
 On Linux Playwright starts Chromium with `--disable-dev-shm-usage`, so it makes its shared memory as `.org.chromium.Chromium.*` files in TMPDIR and unlinks each right after; those journeys' Chromium took the run root itself as TMPDIR, so a process that ends between the two can leave a file there that fails the run's leftover scan after every journey passed, as one did in the unit run before FORK-2006.
 
 A fork journey that opens a browser of its own and is missing from the confirm's list fails `tests/batch-confirm-action.test.ts` on main, which the nightly main check reads, and a confirm of it would stop at a missing browser.
+
+Since v0.8.23 git holds none of the phone's generated files, so the phone chooser writes them all for each version it compares, about 175 seconds a version on the fork's Linux runner. In 71 finished requests there from Dec 31 to Jan 1, its step took 8 seconds with no version written, 341 with two and 704 with four. A request that names its parts reads nothing from that comparison (`requestPasses`, `requestDevicePlan` and `requestStopsEarly`): replayed at their own versions with `HEAD` as the base, all 29 such requests dealt the same jobs in about a second each. What is given up: their summary no longer lists what the change reaches, and an unreadable `base` no longer refuses them.
 
 ## Where it lives
 
@@ -166,6 +170,8 @@ tests/e2e/web-view.spec.ts, tests/e2e/web-view-sign-in.spec.ts, tests/e2e/daily-
 .github/actions/batch-confirm/action.yml (the `browser` step's pattern), release-notes/changes/fork_batch-confirm-browser-journeys.json
 
 scripts/fork_phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/fork_phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/fork_phone-simulator-cap-from-runner.json
+
+.github/workflows/phone.yml (`BASE_REF` in the `request-select` step), scripts/affected-phone.ts (the summary's line for named parts), tests/fork_named-phone-requests.test.ts, docs/testing/fork_named-phone-requests.md, docs/testing.md (the link to it in "The phone check on request"), release-notes/changes/fork_named-phone-request-skips-comparison.json
 
 AGENTS.md (the fork-only signing, nightly home install, app replacement and fork-word rules added by `7a16fdf1e`; trimmed to stay under the 1,200-word warning line)
 
@@ -223,9 +229,12 @@ Upstream v0.8.24 holds `a43ef1026e3`, so tests/e2e/globalSetup.ts and tests/help
 
 Upstream main a35eea5b7a still starts `phoneLanes`' number of simulators with no cap (scripts/test-phone.ts, the `simulators` default) and its phone.yml passes no `--simulators`; its phone checks run on compute Mac VMs that run nothing else, so the cap is fork-only.
 
+Upstream main a89b6b8ee6 passes the requested base for named parts too (`BASE_REF` in its phone.yml's `request-select` step), so the fix can be offered upstream.
+
 ## For the merge
 
 Keep the dealt phone limit at 360 and the wait it counts in phone.yml's comment; upstream's 34 and 46 return otherwise.
+Keep `inputs.parts != '' && 'HEAD'` first in the `request-select` step's `BASE_REF` in phone.yml through a conflict there: without it, a request that names its parts waits minutes for a comparison it never reads. Drop this piece when upstream's step skips that comparison itself.
 Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
 
 Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.

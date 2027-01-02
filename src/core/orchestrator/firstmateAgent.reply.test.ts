@@ -859,7 +859,7 @@ describe("FirstmateAgent reply line", () => {
     await tick();
     const line = plainProblem(words, { contextOverflow: true, queued: true });
     expect(line).toBe(
-      "the conversation grew too long for the model - your message is queued and goes in again by itself",
+      "your message is queued and goes in again by itself - the conversation grew too long for the model",
     );
     expect(line).not.toBe(plainProblem(words));
     expect(line).not.toMatch(/try again$/);

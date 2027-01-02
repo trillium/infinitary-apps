@@ -29,10 +29,19 @@ const PART_MARGIN_PX = 8;
  */
 const TOP_OF_PAGE_PX = 48;
 
-/** Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. */
-export function keepMagazinePlace(frame: HTMLIFrameElement | null, top: number): void {
+/**
+ * Scrolls the card body holding `frame` so the part at `top` in the frame's page is in view. `columns` is whether the
+ * page was in two columns as it read that place: a page that has its new size but not yet word of the change still
+ * names the part it kept at the change before, which the reader may have left, so that place moves nothing. The page
+ * names another once it has turned.
+ */
+export function keepMagazinePlace(
+  frame: HTMLIFrameElement | null,
+  top: number,
+  columns: boolean,
+): void {
   const scroller = frame?.closest<HTMLElement>("[data-card-body]");
-  if (!frame || !scroller) return;
+  if (!frame || !scroller || columns !== (columnsIn(scroller) === 2)) return;
   if (top <= TOP_OF_PAGE_PX && scroller.scrollTop <= leadHeight(scroller)) {
     scroller.scrollTop = 0;
   } else {

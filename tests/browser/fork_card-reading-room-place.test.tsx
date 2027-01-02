@@ -64,11 +64,15 @@ test("the frame putting a card's reading place back is not the person scrolling,
   );
   // Maximizing a card read from its top: the frame's first lines are the card's top, so the title stays in sight.
   expect(body().scrollTop).toBe(0);
-  keepMagazinePlace(frame, 12);
+  keepMagazinePlace(frame, 12, true);
   await nextFrame();
   expect(body().scrollTop).toBe(0);
   expect(body().querySelector("[data-card-title]")?.checkVisibility()).toBe(true);
-  keepMagazinePlace(frame, 1_400);
+  // A place read before the page heard of the two columns is the one kept at the change before: it moves nothing.
+  keepMagazinePlace(frame, 1_400, false);
+  await nextFrame();
+  expect(body().scrollTop).toBe(0);
+  keepMagazinePlace(frame, 1_400, true);
   await nextFrame();
   await nextFrame();
   await nextFrame();

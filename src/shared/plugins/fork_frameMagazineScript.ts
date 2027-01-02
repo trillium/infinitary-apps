@@ -30,7 +30,8 @@
  * part win. For a moment after each relayout the bridge posts
  * where that part now starts (`magazine-place`), or 0 when it is the card's first
  * words so the title and chart over them stay in sight, for the host to scroll it
- * back into view: a fraction of the height is no place once columns and cuts move text.
+ * back into view, with the layout it was read in, since the frame's new size can
+ * arrive before the width message that turns the columns: a fraction of the height is no place once columns and cuts move text.
  */
 export const FRAME_MAGAZINE_SCRIPT = `
   var magazine = { on: false, page: 0, queued: false, watching: false, part: null, pending: null, kept: null, keptTimer: 0, first: null, width: 0, until: 0 };
@@ -91,7 +92,7 @@ export const FRAME_MAGAZINE_SCRIPT = `
   function magazinePlace() {
     if (!magazine.part || Date.now() >= magazine.until) return;
     var top = magazine.part === magazine.first ? 0 : Math.max(0, magazine.part.getBoundingClientRect().top);
-    post({ type: "magazine-place", top: top });
+    post({ type: "magazine-place", top: top, columns: magazine.on });
   }
   // The part the top edge cuts into and the next part in view can swap places as the layout settles: on each relayout
   // keep whichever of the two now comes first on the page, so a cut piece left at the bottom of a column does not

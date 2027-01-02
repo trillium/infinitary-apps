@@ -139,7 +139,7 @@ export type FrameMountSpec = DocumentSpec & {
   /** The captain pressed inside the frame's annotated document. */
   onPointerDown?: () => void;
   /** Where the part being read now starts in the page, after its columns turned on or off. */
-  onMagazinePlace?: (top: number) => void;
+  onMagazinePlace?: (top: number, columns: boolean) => void;
   revision?: { offerId: string; starts: readonly number[] };
   /** Read-catalog names the plugin declared (its manifest's capabilities.reads). */
   reads: readonly string[];
@@ -911,7 +911,7 @@ export class FrameController {
         this.spec.onPointerDown?.();
         return;
       case "magazine-place":
-        this.spec.onMagazinePlace?.(message.top);
+        this.spec.onMagazinePlace?.(message.top, message.columns);
         return;
       case "revealed": {
         const pending = this.revealing;

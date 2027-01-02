@@ -819,6 +819,11 @@ or 0 for the card's first words so the title and chart over them stay in sight,
 again whenever the frame's own viewport resizes,
 since leaving two columns makes the frame taller after the first post;
 the host scrolls the card's body to it (`keepMagazinePlace`).
+Each post says whether the page was in two columns as it read the place (`columns`),
+and the host leaves out one from the layout the card has just left:
+the frame can have its new size before the width message that turns the columns,
+and would then name the part kept at the change before,
+which the reader may have scrolled past.
 `tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
 `tests/browser/fork_magazine-columns-measured.test.tsx` sets three boxes' heights from the measured reading area,

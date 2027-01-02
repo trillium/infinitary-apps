@@ -516,6 +516,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     type: z.literal("magazine-place"),
     document: z.string(),
     top: z.number().finite().nonnegative().max(1_000_000),
+    columns: z.boolean(),
   }),
   z.object({
     fm: fmMarker,

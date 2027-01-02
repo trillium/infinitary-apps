@@ -737,7 +737,7 @@ function cardFrameSpec(
     addresses: true,
     privateSites,
     onResize: takeHeight,
-    onMagazinePlace: (top) => keepMagazinePlace(frameRef.current, top),
+    onMagazinePlace: (top, columns) => keepMagazinePlace(frameRef.current, top, columns),
     ...(props.onFactsLine ? { onFactsLine: props.onFactsLine } : {}),
     // A drawing counts at the frame's own width, once the frame is back at
     // it (./drawnAtWidth).

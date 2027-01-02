@@ -525,17 +525,17 @@
       "launches": 4
     },
     "ipad": {
-      "reads": 573,
+      "reads": 616,
       "launches": 4
     }
   },
   "call-away": {
     "iphone": {
-      "reads": 150,
+      "reads": 160,
       "launches": 2
     },
     "ipad": {
-      "reads": 150,
+      "reads": 160,
       "launches": 2
     }
   },

@@ -3400,7 +3400,7 @@ and each way a call ends,
 on the iPhone and the iPad),
 `call-away` (the fork's own,
 apart from `call`,
-which ran near its time limit with these steps in it:
+so neither runs near its time limit:
 a call that ends as the app leaves with Keep a call going in the background off,
 and goes on while the app is away with it on,
 on the iPhone and the iPad),

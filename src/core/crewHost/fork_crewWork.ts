@@ -10,7 +10,7 @@ import type { PlacedSpec } from "@shared/work";
 import { isBrowserOrderChannel } from "@shared/workBrowsers";
 import type { ChannelRelay } from "../axi/channel";
 import type { CountedTime } from "../axi/fork_countedTime";
-import { AXI_MAX_TIME_ENV } from "../axi/names";
+import { AXI_ANSWER_TIME_ENV } from "../axi/names";
 import type { FilePicker } from "../browser/captainFiles";
 import { resolvePlacedClaudePolicyFixture } from "../claude/claudeAccess";
 import { claudeReportingDeps } from "../claude/claudeCostPolicy";
@@ -169,9 +169,9 @@ export async function openCrewWork(place: WorkPlace, parts: CrewWorkParts): Prom
   /** The computer whose window the captain last used the task's page in, when not this one. */
   const pickers = new Map<string, string>();
   const picker = (task: string) => {
-    const deviceId = pickers.get(task);
+    const window = pickers.get(task);
     const pick: FilePicker = (from, request) => askApp("host:pick", { deviceId: from, request });
-    return deviceId === undefined ? undefined : { deviceId, ask: pick };
+    return window === undefined ? undefined : { deviceId: window, ask: pick };
   };
   const { host: pages } = parts.browser;
   const browsers = await ComputerBrowsers.open({
@@ -369,7 +369,7 @@ function fitted(
     ...spec.shell?.env,
     ...named.env,
     // Its commands wait through a start of the app, which no limit of the launcher's may cut.
-    [AXI_MAX_TIME_ENV]: String(COMMAND_WAIT_S),
+    [AXI_ANSWER_TIME_ENV]: String(COMMAND_WAIT_S),
     // A new task's shell is not inside the program that started the app.
     ...(asked.load ? { INFINITARY_LOAD_HOLD: "" } : {}),
   };

@@ -70,6 +70,10 @@ export class HostClient {
     return this.ask((id) => ({ t: "order", id, channel, args, ...(named ? { named } : {}) }));
   }
 
+  async rests(task: string): Promise<boolean> {
+    return (await this.ask((id) => ({ t: "rests", id, task }))) === true;
+  }
+
   async letGo(task: string, through: number): Promise<boolean> {
     return (await this.ask((id) => ({ t: "let-go", id, task, through }))) === true;
   }

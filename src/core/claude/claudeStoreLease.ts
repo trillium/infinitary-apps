@@ -115,8 +115,6 @@ export type ClientLease = { stop: AbortSignal; release: () => void };
 export function tryClientLease(configDir: string): ClientLease | undefined {
   const state = stateFor(configDir);
   if (state.writer) return undefined;
-  const elsewhere = shared?.tryRead(configDir);
-  if (shared && !elsewhere) return undefined;
   state.readers += 1;
   let exit: () => void = () => {};
   const read: ListRead = {
@@ -132,10 +130,30 @@ export function tryClientLease(configDir: string): ClientLease | undefined {
     release: () => {
       if (released) return;
       released = true;
-      elsewhere?.();
       state.readers = Math.max(0, state.readers - 1);
       state.listReads.delete(read);
       exit();
+    },
+  };
+}
+
+/** Fork: `tryClientLease`, refused as well while another process rewrites the store. */
+export async function clientLeaseAcross(configDir: string): Promise<ClientLease | undefined> {
+  const lease = tryClientLease(configDir);
+  if (!lease || !shared) return lease;
+  const elsewhere = await shared.tryRead(configDir).catch((error: unknown) => {
+    lease.release();
+    throw error;
+  });
+  if (!elsewhere) {
+    lease.release();
+    return undefined;
+  }
+  return {
+    stop: lease.stop,
+    release: () => {
+      elsewhere();
+      lease.release();
     },
   };
 }
@@ -166,13 +184,17 @@ export async function tryExclusiveStoreTask<T>(
   const state = stateFor(configDir);
   if (state.readers > 0) return { ran: false, refusal: "session_active" };
   if (state.writer) return { ran: false, refusal: "store_busy" };
-  const elsewhere = shared?.tryTask(configDir);
-  if (elsewhere && "refusal" in elsewhere) return { ran: false, refusal: elsewhere.refusal };
   state.writer = true;
+  let elsewhere: (() => Promise<void>) | undefined;
   try {
+    if (shared) {
+      const claimed = await shared.tryTask(configDir);
+      if ("refusal" in claimed) return { ran: false, refusal: claimed.refusal };
+      elsewhere = claimed.done;
+    }
     return { ran: true, value: await task() };
   } finally {
-    elsewhere?.done();
+    if (elsewhere) await elsewhere();
     releaseWriter(state);
   }
 }
@@ -193,7 +215,7 @@ export async function runExclusiveStoreTask<T>(
     await new Promise<void>((resolve) => state.waiting.push(resolve));
   }
   state.writer = true;
-  let elsewhere: (() => void) | undefined;
+  let elsewhere: (() => Promise<void>) | undefined;
   try {
     if (shared) elsewhere = await shared.task(configDir);
     // With no list read to end, the task starts in the tick that claims the
@@ -202,7 +224,7 @@ export async function runExclusiveStoreTask<T>(
     if (state.listReads.size > 0) await endListReads(state);
     return await task();
   } finally {
-    elsewhere?.();
+    if (elsewhere) await elsewhere();
     releaseWriter(state);
   }
 }

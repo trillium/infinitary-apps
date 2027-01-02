@@ -101,7 +101,13 @@ export function scriptedHost(
   script: CrewScript | undefined,
   hosts: () => CrewHosts,
   dir: string,
-): { crew: PlacedHost; tasks: HeldTasks; open(): Promise<ModelSession> } {
+): {
+  crew: PlacedHost;
+  tasks: HeldTasks;
+  open(): Promise<ModelSession>;
+  /** As the crew puts a conversation at rest down; true for a task that is not the script's. */
+  putDown(task: string): Promise<boolean>;
+} {
   const made = scriptedCrew(script, () => hosts().run);
   let live: Promise<ModelSession> | undefined;
   let resume: SessionResume | undefined;
@@ -126,12 +132,20 @@ export function scriptedHost(
   return {
     tasks: made.tasks,
     open,
+    putDown: async (task) => {
+      const session = task === script?.task ? await live?.catch(() => undefined) : undefined;
+      if (session?.isStreaming()) return false;
+      session?.dispose();
+      await session?.closed();
+      return true;
+    },
     crew: {
       adopt: async () => {
         await open();
       },
       caughtUp: () => {
         if (!script) return;
+        // i18n-exempt: what a developer's script writes down of itself
         const waiting = live ? "sent to a turn the app follows" : "sent into the dark";
         void write(script, { run: hosts().run, waiting });
       },

@@ -95,9 +95,17 @@ export class HomeCrew implements HostedCrew {
           return;
         }
         crew.heardPrograms(id, []);
-        if (pid !== null) forgetStoreMarks(paths.userData, pid);
+        if (pid !== null)
+          void forgetStoreMarks(paths.userData, pid).catch((error: unknown) =>
+            // i18n-exempt: a line of the log, which developers read
+            log(`could not forget what a gone crew host marked: ${messageOf(error)}`),
+          );
       },
       taken: () => crew.browsers.changed(),
+      putDown: (task) => {
+        const supervisor = task === options.script?.task ? undefined : borrowed().supervisor;
+        return supervisor ? supervisor.sessions.releaseConversation(task) : crew.letGo(task);
+      },
       tasks: {
         get: (task) => crew.scripted.tasks.get(task) ?? borrowed().tasks?.get(task),
         resumeObservations: (...told) => borrowed().tasks?.resumeObservations(...told),
@@ -216,12 +224,10 @@ export class HomeCrew implements HostedCrew {
   async letGo(task: string): Promise<boolean> {
     // What its client said as the app let go of it may still be on its way here.
     const until = performance.now() + LET_GO_MS;
-    for (let host = this.sessions.holderName(task); host; host = this.sessions.holderName(task)) {
-      if (await this.hosts.letGo(task, host)) break;
+    while (!((await this.scripted.putDown(task)) && (await this.sessions.leave(task)))) {
       if (performance.now() > until) return false;
       await delay(LET_GO_LOOK_MS);
     }
-    if (borrowed().tasks?.get(task)?.deviceId == null) await this.sessions.forgetSaid(task);
     return true;
   }
 
@@ -289,6 +295,7 @@ export class HomeCrew implements HostedCrew {
         const answer = async () => {
           await side.live();
           const { channel: commands } = borrowed();
+          // i18n-exempt: words between the app and its crew host, which no person reads
           if (!commands) throw new NotHeldHere("The app has no task channel.");
           return commands.relayed(asked.task, asked, asked.message);
         };

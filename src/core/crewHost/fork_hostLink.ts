@@ -51,6 +51,8 @@ export type HostLinkOptions = {
   folder: HostFolder;
   /** Does one order; what it throws is said back in its own words. */
   order(channel: string, args: unknown, named: NamedToHost | undefined): Promise<unknown>;
+  /** Whether nothing of the task runs here. */
+  rests(task: string): Promise<boolean>;
   letGo(task: string, through: number): Promise<boolean>;
   stopSafely(task: string): Promise<void>;
   /** An app was welcomed: what it has not kept goes to it now. */
@@ -230,6 +232,9 @@ export class HostLink {
         return;
       case "let-go":
         this.reply(socket, frame.id, this.options.letGo(frame.task, frame.through));
+        return;
+      case "rests":
+        this.reply(socket, frame.id, this.options.rests(frame.task));
         return;
       case "stop-safely":
         this.reply(socket, frame.id, this.options.stopSafely(frame.task));

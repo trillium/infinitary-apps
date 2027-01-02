@@ -27,6 +27,7 @@ Each host is a launchd job of its own, labelled `<the run's label>.crew-host.<id
 The app starts a host when a conversation opens and no host of its own build lives (`CrewHosts`, `src/core/crewHost/fork_crewHosts.ts`).
 It never stops one.
 A host of an older build keeps each turn it runs and gives each conversation up as it comes to rest; its next turn opens in the newest build's host.
+The app asks it whether the conversation rests, the crew then puts down its own session of it (`CrewSessions.releaseConversation`), and only after that the host is asked to let go, so no words reach a conversation its host gave up.
 A host that has held nothing for a minute ends, and the app then removes its job and its folder.
 
 ## Who opens in a host
@@ -39,15 +40,21 @@ These stay in the app's process:
 - A task whose commands run in a container, since its container's driver is the app's.
 - Any task while no host can be started, which the log says.
 
-The rest of the app asks `src/core/crewHost/fork_hostedCrew.ts` instead of the record: `heldBeside(task)` where it means "held outside this process", and `awaitsHost(task)` where a message must wait for a host that is not greeted yet.
+The rest of the app asks `src/core/crewHost/fork_hostedCrew.ts` instead of the record:
+`heldBeside(task)` where it means "held outside this process",
+and `awaitsHost(task)` where a message must wait for a host that is not greeted yet.
 With no hosts both answer false, so nothing else of the app changes.
 
 What a host holds is known before the core starts (`withCrewHosts`, `src/main/fork_crewHosts.ts`), from the `holder` file in each task's folder.
 So a start ends no turn that still runs in a host, returns none of its messages, and writes no `turn-resumed` row; a quit cuts none.
 A host that ended or that this computer's restart took is not held: its turn is this start's to recover, as any turn of the app's own.
 
-A reopen of a held task first asks its host for the conversation it holds (`reattach`, `src/shared/contract-changes/reattach-only-open.md`), and routes a model and an account only once the host says it holds none.
-One the crew let go of for a rule - its account may no longer run its model or serve its project, or the crew's approval changed (`releaseLeftOut`) - is not asked for: the next open is a new one under the rules as they are now.
+A reopen of a held task first asks its host for the conversation it holds (`reattach`,
+`src/shared/contract-changes/reattach-only-open.md`),
+and routes a model and an account only once the host says it holds none.
+One the crew let go of for a rule - its account may no longer run its model or serve its project,
+or the crew's approval changed (`releaseLeftOut`) - is not asked for:
+the next open is a new one under the rules as they are now.
 What its client says as it goes is taken without opening it again (`HeldSessions.takeUnheard`).
 
 ## What a host has of its own, and what it asks the app
@@ -73,7 +80,9 @@ Beside those callbacks a host asks the app for what no other computer does (`Own
 - `host:choose-files`, `host:pick` and `host:open-app`: the app's own window for a task's page, its file picker here or on the computer the captain's window is on, and an app link opened outside.
 - `host:note`: what the Claude client said of its account (its allowance, a refusal, a missing sign-in), a file about to be edited, a branch created, and the host's programs.
 
-Each open also names the switch "Update without stopping the crew" as the app reads it then, so a conversation whose prompt moved with an update goes on in a host as it does in the app (`docs/claude-client.md`, "A conversation kept across an update").
+Each open also names the switch "Update without stopping the crew" as the app reads it then,
+so a conversation whose prompt moved with an update goes on in a host as it does in the app (`docs/claude-client.md`,
+"A conversation kept across an update").
 
 An ask is answered once, also across a start of the app (`AnsweredOnce`, `src/core/crewHost/fork_answeredOnce.ts`).
 One the app was doing as it stopped and that would do twice what it is asked twice, such as placing a panel, fails with where to look.
@@ -83,8 +92,17 @@ So the memory and disk watches, the privacy watches and the load line read a hos
 
 ## The task's browser
 
-The app reads and drives a held crewmate's browser with the code that does it for another computer's (`PlacedBrowsers`, `docs/task-browser.md`, "On another computer"): each fact, picture and press crosses the link.
-`besideHosts` (`src/core/crewHost/fork_hostBrowsers.ts`) adds every host to it as one more computer that no list shows, and keeps this computer's words: no name on the page, no "out of reach", the captain's window counted as there, and a page from the project opened in the same browser.
+The app reads and drives a held crewmate's browser with the code that does it for another computer's (`PlacedBrowsers`,
+`docs/task-browser.md`,
+"On another computer"):
+each fact,
+picture and press crosses the link.
+`besideHosts` (`src/core/crewHost/fork_hostBrowsers.ts`) adds every host to it as one more computer that no list shows,
+and keeps this computer's words:
+no name on the page,
+no "out of reach",
+the captain's window counted as there,
+and a page from the project opened in the same browser.
 
 - A press while a host is being greeted waits for it, up to 5 s.
 - The facts are read whole again when a host is greeted or goes, and when a conversation opens in one.
@@ -101,9 +119,12 @@ A shell's own limit, which the crewmate chose, still counts.
 ## The Claude store
 
 A refresh token is single use, and both the app and its hosts start clients on one account's folder.
-The guard that keeps a renewal and a live client apart (`src/core/claude/claudeStoreLease.ts`) therefore also reads marks in files while there are hosts (`SharedStores`, `src/core/claude/fork_sharedStores.ts`): `claude-store-leases/<store>/` holds one file per live session or list read and one for the task that rewrites the store, each naming its process.
+The guard that keeps a renewal and a live client apart (`src/core/claude/claudeStoreLease.ts`) therefore also reads marks in files while there are hosts (`SharedStores`,
+`src/core/claude/fork_sharedStores.ts`):
+`claude-store-leases/<store>/` holds one file per live session or list read and one for the task that rewrites the store,
+each naming its process.
 Each side writes its own mark before it reads the other's, so of two that start together at least one sees the other: a client waits, a background renewal gives way.
-A mark whose process is gone holds nothing up.
+A mark whose process is gone holds nothing up, and one on its way off the disk holds the other side up a moment longer.
 No token passes between the two; each reads the account's folder itself.
 
 ## The link
@@ -142,7 +163,8 @@ A host opens a task only when no `holder` is there or the process it names is go
 A turn that was running when its host crashed ends once, as cut, when a host next takes the task, and its crewmate is told each background job that ended with it.
 
 A host lets a conversation go once the app says it took every event, those after its last turn included.
-The app has a host let a conversation go (`HostedCrew.letGo`) where something else is about to write its files: words from outside being replaced, a move to another computer, and a task that is over.
+The app has a host let a conversation go (`HostedCrew.letGo`) only while it has no session of it, and an open that comes meanwhile waits for the host's answer (`HeldSessions.leave`).
+It does so for a host of an older build, and where something else is about to write the conversation's files: words from outside being replaced, a move to another computer, and a task that is over.
 Once it has, `host/` and `placed/` go too, since they hold the same words, and the next conversation begins the next stay.
 
 ## Writes and a power cut
@@ -181,6 +203,10 @@ A development run on a Mac reads two settings; an installed app reads neither:
 - `src/core/claude/fork_sharedStores.integration.test.ts`: two real processes on one Claude store.
 - `src/core/axi/fork_countedTime.test.ts`: limits that stand still.
 - `src/core/usageReport/fork_heldSessionTelemetry.test.ts`: the crew hears first that a held conversation is in a turn.
-- `tests/e2e/fork_crew-host-claude.spec.ts`, only on a Mac: two Claude crewmates, one waiting for its model and one inside a command as the app quits, whose next asks wait past the gate's limit for the app to return.
+- `tests/e2e/fork_crew-host-claude.spec.ts`,
+  only on a Mac:
+  two Claude crewmates,
+  one waiting for its model and one inside a command as the app quits,
+  whose next asks wait past the gate's limit for the app to return.
 - The existing crew journeys run with every launch's crew in hosts under `INFINITARY_E2E_CREW_HOST=1` (`tests/e2e/fork_crewHosts.ts`), on a Mac.
   One about what a quit takes from a crewmate, such as its browser, ends the hosts between its launches (`endCrewHosts`).

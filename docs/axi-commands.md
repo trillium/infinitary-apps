@@ -45,7 +45,6 @@ Windows' own `curl.exe`,
 because the curl on Git Bash's path turns arguments into the ANSI code page;
 read with `-q` so no `~/.curlrc` adds options,
 and with no proxy).
-It waits 120 seconds for the answer, or as many as `INFINITARY_AXI_MAX_TIME` says, which only a crew host's shell carries (`docs/helper/fork_crew-host.md`).
 A bare `-v` answers at once from `INFINITARY_AXI_VERSION`, without the app.
 Anything else goes to the app as one request, each argument its own form field in order, with the command's name, the path it ran from, the shell's working folder (in Windows form, `C:/...`, under Git Bash), the shell's limit, when the shell started and the shell's id; the app's answer is the command's exit code on its first line and what it prints after it.
 A shell with no channel, or a channel that does not answer, prints an error with code `NO_CHANNEL` and exits 1; a load wrapper's claim, which may ask again, has codes of its own ("The load command").
@@ -86,7 +85,6 @@ and sends back what the command printed and its exit code.
 The table reaches the task's tool only through one call per operation, which the app answers against the tool it granted that task: for the browser, `CrewmateBrowser`'s `navigate`, `inspect`, `act`, `capture`, `close` and `pages`, and never a picture's bytes.
 The Node fork stops accepting replies as soon as it is told to stop, and a failed IPC write stops the child through the same exit path instead of raising an uncaught error in the parent.
 A command that has not answered in a minute is given up, and a claim, receipt or peak the host answers itself gets the same minute.
-In a crew host that minute stands still while no app is there (`docs/helper/fork_crew-host.md`, "Limits that stand still").
 An interrupted native load claim returns `CLAIM_UNAVAILABLE` with the existing reading cadence, letting its waiting wrapper keep the same process group and ask again; other commands still fail without retry permission.
 A claim the host is holding ends that way at once when its task's key is revoked or the app quits.
 Its output goes to the app alone, never to the app's log.

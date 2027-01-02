@@ -1062,6 +1062,7 @@ export class AxiChannel {
     message: AxiCallMessage,
   ): Promise<OpAnswer> {
     const grant = this.grants.get(taskId);
+    // i18n-exempt: fork: a command's own answer, which the crewmate reads
     if (!grant) return { text: "This task's commands are closed.", refused: "refused" };
     const answer = await (command.tool === LOAD_COMMAND
       ? this.load(grant, message, command.cwd)

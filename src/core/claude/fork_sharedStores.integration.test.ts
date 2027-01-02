@@ -7,10 +7,10 @@ import { bundleNodeProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   acquireSessionLease,
+  clientLeaseAcross,
   resetStoreLeasesForTest,
   runExclusiveStoreTask,
   shareStores,
-  tryClientLease,
   tryExclusiveStoreTask,
 } from "./claudeStoreLease";
 import { SharedStores } from "./fork_sharedStores";
@@ -71,7 +71,8 @@ test("a renewal here gives way to a client the other process runs, and runs once
   expect(renewed).toBe(0);
 
   await other.ask({ letGo: true });
-  expect(await renew()).toEqual({ ran: true, value: 1 });
+  // Its mark leaves the disk a moment after its client let go.
+  await expect.poll(renew).toEqual({ ran: true, value: 1 });
 });
 
 test("a client here waits until the other process's renewal is over, and a second renewal is refused", async () => {
@@ -79,14 +80,14 @@ test("a client here waits until the other process's renewal is over, and a secon
   expect(await other.ask({ take: "renewal", store })).toEqual({ has: "renewal" });
   const client = acquireSessionLease(store);
   expect(await waits(client)).toBe(true);
-  expect(tryClientLease(store)).toBeUndefined();
+  expect(await clientLeaseAcross(store)).toBeUndefined();
 
   await other.ask({ letGo: true });
   const release = await client;
   // The other process reads this one's client as this one read its renewal.
   expect(await other.ask({ take: "renewal", store })).toEqual({ refused: "session_active" });
   release();
-  expect(await other.ask({ take: "renewal", store })).toEqual({ has: "renewal" });
+  await expect.poll(() => other.ask({ take: "renewal", store })).toEqual({ has: "renewal" });
   expect(await tryExclusiveStoreTask(store, async () => {})).toEqual({
     ran: false,
     refusal: "store_busy",

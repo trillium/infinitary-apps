@@ -33,8 +33,8 @@ import { NotPlainCommand, type PlainCommand, shellCommands } from "./commandLine
 import {
   APP_COMMAND_TOOL_NAME,
   AXI_ADDRESS_ENV,
+  AXI_ANSWER_TIME_ENV,
   AXI_KEY_ENV,
-  AXI_MAX_TIME_ENV,
   ownTaskCommand,
   TASK_COMMAND_NAME,
   taskCommandShown,
@@ -77,7 +77,7 @@ const SANDBOXED =
 export const CREW_COMMAND_LINE = `${SANDBOXED}, which cannot reach Infinitary: run each line of the app's commands your instructions list through ${CREW_COMMAND_TOOL}, never your shell; it takes the same lines.`;
 
 /** The launcher's own bound on one request (`--max-time`), longer for a shell of a crew host. */
-const requestMs = (env: TaskShell["env"]) => Number(env[AXI_MAX_TIME_ENV] ?? 120) * 1000;
+const requestMs = (env: TaskShell["env"]) => Number(env[AXI_ANSWER_TIME_ENV] ?? 120) * 1000;
 
 /** The typed tool behind `infinitary-task-axi program`, a start or a change to a program. */
 const START_PROGRAM: BridgedAppToolName = "start_program";

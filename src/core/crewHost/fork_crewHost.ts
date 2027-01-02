@@ -131,6 +131,7 @@ export class CrewHost {
         if (!made.crew) throw new Error("This crew host is still starting.");
         return made.crew.order(channel, args, named);
       },
+      rests: async (task) => made.crew?.working(task) === false,
       letGo: async (task, through) => (await made.crew?.letGo(task, through)) ?? false,
       stopSafely: (task) => host.stopSafely(task),
       reached: () => {

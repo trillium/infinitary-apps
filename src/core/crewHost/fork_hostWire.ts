@@ -48,6 +48,8 @@ const toHostSchema = z.discriminatedUnion("t", [
   }),
   /** Stops a turn where nothing is lost (`ModelSession.stopSafely`), as the app's own sessions are. */
   said.extend({ t: z.literal("stop-safely"), task: z.string() }),
+  /** Whether a task's conversation rests: no turn, no work of its client's and no job of its shell runs. */
+  said.extend({ t: z.literal("rests"), task: z.string() }),
   /** Lets a task at rest go, so another host opens its next turn; `through` is the newest event the app took. */
   said.extend({
     t: z.literal("let-go"),

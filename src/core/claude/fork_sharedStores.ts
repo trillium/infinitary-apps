@@ -1,13 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import {
-  linkSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { link, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { holderAlive } from "../helper/lock";
@@ -23,7 +15,9 @@ import type { StoreLeaseRefusal } from "./claudeStoreLease";
  *
  * Each side writes its own mark before it reads the other's. Of two that start
  * together at least one then sees the other: a client waits, a background task
- * gives way. A mark whose process is gone is removed by whoever reads it.
+ * gives way. A mark whose process is gone is removed by whoever reads it, and
+ * one still on its way off the disk holds another process up a moment longer,
+ * never less.
  */
 
 const TASK = "task";
@@ -36,29 +30,29 @@ const markOf = (kind: Kind): string => `${kind}-${process.pid}-${randomUUID()}`;
 const pidOf = (name: string): number => Number(name.split("-")[1]);
 
 /** The process a task's mark names, or none where no whole mark is. */
-function taskPid(file: string): number | undefined {
+async function taskPid(file: string): Promise<number | undefined> {
   try {
-    return Number(readFileSync(file, "utf8").trim()) || undefined;
+    return Number((await readFile(file, "utf8")).trim()) || undefined;
   } catch {
     return undefined;
   }
 }
 
 /** Removes a gone process's task mark, and puts back one that took its place since it was read. */
-function removeTask(file: string, gone: number): void {
+async function removeTask(file: string, gone: number): Promise<void> {
   const aside = `${file}.${process.pid}-${randomUUID()}`;
   try {
-    renameSync(file, aside);
-    if (taskPid(aside) !== gone) linkSync(aside, file);
+    await rename(file, aside);
+    if ((await taskPid(aside)) !== gone) await link(aside, file);
   } catch {
     // Another process removed it first.
   } finally {
-    rmSync(aside, { force: true });
+    await rm(aside, { force: true });
   }
 }
 
 export class SharedStores {
-  /** The stores this process's own tasks hold now. */
+  /** The marks this process's own tasks hold, or are about to. */
   private readonly mine = new Set<string>();
 
   constructor(
@@ -69,9 +63,9 @@ export class SharedStores {
 
   /** Counts one live session of this process, once no other process rewrites the store. */
   async session(configDir: string): Promise<() => void> {
-    const release = this.mark(configDir, "session");
+    const release = await this.mark(configDir, "session");
     try {
-      while (this.taskElsewhere(configDir)) await delay(LOOK_MS);
+      while (await this.taskElsewhere(configDir)) await delay(LOOK_MS);
     } catch (error) {
       release();
       throw error;
@@ -80,89 +74,92 @@ export class SharedStores {
   }
 
   /** Counts one model list read, or refuses while another process rewrites the store. */
-  tryRead(configDir: string): (() => void) | undefined {
-    const release = this.mark(configDir, "read");
-    if (!this.taskElsewhere(configDir)) return release;
+  async tryRead(configDir: string): Promise<(() => void) | undefined> {
+    const release = await this.mark(configDir, "read");
+    if (!(await this.taskElsewhere(configDir))) return release;
     release();
     return undefined;
   }
 
   /** Claims the store for a task that gives way to every live client and every other task. */
-  tryTask(configDir: string): { done: () => void } | { refusal: StoreLeaseRefusal } {
-    const done = this.claim(configDir);
+  async tryTask(
+    configDir: string,
+  ): Promise<{ done: () => Promise<void> } | { refusal: StoreLeaseRefusal }> {
+    const done = await this.claim(configDir);
     if (!done) return { refusal: "store_busy" };
-    if (this.clientsElsewhere(configDir).length === 0) return { done };
-    done();
+    if ((await this.clientsElsewhere(configDir)).length === 0) return { done };
+    await done();
     return { refusal: "session_active" };
   }
 
   /** Claims the store for a sign-in or sign-out, which waits for other tasks and list reads alone. */
-  async task(configDir: string): Promise<() => void> {
-    let done = this.claim(configDir);
+  async task(configDir: string): Promise<() => Promise<void>> {
+    let done = await this.claim(configDir);
     while (!done) {
       await delay(LOOK_MS);
-      done = this.claim(configDir);
+      done = await this.claim(configDir);
     }
-    while (this.clientsElsewhere(configDir).some((name) => name.startsWith("read-")))
+    while ((await this.clientsElsewhere(configDir)).some((name) => name.startsWith("read-")))
       await delay(LOOK_MS);
     return done;
   }
 
-  private dirOf(configDir: string): string {
+  private async dirOf(configDir: string): Promise<string> {
     const dir = join(this.root, createHash("sha256").update(configDir).digest("hex").slice(0, 16));
-    mkdirSync(dir, { recursive: true, mode: 0o700 });
+    await mkdir(dir, { recursive: true, mode: 0o700 });
     return dir;
   }
 
-  private mark(configDir: string, kind: Kind): () => void {
-    const file = join(this.dirOf(configDir), markOf(kind));
-    writeFileSync(file, "", { mode: 0o600 });
-    return () => rmSync(file, { force: true });
+  private async mark(configDir: string, kind: Kind): Promise<() => void> {
+    const file = join(await this.dirOf(configDir), markOf(kind));
+    await writeFile(file, "", { mode: 0o600 });
+    // One that could not be removed goes with this process, as any it leaves does.
+    return () => void rm(file, { force: true }).catch(() => undefined);
   }
 
   /** The one task's mark, taken whole or not at all. */
-  private claim(configDir: string): (() => void) | undefined {
-    const dir = this.dirOf(configDir);
+  private async claim(configDir: string): Promise<(() => Promise<void>) | undefined> {
+    const dir = await this.dirOf(configDir);
     const file = join(dir, TASK);
-    if (this.taskElsewhere(configDir)) return undefined;
+    if (await this.taskElsewhere(configDir)) return undefined;
     const next = join(dir, `.${process.pid}-${randomUUID()}`);
-    writeFileSync(next, `${process.pid}\n`, { mode: 0o600 });
+    await writeFile(next, `${process.pid}\n`, { mode: 0o600 });
+    // Before the mark is there: a client here that reads it first would take it for a gone process's.
+    this.mine.add(file);
     try {
-      linkSync(next, file);
+      await link(next, file);
     } catch (error) {
+      this.mine.delete(file);
       if ((error as NodeJS.ErrnoException).code === "EEXIST") return undefined;
       throw error;
     } finally {
-      rmSync(next, { force: true });
+      await rm(next, { force: true });
     }
-    this.mine.add(file);
-    return () => {
+    return async () => {
+      await rm(file, { force: true });
       this.mine.delete(file);
-      rmSync(file, { force: true });
     };
   }
 
   /** Whether another process rewrites the store now; this process's own task is its lease's to tell. */
-  private taskElsewhere(configDir: string): boolean {
-    const file = join(this.dirOf(configDir), TASK);
-    const pid = taskPid(file);
-    if (pid === undefined || this.mine.has(file)) return false;
-    // One with this process's number that it does not hold is an earlier process's.
+  private async taskElsewhere(configDir: string): Promise<boolean> {
+    const file = join(await this.dirOf(configDir), TASK);
+    const pid = await taskPid(file);
+    if (pid === undefined) return false;
     if (pid !== process.pid && holderAlive(file, pid)) return true;
-    removeTask(file, pid);
+    // One with this process's number that it does not hold is an earlier process's.
+    if (pid !== process.pid || !this.mine.has(file)) await removeTask(file, pid);
     return false;
   }
 
-  private clientsElsewhere(configDir: string): string[] {
-    const dir = this.dirOf(configDir);
-    return readdirSync(dir).filter((name) => {
-      if (!/^(session|read)-/.test(name)) return false;
-      const pid = pidOf(name);
-      if (pid === process.pid) return false;
-      if (holderAlive(join(dir, name), pid)) return true;
-      rmSync(join(dir, name), { force: true });
-      return false;
-    });
+  private async clientsElsewhere(configDir: string): Promise<string[]> {
+    const dir = await this.dirOf(configDir);
+    const others = (await readdir(dir)).filter(
+      (name) => /^(session|read)-/.test(name) && pidOf(name) !== process.pid,
+    );
+    const live = others.filter((name) => holderAlive(join(dir, name), pidOf(name)));
+    for (const name of others) if (!live.includes(name)) await rm(join(dir, name), { force: true });
+    return live;
   }
 }
 
@@ -170,16 +167,11 @@ export class SharedStores {
 export const sharedStoresDir = (dataDir: string): string => join(dataDir, "claude-store-leases");
 
 /** Drops what a process that is gone still marks, before its number is another program's. */
-export function forgetStoreMarks(dataDir: string, pid: number): void {
+export async function forgetStoreMarks(dataDir: string, pid: number): Promise<void> {
   if (pid === process.pid) return;
   const root = sharedStoresDir(dataDir);
-  let stores: string[] = [];
-  try {
-    stores = readdirSync(root);
-  } catch {
-    // No store was ever shared in this data folder.
-  }
-  for (const store of stores)
-    for (const name of readdirSync(join(root, store)))
-      if (pidOf(name) === pid) rmSync(join(root, store, name), { force: true });
+  // No folder: no store was ever shared in this data folder.
+  for (const store of await readdir(root).catch((): string[] => []))
+    for (const name of await readdir(join(root, store)))
+      if (pidOf(name) === pid) await rm(join(root, store, name), { force: true });
 }

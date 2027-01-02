@@ -23,6 +23,7 @@ export function timeoutIn(time: CountedTime, ms: number): AbortSignal {
   if (time === everyMoment) return AbortSignal.timeout(ms);
   const controller = new AbortController();
   time.after(ms, () =>
+    // i18n-exempt: an abort's reason, as `AbortSignal.timeout` words it
     controller.abort(new DOMException("The operation timed out.", "TimeoutError")),
   );
   return controller.signal;

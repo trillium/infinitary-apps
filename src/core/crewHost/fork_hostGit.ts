@@ -69,14 +69,17 @@ export async function openHostGit(options: {
       }).catch(() => undefined),
   });
   route.attach({
+    // i18n-exempt: a key of the answers kept in memory, which no person reads
     ownedBranches: (of) => asked<string[]>(`branches ${of}`, { read: "branches", of }),
     workingBranches: (host, repository) =>
+      // i18n-exempt: a key of the answers kept in memory, which no person reads
       asked<string[]>(`working ${host} ${repository}`, { read: "working", host, repository }),
     accountFor: async (owner, host, repository) => {
       const of = "taskId" in owner ? owner.taskId : owner.kind;
       // Its kind and task alone: the rest of an owner is this endpoint's own.
       const said = "taskId" in owner ? { kind: "task" as const, taskId: owner.taskId } : owner;
       const account = await asked<{ account?: string } | null>(
+        // i18n-exempt: a key of the answers kept in memory, which no person reads
         `account ${of} ${host} ${repository}`,
         {
           read: "account",

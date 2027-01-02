@@ -32,7 +32,7 @@ src/core/crewHost/ (the host, its folder, link, job and task holder, and the app
 - src/core/helper/outboxWriter.ts: `plain`, which a host passes so the outbox waits for no drive sync.
 - src/core/storage/awayFile.ts: `plainIn` around the handle it opens, which does the same for the app's ledger of a hosted task.
 - src/core/axi/channel.ts: bounds in counted time, and `relay` and `relayed`, which answer a hosted shell's load, feedback and share commands on the app's channel. names.ts, crewCommandTool.ts and every launcher in resources/axi-bin read `INFINITARY_AXI_MAX_TIME`.
-- src/core/claude/claudeStoreLease.ts: `shareStores`, which adds the other processes' marks to each of its five answers.
+- src/core/claude/claudeStoreLease.ts: `shareStores`, which adds the other processes' marks to each of its answers, and `clientLeaseAcross`, which models/clientLists.ts asks in place of `tryClientLease`.
 - src/core/forge/gitEndpoint/gitEndpoint.ts and openGitRoute.ts: `onCreated`, which tells of a branch a push created.
 - src/core/services.ts, placed/homePlacedCrew.ts, session/homeSessionFactories.ts and homeProjectGit.ts: `lend` around what the hosts are answered with, and the factories `HomeCrew` stands in front of.
 - src/core/session/session.ts and usageReport/orgTelemetry.ts: `onceHeard`, by which the organization's telemetry listens to a held session only after the crew heard that its turn runs.

@@ -48,7 +48,7 @@ import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
 import { findInstalledBrowser, hideAppArguments, ownBrowserArguments } from "./chrome/findChrome";
 import { endingWithFrame } from "./endingWithFrame";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
-import { keptProfile, keptProfileHere, keptProfilesDir } from "./fork_keptProfile";
+import { keptProfile, keptProfilesDir, mayOpenKept } from "./fork_keptProfile";
 import { inputThroughFrames } from "./offscreenInput";
 import { OpeningWindows } from "./openingWindows";
 import { systemClipboard } from "./pageClipboard";
@@ -582,7 +582,7 @@ function withHeaders(
 }
 
 async function openTaskPage(input: HostBrowserOpen): Promise<HostBrowserPage> {
-  if (input.kept && keptProfileHere()) return openKeptPage(input);
+  if (input.kept && mayOpenKept()) return openKeptPage(input);
   const { width, height } = input.viewport;
   const partition = `${PARTITION_PREFIX}${randomUUID()}`;
   const ses = electronSession.fromPartition(partition);
@@ -1169,7 +1169,7 @@ export function createTaskBrowserHost(
           // Chrome of its own, in a fresh profile the organization's policy
           // reaches whole (docs/task-browser.md, "Installed browser engines").
           open:
-            input.kept && keptProfileHere()
+            input.kept && mayOpenKept()
               ? kept.open
               : input.installedOnly
                 ? async (input) => {

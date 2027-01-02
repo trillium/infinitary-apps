@@ -48,6 +48,11 @@ export type CrewHostsOptions = Omit<HeldSessionsOptions, "hosts"> & {
   followed?(id: string, gone: boolean, pid: number | null): void;
   /** What a host that is gone held is in another one now, or in none. */
   taken?(): void;
+  /**
+   * The crew puts a conversation at rest down and has its host let it go
+   * (`HomeCrew.letGo`); false while words of it are on their way.
+   */
+  putDown(task: string): Promise<boolean>;
   startMs?: number;
 };
 
@@ -92,14 +97,6 @@ export class CrewHosts {
     const heard = seen.flatMap(({ note }) => (note ? [note.run] : []));
     const run = await takeRunNumber(options.dataDir, heard);
     return new CrewHosts(options, run, seen, await recalled(options.paths.crewmatesDir, seen));
-  }
-
-  /** Has the task's host let its conversation go; false while it works or has more to tell. */
-  async letGo(task: string, host: string): Promise<boolean> {
-    const client = this.followed.get(host)?.client;
-    if (!client?.inReach || !(await client.letGo(task, this.sessions.taken(task)))) return false;
-    this.sessions.letGone(task);
-    return true;
   }
 
   /** Resolves once every host that was there as the app started is greeted, or found gone. */
@@ -158,6 +155,7 @@ export class CrewHosts {
       }),
     ]);
     clearTimeout(late);
+    // i18n-exempt: a line of the log, which developers read
     if (!host?.client.inReach) throw new NoCrewHost(`The crew host ${id} did not open its door.`);
     return host.client;
   }
@@ -248,9 +246,13 @@ export class CrewHosts {
     }
   }
 
+  /** What rests in an older build's host leaves it, so its next turn opens in this build's. */
   private async empty(client: HostClient): Promise<void> {
-    for (const task of this.sessions.restingIn(client.id))
-      if (await client.letGo(task, this.sessions.taken(task))) this.sessions.letGone(task);
+    await Promise.all(
+      this.sessions.restingIn(client.id).map(async (task) => {
+        if (await client.rests(task)) await this.options.putDown(task);
+      }),
+    );
   }
 }
 

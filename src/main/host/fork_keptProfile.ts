@@ -22,7 +22,7 @@ export function shareKeptProfile(dataDir: string, own: boolean): void {
 }
 
 /** Whether this process may open a kept profile now. */
-export function keptProfileHere(): boolean {
+export function mayOpenKept(): boolean {
   if (!shared || taken) return true;
   try {
     lockFolder(join(shared.dataDir, "task-browser-kept-use"));
@@ -36,9 +36,9 @@ export function keptProfileHere(): boolean {
 /** The folder each installed browser's kept profile is under. */
 export const keptProfilesDir = (): string => shared?.dataDir ?? app.getPath("userData");
 
-/** The built-in engine's kept profile, only ever asked once `keptProfileHere`. */
+/** The built-in engine's kept profile, only ever asked once `mayOpenKept`. */
 export function keptProfile(): Session {
-  if (!keptProfileHere()) throw new Error("Another program of this app has the kept profile open.");
+  if (!mayOpenKept()) throw new Error("Another program of this app has the kept profile open.");
   return shared && !shared.own
     ? session.fromPath(join(shared.dataDir, KEPT_PARTITION_FOLDER))
     : session.fromPartition(KEPT_PARTITION);

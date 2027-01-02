@@ -145,6 +145,9 @@ export class HeldSessions {
   private readonly named = new Map<string, NamedToHost>();
   /** Tasks whose conversation this start of the app followed: one with no session here now was let go of. */
   private readonly followed = new Set<string>();
+  /** Opens under way, which no let-go overlaps, and let-goes under way, which each open waits for. */
+  private readonly opening = new Set<string>();
+  private readonly leaving = new Map<string, Promise<boolean>>();
   /** What `refuse` said of a task whose stay was not read yet, kept as its next open reads it. */
   private readonly refusals = new Map<string, boolean>();
   private readonly plain: (() => void)[] = [];
@@ -178,8 +181,8 @@ export class HeldSessions {
         device: () => this.device,
         nameOf: () => HERE.this,
         release: () => this.release(),
-        settleSaid: (placed) => this.settleSaid(placed),
-        reopenIfOwed: (placed) => this.reopenIfOwed(placed),
+        settleSaid: (side) => this.settleSaid(side),
+        reopenIfOwed: (side) => this.reopenIfOwed(side),
         recount: async () => {},
         numbersStays: () => true,
       },
@@ -211,6 +214,17 @@ export class HeldSessions {
   /** The conversation the app opens for the task, in the host that holds it or in the newest one. */
   async open(spec: SessionSpec, controlProfile: ControlProfile): Promise<ModelSession> {
     const task = spec.owner;
+    while (this.leaving.has(task)) await this.leaving.get(task)?.catch(() => false);
+    this.opening.add(task);
+    try {
+      return await this.openNow(spec, controlProfile);
+    } finally {
+      this.opening.delete(task);
+    }
+  }
+
+  private async openNow(spec: SessionSpec, controlProfile: ControlProfile): Promise<ModelSession> {
+    const task = spec.owner;
     await this.readStay(task);
     const refused = this.refusals.get(task);
     if (refused !== undefined) this.load(task).ledger.keepRefused(refused);
@@ -239,13 +253,38 @@ export class HeldSessions {
     );
   }
 
-  /** The newest event of the task this start of the app took. */
-  taken(task: string): number {
-    return this.sides.get(task)?.through ?? 0;
+  /**
+   * Has the task's host let its conversation go, and removes what both sides
+   * kept of it beside its record. False while a session here holds it, which
+   * would take words its host gave up, while it works and while its host has
+   * more to tell.
+   */
+  async leave(task: string): Promise<boolean> {
+    const side = this.sides.get(task);
+    const here = side && (heldSession(side) || side.asking || side.adopting);
+    if (here || this.opening.has(task) || this.leaving.has(task)) return false;
+    const leaving = this.leaveNow(task);
+    this.leaving.set(task, leaving);
+    try {
+      return await leaving;
+    } finally {
+      this.leaving.delete(task);
+    }
+  }
+
+  private async leaveNow(task: string): Promise<boolean> {
+    if (this.holds(task)) {
+      const host = this.holderOf(task);
+      const through = this.sides.get(task)?.through ?? 0;
+      if (!host?.inReach || !(await host.letGo(task, through))) return false;
+      this.letGone(task);
+    }
+    if (this.options.tasks.get(task)?.deviceId == null) await this.forgetSaid(task);
+    return true;
   }
 
   /** The task is no host's now: its session here ends, and its next one opens in the newest host. */
-  letGone(task: string): void {
+  private letGone(task: string): void {
     this.holders.delete(task);
     this.followed.delete(task);
     this.behind.delete(task);
@@ -422,7 +461,7 @@ export class HeldSessions {
    * words its own files alone may keep (`LIVE_PLACES`). The next one begins
    * the next stay.
    */
-  async forgetSaid(task: string): Promise<void> {
+  private async forgetSaid(task: string): Promise<void> {
     await this.readStay(task);
     await this.sides.get(task)?.ledger.written();
     if (this.holds(task)) return;

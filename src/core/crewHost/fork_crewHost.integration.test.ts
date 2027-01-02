@@ -205,6 +205,52 @@ test("a turn stays in the host that started it, and the next one opens in the ne
 });
 
 /**
+ * docs/helper/fork_crew-host.md, "The process": a host of an older build
+ * "gives each conversation up as it comes to rest; its next turn opens in the
+ * newest build's host". Words sent in that moment failed their task, since
+ * they reached the conversation its host had given up.
+ */
+test("an older build's host keeps a conversation the crew has words for, and gives it up once it has none", async () => {
+  const crew = world({ restMs: 200, turn: { words: 3, everyMs: 0 } });
+  const old = await crew.startApp(buildNamed("one"));
+  await crew.play(old);
+  const [oldHost] = await crew.hostIds();
+  await old.close();
+
+  const app = await crew.startApp(buildNamed("two"));
+  const session = await crew.open(app);
+  const putDown = vi.spyOn(app.scripted, "putDown").mockResolvedValue(false);
+  await expect.poll(() => putDown.mock.calls.length, { timeout: 10_000 }).toBeGreaterThan(1);
+  const spoken: string[] = [];
+  session.subscribe((event) => {
+    if (event.type === "assistant_delta") spoken.push(event.text);
+  });
+  await session.prompt(JSON.stringify({ words: 2, everyMs: 0 }));
+  expect(spoken.join("")).toBe("1 2 ");
+  expect(await crew.hostIds()).toEqual([oldHost]);
+
+  putDown.mockRestore();
+  await expect.poll(crew.hostIds, { timeout: 10_000 }).toEqual([]);
+});
+
+test("a conversation opened while its host is asked to let it go opens once the host has answered", async () => {
+  const crew = world({ turn: { words: 2, everyMs: 0 } });
+  const app = await crew.startApp();
+  await crew.play(app);
+  const gone = app.letGo(TASK);
+  await expect.poll(() => app.holds(TASK), { interval: 1 }).toBe(false);
+  const session = await crew.open(app);
+  const spoken: string[] = [];
+  session.subscribe((event) => {
+    if (event.type === "assistant_delta") spoken.push(event.text);
+  });
+  await session.prompt(JSON.stringify({ words: 2, everyMs: 0 }));
+  expect(await gone).toBe(true);
+  expect(spoken.join("")).toBe("1 2 ");
+  expect(existsSync(join(crew.paths.crewmatesDir, TASK, "host", "holder"))).toBe(true);
+});
+
+/**
  * The fork's difference map (2026-12-30), row 14: words from outside are
  * replaced in a conversation's own files, so nothing beside them may keep the
  * same words once its host let it go.

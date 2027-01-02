@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-crew-host-claude",
+      "reason": "The crew's Claude conversations can run in a process that goes on while the app is stopped, behind a development setting that is off and that an installed app never reads, so nothing changes for a person using the app."
+    }
+  ]
+}

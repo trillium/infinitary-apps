@@ -91,6 +91,8 @@ export type AskApp = <K extends OwnAsk>(
 export const LOOKED_FOR: Readonly<Record<string, string>> = {
   // i18n-exempt: read by the crewmate, a model
   place_panel: "Read the panel where you placed it before placing it again.",
+  // i18n-exempt: read by the crewmate, a model
   generate_image: "Look for the picture at the path you named before asking for it again.",
+  // i18n-exempt: read by the crewmate, a model
   generate_video: "Look for the video at the path you named before asking for it again.",
 };

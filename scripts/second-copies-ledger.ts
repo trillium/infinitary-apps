@@ -32,6 +32,7 @@ const DEVICES = "Settings, Devices acts on one named computer: its setup, update
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
 const JOIN_HERE = "a first mate started beside its own computer's work service takes that work over before its record opens, so it names that service by the device list's pin of its grant";
+const CREW_HOST_BESIDE = "fork: a crew host of this computer holds the conversation outside the app's process, so the app asks it for that conversation as it asks a computer that runs work (docs/helper/fork_crew-host.md)";
 const UNLOCK_AT_SCREEN = "the secret store's prompt opens on the home's own screen and waits for someone there, so an Unlock pressed in another computer's window or on words typed there runs none";
 
 export const LEDGER: Ledger = {
@@ -101,6 +102,7 @@ export const LEDGER: Ledger = {
       stands("older", "a crewmate is told of the app's own search tool, a story's sections and the written-out story only where its computer's contract has the change that adds each", 1),
       stands("link", "a moved task's new conversation is told what the crossing map leaves on the computer it left, which reads whether it left this Mac", 1),
       stands("older", "a computer sends Persistent only where its contract lists the change that adds it, so another computer's version is weighed before its conversation opens", 1),
+      stands("link", CREW_HOST_BESIDE, 1),
     ],
     "src/core/orchestrator/customConnection.ts": [
       stands("owns", "a custom connection lives on the computer that runs the task, so its removal is read from that computer's own accounts", 1),
@@ -265,6 +267,8 @@ export const LEDGER: Ledger = {
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
     "src/core/secrets/fork_unlockHere.ts": [stands("nobody there", UNLOCK_AT_SCREEN, 1)],
     "src/core/orchestrator/fork_taskAccountAsk.ts": [stands("captain", "the captain names this Mac as this-mac, and an account's key names the home as null, so the asked computer is turned into that key's; only another computer can be out of reach of the home, or run a version older than it", 4)],
+    "src/core/crewHost/fork_heldSessions.ts": [stands("link", CREW_HOST_BESIDE, 1)],
+    "src/core/crewHost/fork_homeCrew.ts": [stands("link", CREW_HOST_BESIDE, 2)],
   },
 
   pairs: {
@@ -427,7 +431,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 11)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
     "src/core/orchestrator/crewFacts.ts": [stands("link", OUT_OF_REACH, 1)],
-    "src/core/orchestrator/crewSessions.ts": [stands("owns", OWN_SESSION, 7)],
+    "src/core/orchestrator/crewSessions.ts": [stands("owns", OWN_SESSION, 7), stands("link", CREW_HOST_BESIDE, 1)],
     "src/core/orchestrator/crewToolHooks.ts": [stands("owns", TOOLS_THERE, 1)],
     "src/core/orchestrator/crewImages.ts": [
       stands("older", "the picture tool, and its Grok row, reach a computer only where its contract has the change that adds each, and there the switches are asked of the home before each picture", 3),

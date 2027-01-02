@@ -33,6 +33,7 @@ export type OpenedPage = { ok: true; handle: TaskBrowserHandle } | { ok: false; 
 const REACH_MS = 5_000;
 const REACH_LOOK_MS = 50;
 
+// i18n-exempt: the answer `TaskBrowsers.openPage` gives of a browser in the app
 const NOT_RUNNING = "This task's browser is not running.";
 
 export class HostBrowsers {

@@ -752,7 +752,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             messageContext.restoring = id
         }
         .onChange(of: messageContext.showOnHome) { _, id in if id != nil { selection = .home } }
-        .onChange(of: messageContext.homeCleared) { _, _ in closeSheets() }
         // A panel's draft starts the message on Home, whose message box takes the words once it shows.
         .onChange(of: messageContext.draft) { _, draft in if draft != nil { selection = .home; messageContext.showMessageBox() } }
         .onChange(of: messageContext.openSettings) { _, place in

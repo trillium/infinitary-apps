@@ -326,6 +326,8 @@ describe("the Duo and iPad passes of a branch request", () => {
       "panels",
       "rest",
       "sample",
+      // A program's card closes Settings on a phone (.capabilities/screen-card-view.md).
+      "screens",
       "settings-community",
       "settings-items",
       "settings-pages",

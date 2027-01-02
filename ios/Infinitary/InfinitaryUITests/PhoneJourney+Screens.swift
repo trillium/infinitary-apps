@@ -58,9 +58,10 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(secondTitle).exists, "A press that ended leaves its card on the phone")
 
         // FORK-446: the first mate hands the phone its own screen commands, which move Home as the chevrons and a link do.
-        let previous = try await home("screens-run", body: try Self.json(["command": "cards.previous"]))
-        XCTAssertEqual(previous["ran"] as? String, "yes", "\(previous)")
-        XCTAssertTrue(cardHeading(firstTitle).waitForPresence(timeout: 10), app.debugDescription)
+        try await bringsForward(firstTitle) {
+            let previous = try await home("screens-run", body: try Self.json(["command": "cards.previous"]))
+            XCTAssertEqual(previous["ran"] as? String, "yes", "\(previous)")
+        }
         try await screensWait(firstID)
         let next = try await home("screens-run", body: try Self.json(["command": "cards.next"]))
         XCTAssertEqual(next["ran"] as? String, "yes", "\(next)")
@@ -137,6 +138,15 @@ extension PhoneJourney {
         XCTAssertNotNil(over["place"] as? [String: Any], "\(over)")
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
         try await screensWait(quay)
+        // Under Settings the phone still names its card, so both ask for the card the program reads in front already.
+        try await bringsForward("Which quay first?") {
+            let under = try await home("screens-show", body: try Self.json(["card": quay]))
+            XCTAssertEqual(under["shown"] as? String, "already", "\(under)")
+        }
+        try await bringsForward("Which quay first?") {
+            let under = try await home("screens-guide", body: try Self.json(["card": quay]))
+            XCTAssertEqual(under["result"] as? String, "shown", "\(under)")
+        }
         // docs/task-card-tabs.md, "Typing": a line being typed to the crewmate survives the record closing for the card.
         try await openRecord("crewmate")
         let steer = app.textFields["steer-box"], line = "Measure the east quay first"
@@ -149,6 +159,18 @@ extension PhoneJourney {
         try await openRecord("crewmate")
         XCTAssertTrue(steer.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(steer.value as? String, line, "The program's card threw away the line being typed\n\(app.debugDescription)")
+    }
+
+    /// The ask that "show_card can target it": with Settings open, the card `bring` has a program bring forward comes into
+    /// view. Once a fault: it came forward under Settings, and the program was told it is shown.
+    private func bringsForward(_ title: String, _ bring: () async throws -> Void) async throws {
+        let close = app.buttons["close-phone-settings"]
+        tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        XCTAssertTrue(close.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(close)
+        try await bring()
+        XCTAssertTrue(close.waitForAbsence(timeout: 10), "Settings stays over the card a program brought forward\n\(app.debugDescription)")
+        XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
     }
 
     /// docs/screens.md, "How a screen views its card", and the ask: "is it maximized? Is it not maximized? ... are you 50%

@@ -132,8 +132,8 @@ extension CardWebHost {
 
     /// A program's picture by its number in the body; false when the body has none of that number. It replaces what stands
     /// open over the card, `closeOver` closing what was opened from outside the body. SwiftUI presents nothing while
-    /// something else is up or still leaving, so the picture waits for that to have left; one that a sheet of the app's own
-    /// still covers opens nothing, then or later.
+    /// something else is up or still leaving, so the picture waits for that to have left; one that something the program
+    /// does not close still covers, such as the camera open for a reply, opens nothing, then or later.
     func openPicture(_ number: Int, closeOver: () -> Void) async -> Bool {
         pictureAsks += 1
         let asked = pictureAsks

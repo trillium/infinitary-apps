@@ -1544,9 +1544,11 @@ export class ConnectorTools {
             throw new ToolRefused(MOVE_WORDS.pinnedBy(pinned.by));
           // A screen draws a card a run card lists only on the run card.
           await this.openCard(input.card, caller.service, {});
-          if (target()?.card === input.card)
-            return { screen: input.screen, card: input.card, shown: "already" };
-          screens.front(input.screen, input.card);
+          const before = target();
+          const already = before?.card === input.card;
+          // A phone goes on naming its card under Settings and the other sheets over Home; the ask closes them.
+          if (!already || before?.kind === "phone") screens.front(input.screen, input.card);
+          if (already) return { screen: input.screen, card: input.card, shown: "already" };
           // A real clock, not the service's own (`ConnectorHost.now`): the wait is for the screen.
           const until = Date.now() + SHOWN_WAIT_MS;
           while (target()?.card !== input.card && Date.now() < until)

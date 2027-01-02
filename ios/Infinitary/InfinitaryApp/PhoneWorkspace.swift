@@ -40,14 +40,12 @@ extension EnvironmentValues {
     /// The record Tasks holds, with its tabs and the one shown, which a voice move steps from.
     struct RecordShown: Equatable { let task: String; let tabs: [String]; let tab: String }
     var recordShown: RecordShown?
-    /// Counts the cards a program showed: the task record in front leaves for each, as the window puts its record away.
-    var recordLeaves = 0
     /// What waits in each task's steer box, kept past its record.
     @ObservationIgnored let steerDrafts = PhoneSteerDrafts()
 
-    /// A call's voice moves a card, so what covers Home closes: Settings, Filter, the Conversation, the summary of a
+    /// A call's voice or a program moves a card, so what covers Home closes: Settings, Filter, the Conversation, the summary of a
     /// crewmate or an Activity line, and a task's record in a sheet. A record in the panel's place covers nothing and
-    /// stays, except when the voice brings a card forward (`forCard`): while a record is open the computer hears of its
+    /// stays, except when one brings a card forward (`forCard`): while a record is open the computer hears of its
     /// task and not of the card (`fields`).
     struct HomeCleared: Equatable { var times = 0; var forCard = false }
     private(set) var homeCleared = HomeCleared()

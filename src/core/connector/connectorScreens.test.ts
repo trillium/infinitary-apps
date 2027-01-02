@@ -346,6 +346,19 @@ describe("bringing a card to the front of a screen", () => {
     expect(log).toEqual([`frame ${JSON.stringify({ card: "card-deploy", screen: "phone-a" })}`]);
   });
 
+  // The captain's ask that "show_card can target it". Once a fault: the phone names its card under Settings too, so the
+  // card stayed hidden there while the tool said it was shown.
+  it("asks a phone that names the card already to clear what stands over it, and asks a window nothing", async () => {
+    const connector = await connected(["screens"]);
+    screens.shown(phone, "dev-phone", { screen: "phone-a", card: "card-deploy", visible: true });
+    screens.shown(home, undefined, { screen: "window-a", card: "card-deploy", visible: true });
+    for (const screen of ["window-a", "phone-a"]) {
+      const shown = await call(connector, "show_card", { screen, card: "card-deploy" });
+      expect(JSON.parse(shown.text)).toEqual({ screen, card: "card-deploy", shown: "already" });
+    }
+    expect(log).toEqual([`frame ${JSON.stringify({ card: "card-deploy", screen: "phone-a" })}`]);
+  });
+
   it("refuses a screen nobody reports and a card that is not open", async () => {
     const connector = await connected(["screens"]);
     screens.shown(phone, "dev-phone", { screen: "phone-a", card: null, visible: true });

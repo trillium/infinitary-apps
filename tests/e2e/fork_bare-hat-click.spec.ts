@@ -167,7 +167,6 @@ test("a hat said alone presses the button it is on, types where no control is, a
 
     await test.step("a hat on a button's word presses the button", async () => {
       await showCard(page, "Ready to ship");
-      // The last step left the caret in the message box, where a hat types its letter.
       await focusOn(shownEntry(page).getByRole("button", { name: "Hold" }));
       await expect.poll(() => told()?.typing).toBe(false);
       const approve = await hatInside(

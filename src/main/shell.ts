@@ -1,6 +1,5 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { dialHome } from "@core/devices/dial";
-import { pagePressAsksDevices } from "@core/fork_pagePress";
 import { FirstMates, OWN, PRIMARY, runsWorkFor } from "@core/devices/firstMates";
 import { reachShown } from "@core/devices/reachAnother";
 import {
@@ -9,6 +8,7 @@ import {
   isDictationChannel,
 } from "@core/dispatcher/dictationHandlers";
 import { asMade } from "@core/dispatcher/onceOnDisk";
+import { pagePressAsksDevices } from "@core/fork_pagePress";
 import { homeDialOptions } from "@core/helper/route";
 import { setUpWork } from "@core/helper/workSetup";
 import type { HostNotifications } from "@core/host";

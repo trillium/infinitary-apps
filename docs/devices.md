@@ -2088,7 +2088,9 @@ the Secrets are not open here,
 the old home cannot confirm a local press,
 or the window that asked is not an approving computer.
 None of these asks anything of that computer.
-A move pressed on a web view page while its switch is on is blocked rather than started with the Secrets left behind, since a browser tab holds no approval key (`docs/secrets.md`, "From a web view page").
+A move pressed on a web view page while its switch is on is blocked rather than started with the Secrets left behind,
+since a browser tab holds no approval key (`docs/secrets.md`,
+"From a web view page").
 A computer that keeps a copy whose sealed file already holds its key moves as before, with no question (below, "Secrets on a computer that keeps a copy").
 
 Move now asks that computer for its lock with `inf:home:lock`, bound to the move's id: it answers the public half of its own lock, the one a copy keeps, or makes one now in the same keychain item when it keeps none, and notes in the move's folder that it made it (`IncomingHomeMove.lock`, `src/core/homeMove/arriving.ts`).

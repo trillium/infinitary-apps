@@ -271,7 +271,12 @@ A sign-in that sends the person to a provider's page works from a phone's browse
   `loginWithBrowser` (`src/core/claude/claudeAuth.ts`) then starts the client with `BROWSER` set to no browser, shows its link and paste box in the page, and does not ask the host to open the link.
   A computer that runs work signs in over its own order, so its link always opens in the page.
   For the home's own account the marker holds only where this program's core answers the page directly, as the windowless command a run agent starts does.
-  In a program with a window, `shell.dispatch` forwards the page's request to the core over the local door or a link, where `AsyncLocalStorage` does not travel and the door's actor carries no view, so the client there still opens a browser on the Mac, unless "Asking your approving devices" is on, which sends a page's request straight to the core.
+  In a program with a window,
+  `shell.dispatch` forwards the page's request to the core over the local door or a link,
+  where `AsyncLocalStorage` does not travel and the door's actor carries no view,
+  so the client there still opens a browser on the Mac,
+  unless "Asking your approving devices" is on,
+  which sends a page's request straight to the core.
   Other sign-ins asked from a page keep opening on the Mac as before.
 - **A card's Sign in lands on the row.**
   The once-more card's Sign in (`restore-account`) answers with the open effect that names the account, and the page lands on that computer's row with its sign-in started, as a window does (`arrivalOf`, `src/renderer/src/settings/accountArrival.ts`).

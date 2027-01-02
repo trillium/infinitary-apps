@@ -2,8 +2,8 @@ import { join } from "node:path";
 import { type HomeConnection, startConnection } from "@core/connection/connection";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { DevicePairing } from "@core/devices/pairing";
-import { asAPagePress, pagePressAsksDevices } from "@core/fork_pagePress";
 import { SaveUnconfirmed } from "@core/dispatcher/onceOnDisk";
+import { asAPagePress, pagePressAsksDevices } from "@core/fork_pagePress";
 import { describe, expect, it, vi } from "vitest";
 import {
   answerInOwnWords,

@@ -22,6 +22,8 @@ import { HOME_MOVE_WORDS } from "./words";
 // Its Ready list blocks until the move is started where a person can approve;
 // the first mate's own window reads as before. Real Ready list, Secrets owner
 // and destination, over disposable custody.
+// Real git in the old home's projects, which the Ready list reads, as readyList.test.ts does.
+vi.setConfig({ testTimeout: 10_000 });
 afterEach(() => pagePressesAskDevicesWhen(() => true));
 
 // The move's git runs at the test run's own priority, as readyList.test.ts holds it.

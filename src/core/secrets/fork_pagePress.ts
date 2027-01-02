@@ -52,9 +52,7 @@ export function pagePressStillWaiting(
  * undefined for every other request, which goes on.
  */
 export function pagePressUpkeep(): string | undefined {
-  return pagePressAsksDevices()
-    ? m.secretsPagePressUpkeep({ computer: HOME.the })
-    : undefined;
+  return pagePressAsksDevices() ? m.secretsPagePressUpkeep({ computer: HOME.the }) : undefined;
 }
 
 /** The same words once a page's press on a Settings question left its person check unasked. */

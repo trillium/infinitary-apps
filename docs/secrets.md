@@ -755,7 +755,12 @@ and says where the press can be made instead:
   nothing runs,
   the card keeps waiting and says it needs approval from a device set up to approve or from the first mate's computer (`bringInto`,
   `src/core/secrets/bring.ts`).
-- **A move's Secrets** are never left behind by a move pressed on a page: its Ready list blocks the move, with the line "A web view page cannot confirm it is you, so it cannot send your Secrets" and where to start it, in Infinitary on the first mate's computer or in a window on a Mac set up to approve secret uses (`docs/devices.md`, "Secrets in a move").
+- **A move's Secrets** are never left behind by a move pressed on a page:
+  its Ready list blocks the move,
+  with the line "A web view page cannot confirm it is you,
+  so it cannot send your Secrets" and where to start it,
+  in Infinitary on the first mate's computer or in a window on a Mac set up to approve secret uses (`docs/devices.md`,
+  "Secrets in a move").
   A page has no approving-device request for a move or for Backup, Restore and Start over yet: those signed requests belong to the plan's Phone buttons part.
 
 `ProtectedSecrets.open` wraps its `FreshAuthentication` so `confirm` answers no for a page's request without calling the system (`withPagePressesHeld`,

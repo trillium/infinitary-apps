@@ -318,7 +318,8 @@ export function createLinuxInstaller(options: LinuxInstallerOptions): LinuxInsta
   }
 
   // pkexec's password prompt opens on this computer's screen, where a page's press has nobody.
-  const pagePressRoot = () => new UpdateInstallProblem(m.updatePagePressRoot({ computer: HOME.the }));
+  const pagePressRoot = () =>
+    new UpdateInstallProblem(m.updatePagePressRoot({ computer: HOME.the }));
 
   const rememberChannel = (plan: LinuxInstallPlan) =>
     rememberUpdateChannel(options.dataRoot, plan.channel, plan.version);

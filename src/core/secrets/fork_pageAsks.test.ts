@@ -1,11 +1,7 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import { rm } from "node:fs/promises";
 import * as m from "@shared/i18n/messages.generated";
-import {
-  SECRET_DEVICE_WORDS,
-  SECRETS_KEYRING_WORDS,
-  SECRETS_WORDS,
-} from "@shared/secrets";
+import { SECRET_DEVICE_WORDS, SECRETS_KEYRING_WORDS, SECRETS_WORDS } from "@shared/secrets";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";

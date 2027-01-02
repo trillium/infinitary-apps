@@ -778,6 +778,7 @@
         "!src/core/homeMove/packs.test.ts",
         "!src/core/homeMove/reach.test.ts",
         "!src/core/homeMove/readyList.test.ts",
+        "!src/core/homeMove/fork_pageMoveReady.test.ts",
         "!src/core/tailscale/tailscaleRestart.test.ts",
         "!src/core/homeMove/space.test.ts",
         "!src/core/homeMove/secrets.test.ts",

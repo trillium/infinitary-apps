@@ -168423,9 +168423,6 @@
           "hatsLineHeight": {
             "type": "boolean"
           },
-          "hatsCommandsTurnOn": {
-            "type": "boolean"
-          },
           "cursorlessCardCursor": {
             "type": "boolean"
           },
@@ -181748,9 +181745,6 @@
               "hatsLineHeight": {
                 "type": "boolean"
               },
-              "hatsCommandsTurnOn": {
-                "type": "boolean"
-              },
               "cursorlessCardCursor": {
                 "type": "boolean"
               },
@@ -183876,9 +183870,6 @@
             "type": "boolean"
           },
           "hatsLineHeight": {
-            "type": "boolean"
-          },
-          "hatsCommandsTurnOn": {
             "type": "boolean"
           },
           "cursorlessCardCursor": {
@@ -186663,9 +186654,6 @@
                 "type": "boolean"
               },
               "hatsLineHeight": {
-                "type": "boolean"
-              },
-              "hatsCommandsTurnOn": {
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
@@ -190801,6 +190789,9 @@
               "type": "string",
               "pattern": "^\\S$"
             }
+          },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -190823,6 +190814,9 @@
                   "type": "string",
                   "pattern": "^\\S$"
                 }
+              },
+              "hatsCommandsTurnOn": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -190843,6 +190837,9 @@
               "type": "string",
               "pattern": "^\\S$"
             }
+          },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -216364,7 +216361,6 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
-                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -217119,7 +217115,6 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
-                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -218093,7 +218088,6 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
-                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -259794,7 +259788,6 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
-                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -260549,7 +260542,6 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
-                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -261383,7 +261375,6 @@
                       "hats-type-at-cursor",
                       "hats-empty-boxes",
                       "hats-line-height",
-                      "hats-commands-turn-on",
                       "cursorless-card-cursor",
                       "card-mini-map",
                       "card-mini-map-widens",
@@ -261896,6 +261887,9 @@
               "type": "string",
               "pattern": "^\\S$"
             }
+          },
+          "hatsCommandsTurnOn": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -262164,9 +262158,6 @@
                 "type": "boolean"
               },
               "hatsLineHeight": {
-                "type": "boolean"
-              },
-              "hatsCommandsTurnOn": {
                 "type": "boolean"
               },
               "cursorlessCardCursor": {

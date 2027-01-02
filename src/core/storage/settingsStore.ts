@@ -949,7 +949,6 @@ export class SettingsStore {
       ...(this.get("screen-steps") === false ? { screenSteps: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
-      ...(this.get("hats-commands-turn-on") === false ? { hatsCommandsTurnOn: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
       ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
       ...(this.get("window-title-names-view") === false ? { windowTitleNamesView: false } : {}),
@@ -1006,8 +1005,7 @@ export class SettingsStore {
    * `crew-finishes-declared`, the screen steps tag and command
    * `screen-steps`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
-   * `hats-line-height`, a hats command turning Cursorless on
-   * `hats-commands-turn-on`, the card cursor under Cursorless
+   * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, the window title naming the view
    * `window-title-names-view`, Next tab following the view
    * `next-tab-follows-view`, computers' short names as links in cards
@@ -1066,7 +1064,6 @@ export class SettingsStore {
       screenSteps,
       sendOpensConversation,
       hatsLineHeight,
-      hatsCommandsTurnOn,
       cursorlessCardCursor,
       fastPathPresses,
       windowTitleNamesView,
@@ -1138,8 +1135,6 @@ export class SettingsStore {
     else this.remove("send-opens-conversation");
     if (hatsLineHeight === false) this.set("hats-line-height", false);
     else this.remove("hats-line-height");
-    if (hatsCommandsTurnOn === false) this.set("hats-commands-turn-on", false);
-    else this.remove("hats-commands-turn-on");
     if (cursorlessCardCursor === false) this.set("cursorless-card-cursor", false);
     else this.remove("cursorless-card-cursor");
     if (fastPathPresses === false) this.set("fast-path-presses", false);
@@ -1458,7 +1453,7 @@ export class SettingsStore {
   }
 
   setCursorlessEngine(setting: CursorlessEngineSettings): void {
-    this.set("cursorlessEngine", setting);
+    this.set("cursorlessEngine", { ...this.getCursorlessEngine(), ...setting });
   }
 
   /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */

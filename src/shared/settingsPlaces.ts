@@ -1,5 +1,9 @@
 import { FONT_SLOTS } from "./fonts";
-import { FORK_SETTINGS_PLACES, forkGeneralPlaces } from "./fork_settingsPlaces";
+import {
+  FORK_SETTINGS_PLACES,
+  forkCursorlessPlaces,
+  forkGeneralPlaces,
+} from "./fork_settingsPlaces";
 import * as m from "./i18n/messages.generated.ts";
 import { INBOX_WORDS } from "./integrations";
 import { SETTINGS_SECTION_NAMES } from "./showActions";
@@ -314,16 +318,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "card-button-words", title: m.settingsKeyboardCardButtonWords },
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
-  {
-    section: "keyboard",
-    item: "cursorless-commands-turn-on",
-    title: m.settingsKeyboardCursorlessCommandsTurnOn,
-  },
-  {
-    section: "keyboard",
-    item: "cursorless-cheatsheet",
-    title: m.settingsKeyboardCursorlessCheatsheet,
-  },
+  ...forkCursorlessPlaces,
   {
     section: "keyboard",
     item: "cursorless-show-on-start",

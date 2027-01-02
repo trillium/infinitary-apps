@@ -39,3 +39,17 @@ export const forkGeneralPlaces: readonly SettingsPlace[] = [
   { section: "general", item: "screen-steps", title: m.settingsAppearanceScreenSteps },
   { section: "general", item: "update-keeps-crew", title: m.settingsUpdateKeepsCrewTitle },
 ];
+
+/** The Cursorless rows that stay usable while Cursorless is off, in the order Settings, Keyboard draws them. */
+export const forkCursorlessPlaces: readonly SettingsPlace[] = [
+  {
+    section: "keyboard",
+    item: "cursorless-commands-turn-on",
+    title: m.settingsKeyboardCursorlessCommandsTurnOn,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-cheatsheet",
+    title: m.settingsKeyboardCursorlessCheatsheet,
+  },
+];

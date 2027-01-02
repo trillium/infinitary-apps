@@ -331,13 +331,6 @@ export const appearanceSchema = z.strictObject({
    */
   hatsLineHeight: z.boolean().optional(),
   /**
-   * Whether Show or hide hats and Turn line height for hats on or off run
-   * while Cursorless is off, and turn it on (docs/hats.md, "Hats commands turn
-   * Cursorless on"). Missing means on. The core keeps it in a row of its own,
-   * written only while off, so an older build never meets it.
-   */
-  hatsCommandsTurnOn: z.boolean().optional(),
-  /**
    * Whether a Cursorless take or point on a card body's words starts the body's
    * visual mode or cursor, so one selection path serves the preset's keys
    * (docs/hats.md). Missing means on. The core keeps it in a row of its own,

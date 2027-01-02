@@ -21,6 +21,7 @@ import { Switch } from "../design";
 import { saveCheatsheetPage, useCheatsheetPage } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
+import { ForkHatsCommandsRow } from "./fork_HatsCommandsRow";
 import { useStoredSave } from "./fork_useStoredSave";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
@@ -312,11 +313,6 @@ export function CursorlessRows() {
   const lineHeightError = useShellStore((s) =>
     s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
   );
-  const commandsTurnOn = useShellStore((s) => s.hatsCommandsTurnOn);
-  const setCommandsTurnOn = useShellStore((s) => s.setHatsCommandsTurnOn);
-  const commandsTurnOnError = useShellStore((s) =>
-    s.appearanceError?.choice === "hatsCommandsTurnOn" ? s.appearanceError.message : null,
-  );
   const cardCursor = useShellStore((s) => s.cursorlessCardCursor);
   const setCardCursor = useShellStore((s) => s.setCursorlessCardCursor);
   const cardCursorError = useShellStore((s) =>
@@ -342,22 +338,7 @@ export function CursorlessRows() {
           />
         }
       />
-      <SettingRow
-        id="cursorless-commands-turn-on"
-        error={commandsTurnOnError}
-        title={m.settingsKeyboardCursorlessCommandsTurnOn()}
-        description={m.settingsKeyboardCursorlessCommandsTurnOnDescription({
-          toggle: m.commandHatsToggle(),
-          lineHeight: m.commandHatsLineHeight(),
-        })}
-        control={
-          <Switch
-            aria-label={m.settingsKeyboardCursorlessCommandsTurnOn()}
-            checked={commandsTurnOn}
-            onChange={setCommandsTurnOn}
-          />
-        }
-      />
+      <ForkHatsCommandsRow />
       <CheatsheetPageRow />
       <SettingRow
         id="cursorless-show-on-start"

@@ -469,7 +469,6 @@ panelChangeCursorlessEngine
 panelChangeEarlyReset
 panelChangeFastPathPresses
 panelChangeHats
-panelChangeHatsCommandsTurnOn
 panelChangeHatsEmptyBoxes
 panelChangeHatsLineHeight
 panelChangeHatsTypeAtCursor

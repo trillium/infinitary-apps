@@ -27,7 +27,7 @@ Hat stability is kept in a row of its own, `settings.hats-stability`, and joined
 | Row | VS Code's setting | Default |
 | --- | --- | --- |
 | Cursorless switch | none: Infinitary's own | on |
-| Hats commands turn Cursorless on | none: Infinitary's own, this Mac's look | on |
+| Hats commands turn Cursorless on | none: Infinitary's own | on |
 | Cheatsheet page | none: Infinitary's own | no address |
 | Show hats at start | `cursorless.showOnStart` | on |
 | Type at the cursor in input boxes | none: Infinitary's own | on |
@@ -87,7 +87,9 @@ Both wait until the saved row has been read, and a row that cannot be read refus
 
 Settings → Keyboard → Cursorless has the switch, Hats commands turn Cursorless on, on by default and never greyed, since it matters while Cursorless is off.
 Off, both commands refuse in words until Cursorless is on.
-It is part of the look (`hatsCommandsTurnOn`, the `hats-commands-turn-on` row, written only while off, and the first mate's `hats-commands-turn-on` line), like Line height for hats.
+It is a field of the word separators' row (`hatsCommandsTurnOn` in `src/shared/cursorlessEngine.ts`), which is not strict, so an older build drops it and still reads the row.
+A save that leaves it out keeps the saved answer, and a window says to update an older first mate there instead of sending it the switch.
+The first mate turns it with the `hats-commands-turn-on` line, `{ on }`; a panel cannot.
 
 ## Line height for hats
 

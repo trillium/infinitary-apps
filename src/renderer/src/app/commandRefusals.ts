@@ -31,6 +31,7 @@ import {
   waitsForUpdate,
 } from "../devices/viewWords";
 import { cheatsheetPageRefusal } from "../hats/cheatsheetState";
+import { hatsOffRefusal, hatsRefusal } from "../hats/fork_hatsRefusal";
 import { hatsView } from "../hats/hatsState";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
@@ -106,7 +107,6 @@ export type RefusalState = Pick<
       | "screenSteps"
       | "cardBack"
       | "nextTabFollowsView"
-      | "hatsCommandsTurnOn"
       | "readCardsAloud"
       | "zenOffered"
     >
@@ -390,23 +390,6 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "focus.card-reply",
 ]);
 
-/** A refused read says why in the core's words; a read row that is off says so. */
-function hatsOffRefusal(): string | null {
-  const view = hatsView();
-  if (view.settings.enabled) return null;
-  return view.refused ?? m.refuseCursorlessIsOff();
-}
-
-/**
- * Hats commands turn Cursorless on (docs/hats.md) lets these run while it is
- * off, once the saved row is read: turning it on writes the whole row back.
- */
-function hatsRefusal(s: RefusalState): string | null {
-  if (isWebViewPage()) return m.refuseHatsInBrowserPage();
-  if (s.hatsCommandsTurnOn !== false && hatsView().read) return null;
-  return hatsOffRefusal();
-}
-
 const REFUSALS: Readonly<
   Record<ShellCommandId, (s: RefusalState, facts: WindowFacts) => string | null>
 > = {
@@ -575,8 +558,8 @@ const REFUSALS: Readonly<
   "cards.find-or-task": (s, facts) =>
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
   // Settings → Keyboard's Cursorless group (docs/hats.md).
-  "hats.toggle": hatsRefusal,
-  "hats.line-height": hatsRefusal,
+  "hats.toggle": () => hatsRefusal(),
+  "hats.line-height": () => hatsRefusal(),
   // A page in the browser: it needs neither the hats nor the Cursorless switch, only a saved address.
   "hats.cheatsheet": () => cheatsheetPageRefusal(),
   "hats.take": (s) => {

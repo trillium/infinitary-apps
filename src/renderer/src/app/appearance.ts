@@ -113,11 +113,6 @@ export type AppearanceSlice = {
    */
   hatsLineHeight: boolean;
   /**
-   * Whether Show or hide hats and Turn line height for hats on or off turn
-   * Cursorless on while it is off (docs/hats.md, "Hats commands turn Cursorless on").
-   */
-  hatsCommandsTurnOn: boolean;
-  /**
    * Whether a Cursorless take or point on a card body's words starts that body's
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
@@ -226,7 +221,6 @@ export type AppearanceSlice = {
   setSendOpensConversation: (on: boolean) => void;
   setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
-  setHatsCommandsTurnOn: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
   setWindowTitleNamesView: (on: boolean) => void;
   setNextTabFollowsView: (on: boolean) => void;
@@ -282,7 +276,6 @@ function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Part
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
-    hatsCommandsTurnOn: appearance.hatsCommandsTurnOn ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
     windowTitleNamesView: appearance.windowTitleNamesView ?? true,
     nextTabFollowsView: appearance.nextTabFollowsView ?? true,
@@ -436,7 +429,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sendOpensConversation: s.sendOpensConversation,
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
-        hatsCommandsTurnOn: s.hatsCommandsTurnOn,
         cursorlessCardCursor: s.cursorlessCardCursor,
         windowTitleNamesView: s.windowTitleNamesView,
         nextTabFollowsView: s.nextTabFollowsView,
@@ -491,7 +483,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sendOpensConversation: true,
     fastPathPresses: true,
     hatsLineHeight: true,
-    hatsCommandsTurnOn: true,
     cursorlessCardCursor: true,
     windowTitleNamesView: true,
     nextTabFollowsView: true,
@@ -644,10 +635,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setHatsLineHeight: (hatsLineHeight) => {
       set({ hatsLineHeight });
       saveAppearance("hatsLineHeight", { hatsLineHeight });
-    },
-    setHatsCommandsTurnOn: (hatsCommandsTurnOn) => {
-      set({ hatsCommandsTurnOn });
-      saveAppearance("hatsCommandsTurnOn", { hatsCommandsTurnOn });
     },
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });

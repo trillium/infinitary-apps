@@ -82,7 +82,6 @@ export const sendOpensConversationValue = (c: unknown) => ({
 });
 export const fastPathPressesValue = (c: unknown) => ({ on: look(c).fastPathPresses ?? true });
 export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight ?? true });
-export const hatsCommandsTurnOnValue = (c: unknown) => ({ on: look(c).hatsCommandsTurnOn ?? true });
 export const cursorlessCardCursorValue = (c: unknown) => ({
   on: look(c).cursorlessCardCursor ?? true,
 });

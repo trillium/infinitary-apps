@@ -1,3 +1,4 @@
+import { type CursorlessEngineSettings, DEFAULT_CURSORLESS_ENGINE } from "@shared/cursorlessEngine";
 import { DEFAULT_HATS, HATS_LINE_HEIGHT_MARK, type HatsSettings } from "@shared/hats";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
@@ -38,6 +39,12 @@ test("the hats commands turn Cursorless on from command search, and are refused 
   bridge.answer("inf:settings:hats:set", (next: HatsSettings) => {
     saved = next;
     return saved;
+  });
+  let engine: CursorlessEngineSettings = DEFAULT_CURSORLESS_ENGINE;
+  bridge.answer("inf:settings:cursorless-engine:get", () => engine);
+  bridge.answer("inf:settings:cursorless-engine:set", (next) => {
+    engine = next;
+    return engine;
   });
   const turnOff = () => {
     saved = off;
@@ -104,7 +111,7 @@ test("the hats commands turn Cursorless on from command search, and are refused 
   const toggle = page.getByRole("switch", { name: m.settingsKeyboardCursorlessCommandsTurnOn() });
   await expect.element(toggle).toBeChecked();
   await userEvent.click(toggle);
-  await expect.poll(() => look.hatsCommandsTurnOn).toBe(false);
+  await expect.poll(() => engine.hatsCommandsTurnOn).toBe(false);
   await userEvent.keyboard("{Escape}");
   await expect.element(toggle).not.toBeInTheDocument();
   for (const [id, words] of [

@@ -357,14 +357,16 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   it("reads hats commands turning Cursorless on as on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
       JSON.parse((await tool("app_state").run({ action: "hats-commands-turn-on" })).text).current;
-    const was = await appearance();
     expect(await line()).toEqual({ on: true });
     const off = await asked("hats-commands-turn-on", { on: false });
-    expect(await appearance()).toEqual({ ...was, hatsCommandsTurnOn: false });
     expect(off.lines).toEqual(["hats commands leave Cursorless off"]);
+    // A save of the separators that leaves the switch out, as an older window's does, keeps it off.
+    await core.dispatch("inf:settings:cursorless-engine:set", [{ wordSeparators: ["-"] }]);
+    expect(await line()).toEqual({ on: false });
     const on = await asked("hats-commands-turn-on", { on: true });
-    expect(await appearance()).toEqual(was);
+    expect(await line()).toEqual({ on: true });
     expect(on.lines).toEqual(["hats commands turn Cursorless on"]);
+    await asked("cursorless-engine", { wordSeparators: ["_"] });
   });
 
   // The captain's line enders ask: the words that auto submit are a setting, on by default

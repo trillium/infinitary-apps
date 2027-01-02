@@ -15,11 +15,7 @@ import {
   type NoHintBox,
 } from "./hats";
 import type { Appearance } from "./preferences";
-import {
-  cursorlessCardCursorValue,
-  hatsCommandsTurnOnValue,
-  hatsLineHeightValue,
-} from "./settingValues";
+import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
 // Each answer in words, so an Activity line stays within the 64 characters its title keeps whole.
 // i18n-exempt: served to the first mate, a model, never shown
@@ -169,15 +165,15 @@ export const hatsLines = {
   },
   "hats-commands-turn-on": {
     fields: ["hatsCommandsTurnOn"],
-    area: "appearance",
+    area: "general",
     tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
+    change: "inf:settings:cursorless-engine:set",
+    current: "inf:settings:cursorless-engine:get",
     value: z.strictObject({ on: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "Hats commands turn Cursorless on (Settings, Keyboard, Cursorless), when asked: on (the default) lets Show or hide hats and Turn line height for hats on or off run while Cursorless is off, and running one turns Cursorless on; off refuses both until Cursorless is on.",
-    toRequest: (v, current) => [{ ...(current as Appearance), hatsCommandsTurnOn: v.on }],
-    readValue: hatsCommandsTurnOnValue,
+    toRequest: (v, c) => [{ ...(c as CursorlessEngineSettings), hatsCommandsTurnOn: v.on }],
+    readValue: (c) => ({ on: (c as CursorlessEngineSettings).hatsCommandsTurnOn !== false }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => (v.on ? "hats commands turn Cursorless on" : "hats commands leave Cursorless off"),
   },

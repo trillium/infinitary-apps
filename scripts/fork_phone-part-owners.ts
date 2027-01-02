@@ -55,4 +55,6 @@ export const FORK_PART_GROUPS: { parts: readonly string[]; files: readonly strin
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },
+  // The cards-merge part turns Write task keys with project names in Settings → Appearance and closes the sheet.
+  { parts: ["cards-merge"], files: ["ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift"] },
 ];

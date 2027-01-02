@@ -757,7 +757,6 @@ Appearance's Language row names the language the app speaks in that language's o
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
 Under Language, Swipe to decide is this device's own switch, off by default and never sent to the computer ("Swipe to decide"), and under it Read cards aloud, this device's own switch, on from the start ("Reading a card aloud").
 Under that, Show a pin on each task is this device's own switch too, on from the start ("The pin on a task's record").
-Under Show a pin on each task, Write task keys with project names is this device's own switch (`PhoneTaskKeyNames`), on by default, kept in the app's preferences beside its Theme and never sent to the computer: on, a card's head and the task record draw a key with its project's name, such as `firstmate-share-14` for `FIS-14`, and a card's head names its project in full on a line under its bar, as on the iPhone (`docs/task-keys.md`, "On the phone").
 Once the device has seen a stylus, Appearance ends with Move the message box for a stylus, this device's own switch, on from the start and never sent to the computer; off, the message box stays at the foot whatever the stylus does ("The message box and the Conversation").
 
 #### Settings pages in the computer's words

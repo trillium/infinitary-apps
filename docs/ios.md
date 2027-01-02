@@ -473,7 +473,13 @@ Its builds are Debug builds in a simulator or emulator, so its times compare bui
 ### Smooth while the crew works
 
 While the crew works, the computer pushes the task board at each task write, and nothing Home shows draws again for a push that changes nothing it shows (INF-8811, the captain's "i want the app to feel buttery smooth all the time").
-The session keeps what Home reads of the board as values of its own (`PhoneHomeReadings`): the Filter's pills, the project focus that holds, the cards the focus holds back and, for each card on the phone about a task, that task's key and what its crewmate is doing (`PhoneCardTask`), and the board's projects that name task keys (`PhoneTaskKeyNames.Projects`).
+The session keeps what Home reads of the board as values of its own (`PhoneHomeReadings`):
+the Filter's pills,
+the project focus that holds,
+the cards the focus holds back and,
+for each card on the phone about a task,
+that task's key and what its crewmate is doing (`PhoneCardTask`),
+and the board's projects that name task keys (`PhoneTaskKeyNames.Projects`).
 It works them out again when the board, the cards or the saved focus change, and Observation tells a view only when a value it reads differs, so a push that changes none of them leaves Home, its card row and the shown card's head as they were.
 It reads the board in one pass for them (`PhoneProjectFocus.tally`) and makes the widget's record from that same pass (`PhoneHomeReadings.glance`),
 so the widget's watch,

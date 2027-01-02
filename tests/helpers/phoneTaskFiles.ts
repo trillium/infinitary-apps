@@ -10,8 +10,8 @@ import { readDemoVideo } from "@core/videoFormat";
 import { fileSizeWords } from "@shared/attachments";
 import { type CardFile, cardFileId, cardFileStoredName } from "@shared/cardFiles";
 import { encodePng } from "../e2e/pictureFixtures";
-import { MOVING_BOX, movingBoxBytes } from "./mp4Fixture";
 import { phoneShownKey } from "./fork_phoneTaskKeyNames";
+import { MOVING_BOX, movingBoxBytes } from "./mp4Fixture";
 
 const TASK_ID = "phone-task-files";
 export const TASK_FILES_OLDER_TITLE = "The first draft of the letter";

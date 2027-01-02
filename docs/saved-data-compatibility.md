@@ -785,10 +785,11 @@ Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` set
 The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 ## Task keys
 
-Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, on while it is missing, so a profile with nothing chosen needs no migration, and an older build ignores the row and draws short codes.
-Every saved look writes the row, `true` while on, because a fork build from before names were on by default draws them only for a `true` row, so going back to one keeps the person's choice.
+Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row,
+on while it is missing (`docs/saved-data/fork_task-key-names-on.md`),
+so a profile with nothing chosen needs no migration,
+and an older build ignores the row and draws short codes.
 The appearance it hands a view carries `taskKeyNames` only for a view whose hello lists the `task-key-names` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
-A phone keeps its own switch on the device, `phone-task-key-names` in the iPhone app's defaults and the Android app's saved settings, on while missing.
 No stored key, event or reference changes.
 
 ## Tradeoff charts

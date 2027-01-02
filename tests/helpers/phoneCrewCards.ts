@@ -10,6 +10,7 @@ import { type ProjectSetupRowOutcome, SETUP_CARD_WORDS } from "@shared/projectSe
 import type { RequiredAction } from "@shared/requiredActions";
 import { REVIEW_CAREFULLY_WORDS } from "@shared/vocabulary";
 import { AUTHOR_MEDIA, AUTHOR_URLS, authorChange, authorDescription } from "./authorStory";
+import { raiseLongProjectCard } from "./fork_phoneTaskKeyNames";
 import { APPROVAL_CHOICES, approvalQuestion } from "./googleMcpStandIn";
 import { joinApprovalCard, raiseApprovalCard } from "./phoneApprovalCard";
 import { raiseCompareCard } from "./phoneCompareCard";
@@ -18,7 +19,6 @@ import { raiseNewVersionCard } from "./phoneNewVersion";
 import { revisingCardCommand } from "./phoneRevisingCard";
 import { phoneSwipeCommand } from "./phoneSwipeFixture";
 import { raiseTaskFiles } from "./phoneTaskFiles";
-import { raiseLongProjectCard } from "./fork_phoneTaskKeyNames";
 import { seedDelivery } from "./taskDelivery";
 
 /** Puts every card away, so a part's own card is the only one the phone shows. */

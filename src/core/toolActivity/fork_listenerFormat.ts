@@ -30,32 +30,32 @@ export function toolCallBodies(events: readonly ToolActivityEvent[], computer: s
   const logRecords = events.map((event) => {
     const where = event.computer ?? computer;
     return {
-    timeUnixNano: otlpNanos(event.at),
-    observedTimeUnixNano: otlpNanos(event.at),
-    severityNumber: event.outcome === "ok" ? SEVERITY_INFO : SEVERITY_ERROR,
-    severityText: event.outcome === "ok" ? "INFO" : "ERROR",
-    body: { stringValue: TOOL_CALL_EVENT },
-    attributes: otlpAttributes({
-      "event.name": TOOL_CALL_EVENT,
-      "event.timestamp": new Date(event.at).toISOString(),
-      "host.name": where,
-      "infinitary.computer": where,
-      // seq starts again at each start, so the start time of the call joins it.
-      "fleet_shell.call_id": `${where}-${event.at}-${event.seq}`,
-      "fleet_shell.computer": where,
-      "fleet_shell.tool": event.tool,
-      "process.exit.code": event.outcome === "ok" ? 0 : 1,
-      "fleet_shell.stdout": event.returned,
-      "infinitary.tool.kind": event.kind,
-      tool_name: event.tool,
-      "process.command_line": event.ran,
-      "infinitary.caller": event.caller,
-      success: event.outcome === "ok" ? "true" : "false",
-      duration_ms: String(event.durationMs),
-      "infinitary.tool.args": event.args,
-      "infinitary.tool.omitted": event.argsOmitted + event.returnedOmitted,
-      "infinitary.tool.pictures": event.pictures,
-    }),
+      timeUnixNano: otlpNanos(event.at),
+      observedTimeUnixNano: otlpNanos(event.at),
+      severityNumber: event.outcome === "ok" ? SEVERITY_INFO : SEVERITY_ERROR,
+      severityText: event.outcome === "ok" ? "INFO" : "ERROR",
+      body: { stringValue: TOOL_CALL_EVENT },
+      attributes: otlpAttributes({
+        "event.name": TOOL_CALL_EVENT,
+        "event.timestamp": new Date(event.at).toISOString(),
+        "host.name": where,
+        "infinitary.computer": where,
+        // seq starts again at each start, so the start time of the call joins it.
+        "fleet_shell.call_id": `${where}-${event.at}-${event.seq}`,
+        "fleet_shell.computer": where,
+        "fleet_shell.tool": event.tool,
+        "process.exit.code": event.outcome === "ok" ? 0 : 1,
+        "fleet_shell.stdout": event.returned,
+        "infinitary.tool.kind": event.kind,
+        tool_name: event.tool,
+        "process.command_line": event.ran,
+        "infinitary.caller": event.caller,
+        success: event.outcome === "ok" ? "true" : "false",
+        duration_ms: String(event.durationMs),
+        "infinitary.tool.args": event.args,
+        "infinitary.tool.omitted": event.argsOmitted + event.returnedOmitted,
+        "infinitary.tool.pictures": event.pictures,
+      }),
     };
   });
   return {

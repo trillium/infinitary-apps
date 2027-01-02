@@ -122,7 +122,12 @@ then 1,
 4 and 5 minutes,
 and a fault never changes a call's answer.
 Every call the feed keeps goes, a crewmate's placed on another computer and a window-only computer's commands included, each under the name of the computer it ran on and its caller.
-Each record also carries `fleet_shell.call_id`, `fleet_shell.computer`, `fleet_shell.tool`, `process.exit.code` (0 or 1) and the returned text as `fleet_shell.stdout`, the names the listener's Sidecar pipeline filters on and Sidecar's reader shows; the listener's 7-day file drops the returned text.
+Each record also carries `fleet_shell.call_id`,
+`fleet_shell.computer`,
+`fleet_shell.tool`,
+`process.exit.code` (0 or 1) and the returned text as `fleet_shell.stdout`,
+the names the listener's Sidecar pipeline filters on and Sidecar's reader shows;
+the listener's 7-day file drops the returned text.
 
 ## In a journey
 

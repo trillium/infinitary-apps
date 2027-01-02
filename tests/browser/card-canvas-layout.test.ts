@@ -625,7 +625,8 @@ test("a Before and After pair in a canvas stays two pictures side by side at the
   // The slider's stage would draw the pair as one split picture and take a sideways drag.
   const drawn = await inFrame(async () => {
     await Promise.all(Array.from(document.images, (each) => each.decode()));
-    for (let frame = 0; frame < 3; frame++) await new Promise((done) => requestAnimationFrame(done));
+    for (let frame = 0; frame < 3; frame++)
+      await new Promise((done) => requestAnimationFrame(done));
     return document.querySelector("[data-inf-compare-drawn]") !== null;
   }, null);
   expect(drawn).toBe(false);

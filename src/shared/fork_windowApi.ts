@@ -27,6 +27,7 @@ import type {
   AccountModelsRequest,
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
+import type { ConnectorStatus } from "./fork_connectorStatus";
 import type { ConnectorMoves } from "./fork_screenMoves";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
@@ -219,6 +220,9 @@ export type ForkWindowApi = {
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    /** Whether connected programs may read the first mate's status (Let programs read the first mate's status). */
+    connectorStatus: () => Promise<ConnectorStatus>;
+    setConnectorStatus: (on: boolean) => Promise<ConnectorStatus>;
     connectorUsage: () => Promise<ConnectorUsage>;
     setConnectorUsage: (on: boolean) => Promise<ConnectorUsage>;
     /** Whether the command and connected programs may set up accounts (docs/helper/fork_account-commands.md). */

@@ -10,6 +10,7 @@ import * as connectorShapes from "@shared/connector";
 import * as connectorWords from "@shared/connectorWords";
 import * as deviceNames from "@shared/deviceNames";
 import * as devices from "@shared/devices";
+import * as firstmateSession from "@shared/firstmateSession";
 import * as accountSetup from "@shared/fork_accountSetup";
 import * as screenMoves from "@shared/fork_screenMoves";
 import * as screenStep from "@shared/fork_screenStep";
@@ -36,6 +37,7 @@ import * as zod from "zod";
 import * as keyFile from "../accounts/fork_keyFile";
 import * as asked from "../askedFromTheCommand";
 import * as cardWords from "../axi/cardWords";
+import * as observeGate from "../observe/gate";
 import * as appTools from "../pi/appTools";
 import * as cardGate from "./cardGate";
 import * as picturedAnswer from "./fork_picturedAnswer";
@@ -69,6 +71,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/core/connector/grants.ts": grants,
   "src/core/connector/store.ts": store,
   "src/core/connector/toolRefusals.ts": toolRefusals,
+  "src/core/observe/gate.ts": observeGate,
   "src/core/pi/appTools.ts": appTools,
   "src/shared/actions.ts": actions,
   "src/shared/cardAnswers.ts": cardAnswers,
@@ -82,6 +85,7 @@ export const TOOL_LAYER_SHARES: Readonly<Record<string, object>> = {
   "src/shared/connectorWords.ts": connectorWords,
   "src/shared/deviceNames.ts": deviceNames,
   "src/shared/devices.ts": devices,
+  "src/shared/firstmateSession.ts": firstmateSession,
   "src/shared/fork_accountSetup.ts": accountSetup,
   "src/shared/fork_screenMoves.ts": screenMoves,
   "src/shared/fork_screenStep.ts": screenStep,

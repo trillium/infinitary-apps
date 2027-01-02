@@ -18,6 +18,7 @@ export const CONNECTOR_SWITCH_CHANGES = {
   "connector-moves": NEVER_A_PANELS,
   "connector-batch": NEVER_A_PANELS,
   "connector-usage": NEVER_A_PANELS,
+  "connector-status": NEVER_A_PANELS,
   "connector-accounts": NEVER_A_PANELS,
 } as const;
 
@@ -28,5 +29,6 @@ export const CONNECTOR_SWITCH_SETTINGS = {
   "connector-moves": UNREADABLE,
   "connector-batch": UNREADABLE,
   "connector-usage": UNREADABLE,
+  "connector-status": UNREADABLE,
   "connector-accounts": UNREADABLE,
 } as const;

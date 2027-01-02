@@ -893,6 +893,18 @@ export const wordsSettingsLines = {
         : // i18n-exempt: an Activity line, written in the project's own language
           `${args[0] === true ? "served" : "stopped serving"} the crew and account use read`,
   }),
+  "connector-status": wordsLine("inf:connector:status:set", {
+    area: "integrations",
+    current: "inf:connector:status:get",
+    line: "Let connected programs read the first mate's status, or stop them, as Let programs read the first mate's status does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "let" : "stopped"} connected programs read the first mate's status`,
+  }),
   "connector-accounts": wordsLine("inf:connector:account-setup:set", {
     area: "integrations",
     current: "inf:connector:account-setup:get",

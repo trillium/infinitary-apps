@@ -244,6 +244,8 @@ type Kept = {
   batchOff?: boolean;
   /** Written only while the crew and account use read is off, as `zoomOff` is (docs/usage-now.md). */
   usageOff?: boolean;
+  /** Written only while programs may not read the first mate's status, as `zoomOff` is (docs/connector.md, "The first mate's status"). */
+  statusOff?: boolean;
   /** Written only while setting up accounts is off, as `zoomOff` is (docs/helper/fork_account-commands.md). */
   accountsOff?: boolean;
   /** Written only while programs may not move what screens show, as `zoomOff` is (docs/screens.md, "Moving what a screen shows"). */
@@ -386,6 +388,7 @@ export class ConnectorStore {
   private zoomOff = false;
   private batchOff = false;
   private usageOff = false;
+  private statusOff = false;
   private accountsOff = false;
   private moveOff = false;
   private changed: () => void;
@@ -411,6 +414,7 @@ export class ConnectorStore {
     this.zoomOff = kept?.zoomOff === true;
     this.batchOff = kept?.batchOff === true;
     this.usageOff = kept?.usageOff === true;
+    this.statusOff = kept?.statusOff === true;
     this.accountsOff = kept?.accountsOff === true;
     this.moveOff = kept?.moveOff === true;
     this.settleCards();
@@ -511,6 +515,19 @@ export class ConnectorStore {
     this.save();
   }
 
+  /** Whether connected programs may read the first mate's status; on until the person turns it off (docs/connector.md, "The first mate's status"). */
+  statusOn(): boolean {
+    this.takeEdits();
+    return !this.statusOff;
+  }
+
+  setStatusOn(on: boolean): void {
+    this.takeEdits();
+    if (this.statusOff !== on) return;
+    this.statusOff = !on;
+    this.save();
+  }
+
   /**
    * Whether the `account` command and a connected program's `add_connection` may set up
    * accounts; on until the person turns it off (docs/helper/fork_account-commands.md).
@@ -538,6 +555,7 @@ export class ConnectorStore {
         zoomOff: boolean;
         batchOff: boolean;
         usageOff: boolean;
+        statusOff: boolean;
         accountsOff: boolean;
         moveOff: boolean;
         recorded: Recorded | undefined;
@@ -551,6 +569,7 @@ export class ConnectorStore {
           zoomOff: kept.zoomOff === true,
           batchOff: kept.batchOff === true,
           usageOff: kept.usageOff === true,
+          statusOff: kept.statusOff === true,
           accountsOff: kept.accountsOff === true,
           moveOff: kept.moveOff === true,
           recorded: recordedOf(kept.recorded),
@@ -589,6 +608,7 @@ export class ConnectorStore {
     this.zoomOff = file?.zoomOff ?? this.zoomOff;
     this.batchOff = file?.batchOff ?? this.batchOff;
     this.usageOff = file?.usageOff ?? this.usageOff;
+    this.statusOff = file?.statusOff ?? this.statusOff;
     this.accountsOff = file?.accountsOff ?? this.accountsOff;
     this.moveOff = file?.moveOff ?? this.moveOff;
     // A file mended after an unreadable start is compared with its own record, as `load` does.
@@ -678,6 +698,7 @@ export class ConnectorStore {
         ...(this.zoomOff ? { zoomOff: true } : {}),
         ...(this.batchOff ? { batchOff: true } : {}),
         ...(this.usageOff ? { usageOff: true } : {}),
+        ...(this.statusOff ? { statusOff: true } : {}),
         ...(this.accountsOff ? { accountsOff: true } : {}),
         ...(this.moveOff ? { moveOff: true } : {}),
         recorded: recordOf(this.services),

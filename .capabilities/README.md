@@ -50,3 +50,4 @@ When the run on main fails, it names the commit it could not place. Run `git fet
 The release note a change adds is also what people read in Settings under What's in this build: `node .capabilities/contents.mjs` prints the list a build of this checkout would carry, from the entries marked kept here and the changes not named yet.
 
 The scripts' tests: `node --test .capabilities/test/*.test.mjs`.
+| [A connected program reads the first mate's status in one call](connector-first-mate-status.md) | kept | none |

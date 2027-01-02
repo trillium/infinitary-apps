@@ -45,6 +45,11 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
       services.connector.store.setUsageOn(on);
       return { on: services.connector.store.usageOn() };
     },
+    "inf:connector:status:get": () => ({ on: services.connector.store.statusOn() }),
+    "inf:connector:status:set": (on) => {
+      services.connector.store.setStatusOn(on);
+      return { on: services.connector.store.statusOn() };
+    },
     "inf:connector:account-setup": (op) => services.connector.accountsAsked(op),
     "inf:connector:account-setup:get": () => ({ on: services.connector.store.accountsOn() }),
     "inf:connector:account-setup:set": (on) => {

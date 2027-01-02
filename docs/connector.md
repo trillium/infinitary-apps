@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 38 tools a service does what the captain does in the window:
+Through 39 tools a service does what the captain does in the window:
 decides cards,
 talks to the first mate,
 steers the crew,
@@ -33,11 +33,11 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 38 tools
+## The 39 tools
 
 | Ability | Tools |
 | --- | --- |
-| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes` |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage`, `usage_lanes`, `first_mate_status` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`), `new_task`, `start_task`, `move_task` |
@@ -46,7 +46,7 @@ A program is let in with no card when an admin program, the captain's command or
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 36 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 37 at most.
 A program the captain gave admin controls is served five more,
 which the table leaves out:
 `app_state`,
@@ -630,3 +630,36 @@ A new tool goes in `connectorTools.ts` under one of the seven abilities, or unde
 A module it imports from outside `src/core/connector/` goes in `TOOL_LAYER_SHARES` ("Reloading the tools").
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-admin` does, with its refused presses kept outside `picks` (`NEWER_KINDS` in `store.ts`).
 A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).
+
+## The first mate's status
+
+`first_mate_status`,
+in the `read` ability,
+takes no arguments and answers in one call what a program otherwise reads by opening the first mate's database and `run.log` through a shell:
+`state` (`working`,
+`idle` or `no session yet`),
+`model`,
+`context_tokens`,
+`compactions`,
+`last_compaction_at` and `last_error` (`src/core/connector/fork_statusTool.ts`).
+`context_tokens` is the input,
+cache read and cache write counts of the newest model request in the first mate's record,
+which is how large its conversation is now;
+a field the record does not hold answers null.
+`last_error` is the newest error in the record with its time and whether later turns went on, so a program can tell a past failure from the one the first mate is in now.
+The tool is read-only:
+it dispatches only `inf:observe:detail` of the first mate,
+so it shows what Settings,
+Observe shows,
+with the same redaction,
+and in a build with Observe off it says so in words.
+Settings,
+Integrations,
+Connected services shows Let programs read the first mate's status (`fork_ConnectorStatusRow.tsx`),
+on until the person turns it off;
+while it is off every call is refused in words naming it and nothing is read.
+`inf:connector:status:get` and `inf:connector:status:set` (`src/shared/channels/fork_connectorSwitches.ts`) read and set it,
+`ConnectorStore` keeps it in `connector/connector.json` as `statusOff: true` only while it is off (`docs/saved-data/fork_connector-status-switch.md`),
+words typed to the first mate can turn it (`connector-status`) but never words that came through a connected program,
+and a panel cannot.
+A home from before the switch refuses both requests, and the row stays hidden there (`src/shared/contract-changes/connector-status.md`).

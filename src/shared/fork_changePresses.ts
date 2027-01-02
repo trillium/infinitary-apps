@@ -63,6 +63,7 @@ export const FORK_CHANGE_PRESSES = {
   "inf:connector:account-setup:set": SAVED_VIEW,
   "inf:connector:batch:set": SAVED_VIEW,
   "inf:connector:moves:set": SAVED_VIEW,
+  "inf:connector:status:set": SAVED_VIEW,
   "inf:connector:usage:set": SAVED_VIEW,
   "inf:connector:zoom:set": SAVED_VIEW,
 } satisfies { [C in ViewInvokeChannel]?: PressClass<C> };

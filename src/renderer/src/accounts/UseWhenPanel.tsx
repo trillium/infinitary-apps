@@ -84,7 +84,11 @@ const TAG: React.CSSProperties = {
   border: "1px solid var(--line-2)",
   borderRadius: "var(--radius-s)",
   padding: "0 6px",
-  whiteSpace: "nowrap",
+  // A tag naming whose work a pass is for can be wider than its column, whose
+  // neighbour is the account's meters: it wraps there instead of covering them.
+  whiteSpace: "normal",
+  overflowWrap: "anywhere",
+  minWidth: 0,
   lineHeight: 1.5,
 };
 

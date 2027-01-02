@@ -12,7 +12,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeCrew, type OtherClaude } from "./claudeCrew";
-import { launchClaudeSeat, type OtherClaudeSeat, say } from "./claudeSeat";
+import { CLAUDE_SEAT_ACCOUNT, launchClaudeSeat, type OtherClaudeSeat, say } from "./claudeSeat";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -76,6 +76,9 @@ const OTHER_SEAT: OtherClaudeSeat = {
   email: "mate@example.com",
   percentRemaining: 40,
 };
+/** The names a person gives the two accounts; an email as a name is drawn under a bar. */
+const SEAT_NAME = "Personal";
+const OTHER_NAME = "Work";
 
 let launched: LaunchedApp | undefined;
 let mockProvider: MockProviderServer | undefined;
@@ -94,6 +97,14 @@ test("the first mate's card names the rule holding an account with room, and one
   launched = await launchClaudeSeat({ mockProvider: mock, otherClaude: OTHER_SEAT });
   const { app, page } = launched;
   await resizeWindow(app, page, SIZE);
+  for (const [account, name] of [
+    [CLAUDE_SEAT_ACCOUNT, SEAT_NAME],
+    [OTHER_SEAT.id, OTHER_NAME],
+  ] as const)
+    await page.evaluate(([id, to]) => window.infinitary.accounts.rename(id, to), [
+      account,
+      name,
+    ] as const);
   // The second account serves only when the captain says, so its rule alone keeps the first mate off it.
   await page.evaluate(
     (account) => window.infinitary.accounts.setUseWhen(account, { use: "say", when: [] }),
@@ -110,7 +121,7 @@ test("the first mate's card names the rule holding an account with room, and one
   // Its words name the account with room and the rule, in place of every account counted as spent.
   await expect(body).toContainText(
     ruleHeldSentence({
-      label: OTHER_SEAT.email,
+      label: OTHER_NAME,
       left: OTHER_SEAT.percentRemaining,
       by: "say",
       agents: 0,
@@ -135,10 +146,10 @@ test("the first mate's card names the rule holding an account with room, and one
   if (!pass) throw new Error("The click set no pass on the account.");
   expect(pass.for).toBe("firstmate");
   expect(others).toEqual([]);
-  await expect(feedLine(page, usedAnywayLine(OTHER_SEAT.email, pass.until))).toBeVisible({
+  await expect(feedLine(page, usedAnywayLine(OTHER_NAME, pass.until))).toBeVisible({
     timeout: 20_000,
   });
-  await expect(feedLine(page, startingWith(seatSiblingLine(OTHER_SEAT.email, "")))).toBeVisible({
+  await expect(feedLine(page, startingWith(seatSiblingLine(OTHER_NAME, "")))).toBeVisible({
     timeout: 20_000,
   });
 
@@ -153,6 +164,11 @@ test("the first mate's card names the rule holding an account with room, and one
     { timeout: 30_000 },
   );
   await expect(row.locator("[data-use-when-tag]")).toHaveText(m.settingsUseWhenTagSay());
+  // The longest tag stays in its own column, clear of the account's meters.
+  const tagBox = await row.locator("[data-use-anyway-tag]").boundingBox();
+  const metersBox = await row.getByTestId("quota-micro-meter").first().boundingBox();
+  if (!tagBox || !metersBox) throw new Error("The account's tag or its meters are not drawn.");
+  expect(tagBox.x + tagBox.width).toBeLessThanOrEqual(metersBox.x);
   await regionShot(row, picture("row-after"));
   const offer = settingRow(page, "use-anyway");
   await expect(offer.getByRole("switch", { name: m.settingsUseAnywayTitle() })).toBeChecked();
@@ -342,7 +358,9 @@ test("a task's could-not-start line names the rule holding an account with room,
   await row
     .getByRole("button", { name: m.settingsSubscriptionsRowActions({ account: OTHER_CREW.label }) })
     .click();
-  await page.locator('[data-menu-item="why-account"]').click();
+  const whyItem = page.locator('[data-menu-item="why-account"]');
+  await whyItem.click();
+  await expect(whyItem).toHaveCount(0);
   const why = page.locator(`[data-use-when-why="${OTHER_CREW.id}"]`);
   await expect(why).toContainText(
     m.settingsUseWhenWhyUsedAnyway({ who: key, time: "" }).slice(0, -2),

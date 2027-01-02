@@ -60,7 +60,8 @@ if (!chosen.length || new Set(all.map((row) => row.id)).size !== all.length) thr
 const runner = await openModuleRunner();
 const home = mkdtempSync(join(tmpdir(), "merge-score-"));
 try {
-  const { mergeQuestion, readMergeQuestion, readingState, MERGE_DECISION_DEADLINE_MS } = await runner.import<typeof import("../src/core/decisions/mergeQuestion.ts")>("/src/core/decisions/mergeQuestion.ts");
+  const { mergeQuestion, readingState, MERGE_DECISION_DEADLINE_MS } = await runner.import<typeof import("../src/core/decisions/mergeQuestion.ts")>("/src/core/decisions/mergeQuestion.ts");
+  const { readHeardFirst } = await runner.import<typeof import("../src/core/decisions/fork_heardFirst.ts")>("/src/core/decisions/fork_heardFirst.ts");
   const { MergeReadings, RADAR_READING, WORDS_READING } = await runner.import<typeof import("../src/core/decisions/mergeReadings.ts")>("/src/core/decisions/mergeReadings.ts");
   const { heldByBan, permitsMerging } = await runner.import<typeof import("../src/core/decisions/mergeWords.ts")>("/src/core/decisions/mergeWords.ts");
   const { AdaptedDecisionModel, DecisionModels } = await runner.import<typeof import("../src/core/decisions/decisionModel.ts")>("/src/core/decisions/decisionModel.ts");
@@ -205,7 +206,7 @@ try {
     }
     const rows = await each(cases, async (row) => {
       const taskId = `merge-score-${row.id}`;
-      const read = await readMergeQuestion(counted, readers, taskId, row.input, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
+      const read = await readHeardFirst(counted, readers, taskId, row.input, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
       const { readings, words } = read;
       // A ban on every merge settles the case before the merge question is asked.
       const merge = "answer" in read ? read.answer : undefined;

@@ -417,31 +417,6 @@ enum PhoneTab: CaseIterable {
     }
 }
 
-struct PhoneScreenFront: Equatable {
-    let card: String?
-    let visible: Bool
-}
-
-/// Says the front card to the computer's screens. It reads the card here, since a workspace reading it draws all of
-/// Home again at each card that comes up (docs/ios.md, "What may run on the main thread").
-private struct PhoneScreenFrontReport: ViewModifier {
-    let session: ReadOnlySession
-    let context: PhoneMessageContext
-    let active: Bool
-
-    /// Home's shown card from the computer's stack, while Home shows and no task record stands over it, and whether the
-    /// app is in the foreground: what the computer's screens hear of this one.
-    private var screenFront: PhoneScreenFront {
-        var card: String?
-        if context.cardsVisible, context.taskID == nil, case .current(let id) = context.card { card = id }
-        return PhoneScreenFront(card: card, visible: active)
-    }
-
-    func body(content: Content) -> some View {
-        content.onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
-    }
-}
-
 /// Shared shell slots. The composer has one structural identity across tabs and window layouts.
 /// Home owns its card stack; the joined workspace supplies Tasks and the message composer.
 struct PhoneWorkspace<Tasks: View, Composer: View>: View {
@@ -471,7 +446,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     @State private var messageContext: PhoneMessageContext
     @State private var rail = Rail.tasks
     @State private var panels: PhonePanelsModel
-    @State private var hats = PhoneHats()
 
     init(session: ReadOnlySession, tasks: Tasks?, composer: Composer?) {
         self.session = session; self.tasks = tasks; self.composer = composer
@@ -718,7 +692,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if let probe = PhoneMenuTapProbe.shared { PhoneMenuTapProbeReading(probe: probe).id(probe.redraws) }
         }
         .task { PhoneMenuTapProbe.shared?.install(session) }
-        .modifier(PhoneHatsHost(session: session, hats: hats))
+        .phoneWorkspaceSignals(session: session, context: messageContext) { selection = .home }
         .task(id: PhonePanelsRun(session: ObjectIdentifier(session), serves: session.servesPanels)) { await panels.run(on: session) }
         // A panel that decides for itself whether it shows runs out of sight until it says so.
         .background { PhonePanelsOutOfSight(model: panels) }
@@ -749,8 +723,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible; panels.homeVisible = visible }
-        // The card this screen shows in front, as a program reads the screens (docs/screens.md).
-        .modifier(PhoneScreenFrontReport(session: session, context: messageContext, active: scenePhase == .active))
         .modifier(PhoneCallInWorkspace(call: session.call, context: messageContext, offered: session.offersCall && !callCovered,
                                        canChange: session.canChange))
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
@@ -802,13 +774,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             guard key != nil, tasks != nil else { return }
             if paged { rail = .tasks; restoreCard() } else { selection = .tasks }
         }
-        // FORK-446: the first mate's window commands reach Home, the message box and Tasks through here.
-        .onAppear {
-            messageContext.runs.session = session
-            session.windowRuns.screen = messageContext.runs
-            messageContext.runs.goHome = { selection = .home }
-        }
-        .onDisappear { messageContext.runs.goHome = nil }
         .onChange(of: paged, initial: true) { _, paged in messageContext.cardSizeOffered = paged }
         .onChange(of: composerOnTop, initial: true) { _, top in messageContext.pencilRoom = top }
         // The Pencil's move rule hears each field's focus and what gave it, and iPadOS's own reading on each return.

@@ -47,6 +47,8 @@ import {
   rmFile,
   run,
   sh,
+  startCrashReporter,
+  startGits,
   startLoadRun,
   startSupervisor,
   startV1,
@@ -663,6 +665,91 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(starts(v1)).toHaveLength(2);
   });
 
+  // Intent (FORK-2110): on Dec 30 and 31 four switches on a home ended failed because the crash
+  // reporter of an earlier run was still alive, held by a server a task had left running.
+  it("ends a crash reporter the stopped agents left, on a switch and on a rollback, one that ignores the stop too", async () => {
+    const { w, v2 } = setup(false);
+    const v1 = join(w.apps, "Infinitary.app");
+    await ready(w, 2);
+    const left = startCrashReporter(w, v1);
+    await until(() => psFrom(v1).length === 3);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(readResult(w.apps).state).toBe("switched");
+    expect(jobBundle(w)).toBe(v2);
+    expect(alive(left)).toBe(false);
+    expect(r.stdout).toContain(`ended the crash reporter the app left running (pid ${left})`);
+
+    const stubborn = startCrashReporter(w, v2, true);
+    await until(() => psFrom(v2).length === 3);
+
+    const back = sh(w, ["rollback", ...options(w, [...probe, ...facts()])]);
+
+    expect(back.status, back.stderr + back.stdout).toBe(0);
+    expect(jobBundle(w)).toBe(v1);
+    expect(alive(stubborn)).toBe(false);
+  });
+
+  // Intent (FORK-2110, seen by FORK-2250): at 11:42 PM on Dec 31 a switch ended failed because the
+  // app's git cleanup of a repository ran past the stop. Git stopped part way can leave a lock that
+  // fails later cleanups, so the switch goes on and the cleanup finishes. The command lines are that
+  // run's own, and the second cleanup's are git's after a commit.
+  it("switches while a git cleanup outlives the agents, and leaves every git of it running", async () => {
+    const { w, v2 } = setup(false);
+    const v1 = join(w.apps, "Infinitary.app");
+    await ready(w, 2);
+    const without = ["prefetch", "loose-objects", "incremental-repack", "rerere-gc"];
+    startGits(v1, [
+      [
+        "bin",
+        ...["-C", join(w.root, "Application Support/fleet/a project/.git")],
+        ...without.flatMap((task) => ["-c", `maintenance.${task}.enabled=false`]),
+        ...["-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"],
+      ],
+      ["git-core", "gc", "--auto", "--quiet", "--no-detach", "--skip-foreground-tasks"],
+      ["git-core", "prune", "--expire", "2.weeks.ago", "--no-progress"],
+    ]);
+    startGits(v1, [
+      ["git-core", "maintenance", "run", "--auto", "--quiet", "--detach"],
+      ["git-core", "gc", "--auto", "--quiet", "--no-detach", "--skip-foreground-tasks"],
+      ["git-core", "repack", "-d", "-l", "-q", "--no-write-bitmap-index"],
+      ["git-core", "pack-objects", "--local", "--quiet", "--delta-base-offset", "--all"],
+    ]);
+    const gits = () => psFrom(v1).filter((l) => l.includes("Contents/Resources/git/"));
+    await until(() => gits().length === 7);
+    const before = gits();
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(readResult(w.apps).state).toBe("switched");
+    expect(jobBundle(w)).toBe(v2);
+    expect(psFrom(v1)).toEqual(before);
+    expect(r.stdout).toContain("left the app's git cleanup to finish");
+  });
+
+  it("still waits for a git of the app that is no cleanup, and ends no crash reporter while it runs", async () => {
+    const { w, v2 } = setup(false);
+    const v1 = join(w.apps, "Infinitary.app");
+    await ready(w, 2);
+    const reporter = startCrashReporter(w, v1);
+    const folder = join(w.root, "fleet/a project");
+    startGits(v1, [["bin", "-C", folder, "fetch", "--no-auto-maintenance", "origin"]]);
+    await until(() => psFrom(v1).length === 4);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts(), "--stop-timeout", "2"])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(1);
+    expect(readResult(w.apps).state).toBe("failed");
+    expect(jobBundle(w)).toBe(v1);
+    const log = `${r.stderr}${r.stdout}`;
+    expect(log).toContain("fetch --no-auto-maintenance origin");
+    expect(log).not.toContain("chrome_crashpad_handler");
+    expect(alive(reporter)).toBe(true);
+  });
+
   it("--wait-idle waits for nothing: the switch ends while the load run still runs", async () => {
     const { w, v2 } = setup(false);
     await ready(w, 2);
@@ -818,6 +905,28 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     );
     expect(back.status, back.stderr + back.stdout).toBe(0);
     expect(jobBundle(w)).toBe(v1);
+  });
+
+  // Intent (FORK-797): the way back a switch prints works at once. Its job writes the result before
+  // it lets go of the lock, and on a busy Mac the next command came in between and was refused.
+  it("returns only once its job let go of the lock, so a command run right after is not refused", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    const bin = join(w.root, "slow-bin");
+    mkdirSync(bin);
+    // The link to the run folder is the job's first step after its result file.
+    writeFileSync(
+      join(bin, "ln"),
+      '#!/bin/bash\n[[ "$2" != */.switch/2* ]] || sleep 3\nexec /bin/ln "$@"\n',
+    );
+    chmodSync(join(bin, "ln"), 0o755);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])], {
+      PATH: `${bin}:${process.env.PATH}`,
+    });
+
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(existsSync(join(w.apps, ".switch/lock"))).toBe(false);
   });
 
   // Intent (FORK-793): on Dec 18 a switch from fork.10 to fork.11 ended failed with fork.11 live, and

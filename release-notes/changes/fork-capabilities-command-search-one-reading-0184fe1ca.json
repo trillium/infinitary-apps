@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-command-search-one-reading-0184fe1ca",
+      "reason": "Names a landed commit in the fork's .capabilities/command-search-one-reading.md; it changes no code a person runs."
+    }
+  ]
+}

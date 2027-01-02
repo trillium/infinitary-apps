@@ -4,11 +4,12 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeSeat, say } from "./claudeSeat";
+import { answerOnStage } from "./fork_answerOnStage";
 import type { LaunchedApp } from "./launch";
 import { sdkBundledClaudeClient } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
 import { settingRow, settingsSection } from "./settings";
-import { closeOpenCards, shownCard } from "./stack";
+import { closeOpenCards } from "./stack";
 import { pressWindowKey } from "./windowKeys";
 
 /** INF-7967, started by the captain from INF-7962's answer: under a Claude Code policy that turns
@@ -50,15 +51,6 @@ function openCount(page: Page, title: string): Promise<number> {
   return page
     .evaluate(() => window.infinitary.cards.list())
     .then((cards) => cards.filter((card) => card.title === title).length);
-}
-
-/**
- * The core lists the answer card before the window hears of it: card pushes are merged over a short
- * timer (`CardBroadcast`). Its arrival in the window is what closes the conversation the message
- * opened, so a card closed inside that gap leaves the conversation on the stage.
- */
-async function answerOnStage(page: Page): Promise<void> {
-  await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible({ timeout: 30_000 });
 }
 
 // INF-10461's approved plan, part action-gate: "retire the bypass note (no bypass and no

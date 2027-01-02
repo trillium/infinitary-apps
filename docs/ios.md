@@ -187,7 +187,12 @@ A change the captain made that waits on the computer still sees every replayed s
 Cards that left while away are read into Past, and the new-card notice goes to the newest card that arrived while away and is still up, as before.
 The panels' pages hear the replayed pushes at that same point, all of them in order in one call ("Panels").
 Once a connection's catch-up shows, its replay read or its first reads answered, the phone tells a computer whose welcome lists `catch-up-shown` how long that took from its hello, which the computer keeps in its catch-up log line only (`docs/connection.md`, "The catch-up log").
-`PhoneCatchUpTests` reconnects to the test home after six board updates, a card and a reaction (`away-traffic`) and checks the board and cards change once, the board matches a fresh read, the panels hear every board update in order and the newest card list in one call, the reaction stays silent and a live one (`emote`) plays.
+`PhoneCatchUpTests` reconnects to the test home after six board updates,
+two cards and a reaction (`away-traffic`) and checks the catch-up changes the board and cards once to show every update from while away,
+counting changes up to the first that shows them all since a live update may follow it;
+the board matches a fresh read,
+the panels hear every board update in order and the newest card list in one call,
+the reaction stays silent and a live one (`emote`) plays.
 Each frame from the computer is parsed, and its board, delta, card, feed and presence payloads decoded, off the main thread (`PhoneFrame.decode`, INF-2566); the session then reads the decoded frames on the main actor in the order they arrived.
 While a page of the computer's panels hears its pushes, a push it hears, the board among them, is also read into the form the panels take there, so the panels' copy of a large board is not read again on the main thread at every task write (INF-8811).
 A read waits on the connection from the greeting until the connection ends, also while earlier frames are still being read, because URLSession keeps the computer's close code only for a read already waiting when the close arrives: a send after the close with no read waiting fails the connection without its code (INF-6476).
@@ -2957,10 +2962,13 @@ each one adds a layer to the value a body builds,
 and `PhoneWorkspace.body` stands under everything Home first draws,
 so a group of signals it needs goes into one named `ViewModifier`,
 as `PhoneChromeSignals` and `PhoneCallInWorkspace` do.
+What the fork adds to the workspace goes in `PhoneWorkspaceSignals` (`fork_PhoneWorkspaceSignals.swift`), never on that body,
+and `phoneWorkspaceSignals` boxes the workspace's tabs in `AnyView` with it,
+so each later modifier copies a pointer in place of about 14 KB.
 `SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`),
 so a view that outgrows it ends the app in the first journey that draws it,
 with Swift's type decoding at the top of the crash log and the view's own name under it.
-The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run,
+The journeys' Debug build needs about 50 KB more for Home's first card than the Release build people run,
 so they reach the limit first;
 `PhoneMainStackTests` holds the app under test to a phone's size.
 
@@ -3955,7 +3963,15 @@ Before the gate starts any phone work, `scripts/phone-activity.ts` publishes a p
 Each invocation owns one uniquely named JSON file containing only `schemaVersion: 1`, its `pid` and `processStartedAt`, the normalized `LC_ALL=C TZ=UTC /bin/ps -o lstart=` reading for that PID.
 The supervisor stays alive through teardown and removes only its own file after cleanup; this is activity reporting, with no lock, admission wait, heartbeat or age expiry.
 The paired reader is dotfiles-private's `hosts/PHONE_ACTIVITY.md` contract and idle-reboot watchdog; producer and reader must merge together before the lock removals are complete.
-A dealt job's gate step is stopped at 30 minutes, inside the job's 179 (34 for its own run plus 145 for a wait behind another project's check job), or 191 (46 for its own run) for the first job of a check dealt into several jobs, which builds and uploads the app before its gate, so an over-long gate fails the job and still keeps its results; the phone release's dealt jobs keep the same limits, and a job dealt nothing keeps its gate step's 90 minutes.
+A dealt job's gate step is stopped at 30 minutes,
+inside the job's 360:
+34 for its own run,
+or 46 for the first job of a check dealt into several jobs,
+which builds and uploads the app before its gate,
+and the rest for a wait behind another project's check job and crew runs on the same phone Mac,
+so an over-long gate fails the job and still keeps its results;
+the phone release's dealt jobs keep the same limits,
+and a job dealt nothing keeps its gate step's 90 minutes.
 Both sequential and parallel device lanes must finish within that same limit.
 Two full checks at once, one on each of the Mac mini's virtual Macs, starve each other: their parts ran past XCTest's 20-minute allowance, and one check ran past the 90 minutes too (INF-2052).
 Xcode collects no diagnostics after a failed test (`-collect-test-diagnostics never`), since its collection held each failed part for ten minutes and the gate keeps its own failure logs (INF-2052).

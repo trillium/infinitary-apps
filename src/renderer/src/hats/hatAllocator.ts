@@ -440,6 +440,10 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     if (line.code) blocks.set(line.code.block, [...(blocks.get(line.code.block) ?? []), line]);
     else if (line.inFrame)
       framed.set(line.inFrame.frame, [...(framed.get(line.inFrame.frame) ?? []), line]);
+  // A take in a page runs in the page's own order, so its editor keeps that order and not the one down the window:
+  // a body in two columns draws its second column's lines at the heights of its first's.
+  for (const own of framed.values())
+    own.sort((a, b) => (a.inFrame?.index ?? 0) - (b.inFrame?.index ?? 0));
   const pageLines = readOnly.filter((line) => !line.code && !line.inFrame);
   // A take over several lines of the window's own text selects in the page, across the editors its lines are split into.
   const windowOwn = readOnly.filter((line) => !line.inFrame);

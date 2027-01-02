@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "screen-moves-journey-names-a-refused-scroll",
+      "reason": "Internal: the screen moves journey checks that each scroll it asks the terminal command for was done, so a scroll a busy computer refused fails with the command's own words instead of a wrong place read later; nothing a person sees changes."
+    }
+  ]
+}

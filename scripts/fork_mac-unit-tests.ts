@@ -9,4 +9,6 @@ export const FORK_MAC_UNIT_FILES = [
   "tests/fork_app-switch-hold.test.ts",
   // The same switch among real load runs: the Mac's ps, plutil and the compiled run supervisor.
   "tests/fork_app-switch-load-runs.test.ts",
+  // The name a home in a versioned folder sends its app under: the Mac's own tar and codesign.
+  "src/core/devices/fork_sentAppName.integration.test.ts",
 ] as const;

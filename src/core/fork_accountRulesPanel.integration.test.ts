@@ -111,7 +111,7 @@ describe("the account rules a panel reads, through the whole core", () => {
     try {
       await asked("account-use-when", { accountId: M, rule: { use: "say", when: [] } });
       expect(heard).toHaveLength(1);
-      await asked("allowed-models", { account: TWO, models: ["fable"] });
+      await asked("allowed-models", { account: TWO, models: ["opus"] });
       expect(heard).toHaveLength(2);
     } finally {
       off();

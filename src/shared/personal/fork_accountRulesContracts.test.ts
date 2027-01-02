@@ -1,5 +1,5 @@
-import { describe, expectTypeOf, it } from "vitest";
-import type { PanelAccountRulesView } from "../fork_accountRules";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import { type PanelAccountRulesView, panelAccountRulesSchema } from "../fork_accountRules";
 import type { PanelAccountRules } from "./contracts";
 
 /**
@@ -8,7 +8,19 @@ import type { PanelAccountRules } from "./contracts";
  * schema cannot reach a panel while its types deny it.
  */
 describe("the panel type of claude.rules", () => {
-  it("is the schema's own shape", () => {
+  it("is the schema's own shape, and a value of it passes the schema", () => {
     expectTypeOf<PanelAccountRulesView>().toEqualTypeOf<PanelAccountRules>();
+    const read: PanelAccountRules = {
+      modelRulesOn: true,
+      accounts: [
+        {
+          accountLabel: "Account 2",
+          where: "on Studio",
+          useWhen: { use: "rules", when: [{ k: "hours", from: 9, to: 17, days: "weekdays" }] },
+          modelRules: { runsOnly: ["claude-fable-*"] },
+        },
+      ],
+    };
+    expect(panelAccountRulesSchema.parse(read)).toEqual(read);
   });
 });

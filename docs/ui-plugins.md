@@ -281,7 +281,13 @@ re-read on `project_map_changed`,
 on a project coming or going,
 and on a task change that may move what it draws (`docs/project-stages.md`,
 "The canvas").
-The fork added `claude.rules` over `inf:models:rules:panel`: each Claude account's Use when rule, model rules and the computer its sign-in is on, read only, re-read on `inf:models:changed`, which a Use when save sends too (`docs/fork_account-models.md`, "What a panel reads").
+The fork added `claude.rules` over `inf:models:rules:panel`:
+each Claude account's Use when rule,
+model rules and the computer its sign-in is on,
+read only,
+re-read on `inf:models:changed`,
+which a Use when save sends too (`docs/fork_account-models.md`,
+"What a panel reads").
 A card may declare it too, since cards take the same list of names.
 The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
 The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.

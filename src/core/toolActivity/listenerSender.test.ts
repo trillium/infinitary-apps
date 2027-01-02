@@ -91,8 +91,14 @@ type LogBody = {
     }[];
   }[];
 };
+function firstHit(): Hit {
+  const hit = hits[0];
+  if (!hit) throw new Error("the listener received nothing");
+  return hit;
+}
 function attributesOf(hit: Hit): Record<string, string> {
-  const record = (hit.body as LogBody).resourceLogs[0].scopeLogs[0].logRecords[0];
+  const record = (hit.body as LogBody).resourceLogs[0]?.scopeLogs[0]?.logRecords[0];
+  if (!record) throw new Error("the body holds no log record");
   return Object.fromEntries(
     record.attributes.map((a) => [a.key, Object.values(a.value)[0] as string]),
   );
@@ -104,13 +110,13 @@ describe("the listener sender", () => {
     call();
     await until(() => hits.length > 0);
     expect(hits).toHaveLength(1);
-    expect(hits[0].auth).toBe(`Bearer ${TOKEN}`);
-    expect(hits[0].url).toBe("/v1/logs");
-    const body = hits[0].body as LogBody;
-    expect(body.resourceLogs[0].scopeLogs[0].logRecords[0].body.stringValue).toBe(
+    expect(firstHit().auth).toBe(`Bearer ${TOKEN}`);
+    expect(firstHit().url).toBe("/v1/logs");
+    const body = firstHit().body as LogBody;
+    expect(body.resourceLogs[0]?.scopeLogs[0]?.logRecords[0]?.body.stringValue).toBe(
       "infinitary.tool.call",
     );
-    expect(attributesOf(hits[0])).toMatchObject({
+    expect(attributesOf(firstHit())).toMatchObject({
       "event.name": "infinitary.tool.call",
       "host.name": "mini1",
       "infinitary.caller": "FORK-1171",
@@ -125,7 +131,7 @@ describe("the listener sender", () => {
     start();
     call({ ok: false, returned: "exit 2\nno such task" });
     await until(() => hits.length > 0);
-    expect(attributesOf(hits[0])).toMatchObject({
+    expect(attributesOf(firstHit())).toMatchObject({
       success: "false",
       "infinitary.tool.returned": "exit 2\nno such task",
     });
@@ -140,7 +146,7 @@ describe("the listener sender", () => {
       returned: `Authorization: Bearer ${key}`,
     });
     await until(() => hits.length > 0);
-    const sent = JSON.stringify(hits[0].body);
+    const sent = JSON.stringify(firstHit().body);
     expect(sent).not.toContain(key);
     expect(sent).not.toContain(TOKEN);
   });

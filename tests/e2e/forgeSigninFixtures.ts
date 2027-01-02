@@ -63,6 +63,11 @@ export type ArrangeOptions = {
   keptHere?: boolean;
   /** The host the app's git endpoint reaches for every host (`INFINITARY_GIT_UPSTREAM_URL`). */
   gitUpstream?: string;
+  /**
+   * "Use GitHub CLI for GitHub" stays on. These journeys test the app's own
+   * sign-in, so it starts off unless a journey asks for it.
+   */
+  useGitHubCli?: boolean;
 };
 
 export async function arrangeSignin(
@@ -73,6 +78,7 @@ export async function arrangeSignin(
     githubCli,
     claude = false,
     gitUpstream,
+    useGitHubCli = false,
   }: ArrangeOptions,
   scenarios: readonly Scenario[],
 ): Promise<ArrangedSignin> {
@@ -123,6 +129,8 @@ export async function arrangeSignin(
       addedAt: 3,
     });
   }
+  if (!useGitHubCli)
+    db.prepare("INSERT INTO settings (key, value) VALUES ('use-github-cli', 'false')").run();
   db.close();
   if (signedIn) seedGitHubSignIn(userDataDir);
 

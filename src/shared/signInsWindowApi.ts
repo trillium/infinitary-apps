@@ -190,7 +190,7 @@ export type SignInsApi = {
     /** A host's projects, and whether the listing read them all. */
     projects: (host: string) => Promise<ForgeProjectListing>;
     list: () => Promise<ForgesView>;
-    /** The Use GitHub CLI for GitHub setting and each computer's last try (`github-cli-preferred.md`). */
+    /** Each computer's last try at GitHub CLI for its GitHub row (`github-cli-preferred.md`). */
     cliPreference: () => Promise<GitHubCliPreferenceView>;
     signIn: {
       (host: string): Promise<ForgeSignInFlow>;

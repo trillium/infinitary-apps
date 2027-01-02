@@ -1,3 +1,3 @@
-Adds the requests `inf:settings:github-cli:get` and `inf:settings:github-cli:set`, the setting Use GitHub CLI for GitHub, and `inf:forges:cli-preference`, which reads the setting and each computer's last try at GitHub CLI for its GitHub row.
+Adds the requests `inf:settings:github-cli:get` and `inf:settings:github-cli:set`, the setting Use GitHub CLI for GitHub, and `inf:forges:cli-preference`, which reads each computer's last try at GitHub CLI for its GitHub row.
 Adds the order `inf:sign-ins:forge-prefer-cli`, which proves GitHub CLI on a computer that runs work and only then replaces its github.com sign-in and deletes the app's saved token there; the answer names the check that kept the sign-in and never carries a token.
 A computer without the change is sent no such order and keeps its sign-in, and a view of a home without it draws no such setting.

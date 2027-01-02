@@ -1795,7 +1795,7 @@
   "settingsIntegrationsThroughCli": "through GitHub CLI",
   "settingsIntegrationsTitle": "Integrations",
   "settingsIntegrationsUseGitHubCli": "Use GitHub CLI for GitHub",
-  "settingsIntegrationsUseGitHubCliDescription": "Each computer signs in to github.com through its own GitHub CLI, so Infinitary makes no further GitHub tokens. A computer switches only after its GitHub CLI answers as the same account, holds repo, workflow and read:org access, and can read and push to a repository it works on. Turning this off changes no sign-in.",
+  "settingsIntegrationsUseGitHubCliDescription": "Each computer uses its own GitHub CLI for GitHub once that works there. Turning this off changes no sign-in.",
   "settingsIntegrationsUseOnUnread": "Couldn't be read. Choose again",
   "settingsIntegrationsYourPanel": "your panel",
   "settingsKeepHomeBoth": "{home} and {other} both say they run your first mate with the same number.",

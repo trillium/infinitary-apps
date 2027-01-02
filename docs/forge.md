@@ -892,14 +892,15 @@ with small hooks in `services.ts`,
   workflow and read:org (`missing-access`;
   write:org or admin:org covers read:org),
   a repository to try (`no-repository`),
-  readable (`cannot-read`) and push permission (`no-push`).
+  readable (`cannot-read`) and push permission (`no-push`);
+  GitHub refusing GitHub CLI's token is `refused`.
   Only then `ForgeSignIns.signInWithCli` replaces the row in place, never signing out first; a refused sign-in is repaired the same way.
   A sign-in already through GitHub CLI passes the same checks with no replacement,
   so a restart shows the pass again and GitHub's refusal of GitHub CLI's token is found;
   it is proved again at most once an hour by a report.
   The saved token is deleted by that call and confirmed gone (`ForgeSignIns.savedTokenGone`); a token that remains is `token-remains` and the row stays under retry.
 - **A failed check** keeps the present sign-in, logs why without any token, and retries after 1, 5, 15, 30 and 60 minutes (`GITHUB_CLI_RETRY_MS`).
-- **Its row**: Settings -> Integrations shows the switch above the home group and, under each github.com row, "GitHub CLI passed at <date and time>" or "Kept the present sign-in: ..."
+- **Its row**: Settings -> Integrations shows the switch above the home group and, under each github.com row of a computer that holds a github.com sign-in, "GitHub CLI passed at <date and time>" or the check that kept the present sign-in, each fact said once, with when the next try is due
   (`inf:forges:cli-preference`, read once for all rows).
   Each pass and each kept sign-in is also a dated line in the code host's health log.
 - **The card**:
@@ -911,13 +912,19 @@ with small hooks in `services.ts`,
   while that card waits,
   the computer is tried again at each retry wait,
   so `gh auth login` is picked up.
+  A newly added computer whose setup card asks for its first GitHub sign-in is tried the same way, as if a card waited.
+  A sign-in that reads ok by the time GitHub CLI has been tried raises no card, even when the app's old saved token would not go.
   A sign-in already through GitHub CLI that GitHub refused raises the card as it does with the setting off.
+  The preference covers a computer's first github.com account only:
+  a card that names one of several accounts is raised as it is with the setting off.
 - GitHub Enterprise, GitLab, Bitbucket, the approval rules on GitHub writes and the integration row are unchanged.
 - `src/core/forge/fork_preferGitHubCli.test.ts` proves it with a scripted GitHub CLI;
   `tests/e2e/forge-seam.spec.ts` runs at the setting's default,
   on,
   and passes because `tests/e2e/launch.ts` hides GitHub CLI;
   it asserts the seam only for a launch with no GitHub CLI.
+  The sign-in journeys (`forgeSigninFixtures.ts`, `arrangeSignin`) seed the setting off, since they test the app's own sign-in;
+  `useGitHubCli: true` keeps it on for a journey that wants it.
 
 ## GitLab sign-in and projects
 

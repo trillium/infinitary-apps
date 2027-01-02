@@ -536,7 +536,7 @@ export const signInChannels = {
     request: z.tuple([z.string().min(1).max(2000), DEVICE]),
     response: forgeCliSignInResultSchema,
   },
-  // The setting and each computer's last try at GitHub CLI, for its GitHub row (`github-cli-preferred.md`).
+  // Each computer's last try at GitHub CLI, for its GitHub row (`github-cli-preferred.md`).
   "inf:forges:cli-preference": {
     effect: "read",
     surface: "core",

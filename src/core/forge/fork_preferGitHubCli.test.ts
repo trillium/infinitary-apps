@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { PreferGitHubCli, switchToGitHubCli } from "./fork_preferGitHubCli";
+import { PreferGitHubCli, type SeenRow, switchToGitHubCli } from "./fork_preferGitHubCli";
 import type { GitHubCli, GitHubCliToken } from "./githubCli";
 import {
   type ForgeSignInProvider,
@@ -303,7 +303,7 @@ describe("the home's schedule over its computers", () => {
     w: World,
     options: {
       enabled?: () => boolean;
-      said?: { row: { login: string | null; way?: "cli" } | null; githubCli: boolean } | null;
+      said?: { row: SeenRow | null; githubCli: boolean } | null;
       asked?: unknown[];
       answer?: () => unknown;
     } = {},
@@ -317,7 +317,9 @@ describe("the home's schedule over its computers", () => {
       home: w.deps,
       homeRow: () => {
         const row = w.forges.view().signIns.find((entry) => entry.host === HOST);
-        return row ? { login: row.login, ...(row.way ? { way: row.way } : {}) } : null;
+        return row
+          ? { login: row.login, state: row.state, ...(row.way ? { way: row.way } : {}) }
+          : null;
       },
       computers: {
         ids: () => ["mini1"],
@@ -469,6 +471,56 @@ describe("the home's schedule over its computers", () => {
     s.fires[0]?.();
     await vi.waitFor(() => expect(w.forges.wayOf(HOST)).toBe("cli"));
     expect(s.prefer.view().rows[0]).toMatchObject({ computer: null, outcome: { ok: true } });
+    s.prefer.stop();
+  });
+
+  it("raises no card for a sign-in that works, though its old saved token would not go", async () => {
+    const w = world({ oldAccepted: false });
+    w.store.write(HOST, { token: OLD, scopes: ["repo"], login: "octo", createdAt: 1 });
+    const real = secretsSignInValues(w.secrets.keys);
+    w.forges.keepValuesIn({
+      ...real,
+      kind: real.kind,
+      keep: real.keep.bind(real),
+      use: real.use.bind(real),
+      ...(real.reserve ? { reserve: real.reserve.bind(real) } : {}),
+      forget: async () => false,
+    });
+    await w.forges.move();
+    await w.forges.checkHealth();
+    expect(w.forges.view().signIns[0]?.state).toBe("needs_reauth");
+    const s = schedule(w, { said: null });
+
+    expect(await s.prefer.beforeCard(HOST)).toMatchObject({ signedIn: true });
+    expect(s.prefer.view().rows[0]).toMatchObject({ outcome: { ok: false, check: "token-remains" } });
+    s.prefer.stop();
+  });
+
+  it("tries a computer with no GitHub sign-in while its setup card asks for one, and not otherwise", async () => {
+    const w = world();
+    await signedInTheApp(w);
+    const s = schedule(w, { said: { row: null, githubCli: true } });
+
+    s.prefer.reported("mini1");
+    await Promise.resolve();
+    expect(s.asked).toEqual([]);
+
+    s.prefer.reported("mini1", true);
+    await vi.waitFor(() => expect(s.asked).toEqual([{ host: HOST, login: null, repos: ["octo/on-mini1"] }]));
+    s.prefer.stop();
+  });
+
+  it("draws no row for a computer that no longer holds a GitHub sign-in", async () => {
+    const w = world();
+    await signedInTheApp(w);
+    const said = { row: { login: "octo" } as SeenRow | null, githubCli: true };
+    const s = schedule(w, { said });
+    s.prefer.reported("mini1");
+    await vi.waitFor(() => expect(s.prefer.view().rows.map((row) => row.computer)).toEqual(["mini1"]));
+
+    said.row = null;
+
+    expect(s.prefer.view().rows).toEqual([]);
     s.prefer.stop();
   });
 

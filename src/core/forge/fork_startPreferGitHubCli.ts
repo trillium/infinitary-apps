@@ -36,6 +36,8 @@ export function startHomePreferGitHubCli(options: {
   work: Pick<WorkDevices, "ask" | "inReach" | "version">;
   devices: { hearSignIns: (heard: (deviceId: string) => void) => void };
   repos: { list: () => readonly (ForgeRepo & { runsOn?: string | null })[] };
+  /** Whether a computer's setup card is on the stack, which asks for its first GitHub sign-in. */
+  setupCardUp: (deviceId: string) => boolean;
   hostCards: { cliFirst?: (host: string, deviceId?: string) => Promise<TriedFirst> | undefined };
 }): PreferGitHubCli {
   const computers = options.signIns;
@@ -63,7 +65,7 @@ export function startHomePreferGitHubCli(options: {
     },
     homeRow: () => {
       const row = options.forges.view().signIns.find((entry) => entry.host === GITHUB_COM);
-      return row ? { login: row.login, ...(row.way ? { way: row.way } : {}) } : null;
+      return row ? { login: row.login, state: row.state, ...(row.way ? { way: row.way } : {}) } : null;
     },
     computers: {
       ids: computers.deviceIds,
@@ -72,7 +74,9 @@ export function startHomePreferGitHubCli(options: {
         if (!signIns?.forges) return null;
         const row = rowOf(signIns);
         return {
-          row: row ? { login: row.login, ...(row.way ? { way: row.way } : {}) } : null,
+          row: row
+            ? { login: row.login, state: row.state, ...(row.way ? { way: row.way } : {}) }
+            : null,
           githubCli: signIns.forges.githubCli === true,
         };
       },
@@ -86,7 +90,9 @@ export function startHomePreferGitHubCli(options: {
     health: (host, line) => options.forges.noteHealth(host, line),
     log: (line) => console.info(line),
   });
-  options.devices.hearSignIns((deviceId) => prefer.reported(deviceId));
+  options.devices.hearSignIns((deviceId) =>
+    prefer.reported(deviceId, options.setupCardUp(deviceId)),
+  );
   options.hostCards.cliFirst = (host, deviceId) => prefer.beforeCard(host, deviceId);
   const timer = setTimeout(() => prefer.runAll(), START_AFTER_MS);
   timer.unref();

@@ -787,7 +787,7 @@ export function forgeSignInCard(
     };
     /** The title names this computer, as a card for one of several accounts does. */
     here?: boolean;
-    /** GitHub CLI is here but signed out, and was tried first (`startPreferGitHubCli`): the card asks for its sign-in too. */
+    /** GitHub CLI is here but signed out, and was tried first (`startHomePreferGitHubCli`): the card asks for its sign-in too. */
     askGh?: boolean;
   } = {},
 ): HostCard {

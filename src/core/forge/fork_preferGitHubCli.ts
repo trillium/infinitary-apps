@@ -109,16 +109,16 @@ export async function switchToGitHubCli(
   // only the replacement is skipped, and a saved token left behind is still to go.
   const already = deps.forges.wayOf(host) === "cli";
   if (already && !(await goneAfter()))
-    // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+    // i18n-exempt: fork-only English, shown in Settings and written to logs
     return fail("token-remains", "the app's own saved GitHub token is still held");
   const program = deps.cli.find();
-  // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+  // i18n-exempt: fork-only English, shown in Settings and written to logs
   if (!program) return fail("gh-missing", "GitHub CLI is not installed on this computer");
   const asked = await deps.cli
     .token(program, host)
     .catch((): { problem: "failed"; reason: string } => ({
       problem: "failed",
-      // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+      // i18n-exempt: fork-only English, shown in Settings and written to logs
       reason: "GitHub CLI could not be asked",
     }));
   if (!("token" in asked)) {
@@ -134,7 +134,7 @@ export async function switchToGitHubCli(
   if (!reading) return fail("refused", `no sign-in is offered for ${host}`);
   if (reading.state === "rejected")
     return fail("refused", `${host} refused the sign-in GitHub CLI holds`);
-  // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+  // i18n-exempt: fork-only English, shown in Settings and written to logs
   if (reading.state !== "ok") return fail("gh-unreachable", `${host} could not be reached`);
   if (request.login && reading.login.toLowerCase() !== request.login.toLowerCase())
     return fail(
@@ -144,10 +144,10 @@ export async function switchToGitHubCli(
     );
   const lacking = missingGitHubCliScopes(reading.scopes ?? []);
   if (lacking.length > 0)
-    // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+    // i18n-exempt: fork-only English, shown in Settings and written to logs
     return fail("missing-access", `GitHub CLI's access lacks ${lacking.join(", ")}`, reading.login);
   if (request.repos.length === 0)
-    // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+    // i18n-exempt: fork-only English, shown in Settings and written to logs
     return fail("no-repository", "no repository this computer works on to check", reading.login);
   let readable = false;
   let unreachable = false;
@@ -167,14 +167,14 @@ export async function switchToGitHubCli(
     if (readable)
       return fail(
         "no-push",
-        // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+        // i18n-exempt: fork-only English, shown in Settings and written to logs
         "GitHub CLI can read but not push to the repositories checked",
         reading.login,
       );
     return unreachable
-      ? // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+      ? // i18n-exempt: fork-only English, shown in Settings and written to logs
         fail("gh-unreachable", `${host} could not be reached to check a repository`, reading.login)
-      : // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+      : // i18n-exempt: fork-only English, shown in Settings and written to logs
         fail("cannot-read", "GitHub CLI cannot read the repositories checked", reading.login);
   }
   if (already) return { ok: true, login: reading.login, repo: proved, switched: false };
@@ -194,12 +194,15 @@ export async function switchToGitHubCli(
   if (!(await goneAfter()))
     return fail(
       "token-remains",
-      // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+      // i18n-exempt: fork-only English, shown in Settings and written to logs
       "the sign-in now goes through GitHub CLI, but the app's saved token is still held",
       reading.login,
     );
   return { ok: true, login: reading.login, repo: proved, switched: true };
 }
+
+/** A computer's github.com row as last read: who, how, and whether the host accepts it. */
+export type SeenRow = { login: string | null; way?: "cli"; state?: string };
 
 /** One computer's schedule: the tries it has failed and when the next is due. */
 type Standing = {
@@ -216,7 +219,7 @@ export type PreferComputers = {
   ids: () => string[];
   /** The computer's last report of its GitHub row, and whether GitHub CLI is there. */
   said: (deviceId: string) => {
-    row: { login: string | null; way?: "cli" } | null;
+    row: SeenRow | null;
     githubCli: boolean;
   } | null;
   /** Whether that computer's build takes `inf:sign-ins:forge-prefer-cli`. */
@@ -228,7 +231,7 @@ export type PreferComputers = {
 export type PreferOptions = {
   enabled: () => boolean;
   home: SwitchDeps;
-  homeRow: () => { login: string | null; way?: "cli" } | null;
+  homeRow: () => SeenRow | null;
   computers: PreferComputers;
   /** The `owner/name` repositories a computer works on, the home's own for null. */
   repos: (computer: string | null) => string[];
@@ -272,10 +275,12 @@ export class PreferGitHubCli {
     return held;
   }
 
-  /** What Settings draws: the setting and each computer's last try. */
+  /** What Settings draws: each computer's last try, for a computer that still holds a github.com sign-in. */
   view(): GitHubCliPreferenceView {
     return {
-      rows: [...this.standing.values()].flatMap((held) => (held.row ? [held.row] : [])),
+      rows: [...this.standing.values()].flatMap((held) =>
+        held.row && this.rowOf(held.row.computer) ? [held.row] : [],
+      ),
     };
   }
 
@@ -299,11 +304,16 @@ export class PreferGitHubCli {
     }
   }
 
-  /** A computer reported its sign-ins: tried now unless a failed try is waiting out its delay. */
-  reported(deviceId: string): void {
+  /**
+   * A computer reported its sign-ins: tried now unless a failed try is waiting out its delay.
+   * While its setup card asks for a sign-in, a computer with none is tried as if a "Sign in to GitHub" card waited.
+   */
+  reported(deviceId: string, setupCardUp = false): void {
     if (this.stopped || !this.options.enabled()) return;
-    if (this.standing.get(deviceId)?.timer) return;
-    void this.tryComputer(deviceId, this.standing.get(deviceId)?.cardWaiting);
+    const held = this.standingOf(deviceId);
+    if (setupCardUp) held.cardWaiting = true;
+    if (held.timer) return;
+    void this.tryComputer(deviceId, held.cardWaiting);
   }
 
   stop(): void {
@@ -327,14 +337,16 @@ export class PreferGitHubCli {
     held.cardWaiting = true;
     return this.tryComputer(computer, true).then(() => {
       const row = this.standing.get(this.keyOf(computer))?.row;
+      // A sign-in that now reads ok is made, whatever the try answered: a token left behind or another
+      // way back in must not raise a card for a sign-in that works.
       return {
-        signedIn: row?.outcome.ok === true,
+        signedIn: row?.outcome.ok === true || this.rowOf(computer)?.state === "ok",
         askGh: row?.outcome.ok === false && row.outcome.check === "gh-signed-out",
       };
     });
   }
 
-  private rowOf(computer: string | null): { login: string | null; way?: "cli" } | null {
+  private rowOf(computer: string | null): SeenRow | null {
     return computer === null
       ? this.options.homeRow()
       : (this.options.computers.said(computer)?.row ?? null);
@@ -356,13 +368,13 @@ export class PreferGitHubCli {
 
   private async run(computer: string | null, held: Standing, forCard: boolean): Promise<void> {
     const { computers } = this.options;
-    let row: { login: string | null; way?: "cli" } | null;
+    let row: SeenRow | null;
     if (computer === null) row = this.options.homeRow();
     else {
       const said = computers.said(computer);
       if (!said || !computers.takes(computer)) return;
       if (!said.githubCli && said.row) {
-        // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+        // i18n-exempt: fork-only English, shown in Settings and written to logs
         this.fail(computer, held, "gh-missing", "GitHub CLI is not installed on this computer");
         return;
       }
@@ -386,13 +398,13 @@ export class PreferGitHubCli {
     try {
       if (computer === null) answer = await switchToGitHubCli(this.options.home, request);
       else if (!computers.inReach(computer)) {
-        // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+        // i18n-exempt: fork-only English, shown in Settings and written to logs
         this.fail(computer, held, "gh-unreachable", "this computer is out of reach");
         return;
       } else {
         const parsed = githubCliProofResultSchema.safeParse(await computers.ask(computer, request));
         if (!parsed.success) {
-          // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+          // i18n-exempt: fork-only English, shown in Settings and written to logs
           this.fail(computer, held, "gh-unreachable", "this computer answered in an unknown shape");
           return;
         }
@@ -403,7 +415,7 @@ export class PreferGitHubCli {
         computer,
         held,
         "gh-unreachable",
-        // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+        // i18n-exempt: fork-only English, shown in Settings and written to logs
         caught instanceof Error ? caught.message.slice(0, 200) : "the try did not finish",
       );
       return;
@@ -420,7 +432,7 @@ export class PreferGitHubCli {
         outcome: { ok: true, login: answer.login, repo: answer.repo },
       };
       this.log(
-        // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+        // i18n-exempt: fork-only English, shown in Settings and written to logs
         `${computer ?? "home"}: GitHub CLI passed${answer.switched ? " and the sign-in was replaced" : ""}`,
       );
       return;

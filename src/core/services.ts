@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { deviceSetupCardId } from "@shared/deviceSetup";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
 import { saidLine } from "@shared/i18n/said";
@@ -1284,6 +1285,7 @@ async function buildServices(
     work: workDevices,
     devices: homeDevices,
     repos,
+    setupCardUp: (deviceId) => supervisor.cards.get(deviceSetupCardId(deviceId)) !== undefined,
     hostCards: supervisor.cards.hostCards,
   });
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).

@@ -263,6 +263,29 @@ describe("host cards", () => {
     cards.dispose();
   });
 
+  it("does not try GitHub CLI for a card that names one of several accounts, so the task's own account still gets its card", () => {
+    const { make } = setup();
+    const cards = make();
+    const tried: (string | undefined)[] = [];
+    cards.hostCards.cliFirst = (_host, deviceId) => {
+      tried.push(deviceId);
+      return Promise.resolve({ signedIn: true, askGh: false });
+    };
+    cards.hostCards.addForgeSignInCard("card-cli-account", "github.com", "GitHub (mona)", 0, {
+      there: {
+        deviceId: "mini1",
+        project: "Hello",
+        place: { label: "Mac mini", where: "on Mac mini", who: "Mac mini" },
+        account: "mona",
+      },
+    });
+    cards.hostCards.addForgeSignInCard("card-cli-here", "github.com", "GitHub", 0, { here: true });
+    expect(tried).toEqual([]);
+    expect(cards.get("card-cli-account")).toBeDefined();
+    expect(cards.get("card-cli-here")).toBeDefined();
+    cards.dispose();
+  });
+
   it("asks to sign in again where projects live, naming how many pull requests wait on it", () => {
     const { make } = setup();
     const cards = make();

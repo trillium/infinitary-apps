@@ -33,7 +33,7 @@ import type { RepoView } from "@shared/repos";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChipLead } from "../accounts/BrandMark";
 import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
@@ -1431,10 +1431,16 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
           }
           foot={homeFoot}
         >
-          {codeHosts.map((integration) =>
-            connectionBlock(integration, { codeHost: true, where: homeWhere }),
-          )}
-          <GitHubCliProofLine computer={null} view={cliPreference} />
+          {codeHosts.map((integration) => (
+            <Fragment key={integration.id}>
+              {connectionBlock(integration, { codeHost: true, where: homeWhere })}
+              {integration.kind === "github" &&
+                (integration.host ?? INTEGRATIONS_SIGN_IN_HOST) === "github.com" &&
+                drawsSignIn(integration) && (
+                <GitHubCliProofLine computer={null} view={cliPreference} />
+              )}
+            </Fragment>
+          ))}
         </ComputerGroup>
         <DeviceForgeRows cliPreference={cliPreference} />
       </section>

@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `src/core/forge/fork_preferGitHubCli.ts` `src/core/forge/fork_startPreferGitHubCli.ts` `src/shared/fork_githubCliPreference.ts` `src/core/forge/githubCli.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
+- Present in the tree: `src/core/forge/fork_preferGitHubCli.ts` `src/core/forge/fork_startPreferGitHubCli.ts` `src/shared/fork_githubCliPreference.ts` `src/core/forge/signInCustody.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
 
 ## What
 
@@ -15,7 +15,7 @@ The captain no longer preferred the GitHub integration after finding its device 
 
 ## Where it lives
 
-src/core/forge (preferGitHubCli, startPreferGitHubCli, signIns `whoIs` `savedTokenOf` `savedTokenGone`), src/shared/fork_githubCliPreference.ts, src/core/helper (forges `preferCli`, signIns), src/core/devices/homeDevices.ts (`hearSignIns`), src/core/orchestrator (hostCardStack `cliFirst`, hostCards `askGh`), src/core/storage/settingsStore.ts, src/shared/wordsActions.ts, src/shared/settingsPlaces.ts, src/renderer/src/settings (GitHubCliPreference, IntegrationsTab, DeviceForgeRows), docs/forge.md, docs-site integrations page
+src/core/forge (fork_preferGitHubCli, fork_startPreferGitHubCli, signIns `whoIs` `savedTokenOf` `savedTokenGone` `noteHealth`, signInCustody `savedTokenOf` `savedTokenGone`), src/shared/fork_githubCliPreference.ts, src/core/helper (forges `preferCli`, signIns), src/core/devices/homeDevices.ts (`hearSignIns`), src/core/orchestrator (hostCardStack `cliFirst`, hostCards `askGh`), src/core/storage/settingsStore.ts, src/shared/wordsActions.ts, src/shared/fork_settingsPlaces.ts, src/renderer/src/settings (fork_GitHubCliPreference, IntegrationsTab, DeviceForgeRows), docs/forge.md, docs-site integrations page
 
 ## Checked against upstream
 
@@ -23,4 +23,6 @@ Upstream's GitHub CLI sign-in is chosen by a click only and has no proof, prefer
 
 ## For the merge
 
-Keep. `readGitHubCliToken` in `src/core/forge/githubCli.ts` drops `GIT_CONFIG_PARAMETERS` from the environment it gives gh, because the app's git route empties the credential helpers there and gh then cannot read its own sign-in; upstream commit 0a5f5c190 reworks that file, so a merge must keep the deletion. Upstream edits to `ForgeSignIns` or the forge-cli docs paragraph meet the small hooks above; the bulk is in fork-owned files.
+Keep. Upstream edits to `ForgeSignIns`, `signInCustody.ts` or the forge-cli docs paragraph meet the small hooks above; the bulk is in fork-owned files. The preference covers a computer's first github.com account only: a card that names one of several accounts goes up as on upstream.
+
+Real GitHub CLI 2.104.0 answered `gh auth token --hostname github.com` with exit 0 both with and without the app's `GIT_CONFIG_PARAMETERS` set, so `readGitHubCliToken` is left as upstream has it.

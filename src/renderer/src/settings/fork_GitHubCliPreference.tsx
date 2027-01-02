@@ -7,7 +7,7 @@ import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { Switch } from "../design";
-import { SettingRow } from "./settingRows";
+import { SettingError } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 /**
@@ -40,27 +40,43 @@ export function useGitHubCliPreference(): GitHubCliPreferenceView | null {
   return view;
 }
 
+/** The switch as a flat row of "Where your projects live", divided and padded like its neighbors. */
 export function GitHubCliPreferenceRow() {
   const save = useSettingSave(() => window.infinitary.settings.getUseGitHubCli());
   useEffect(() => {
     void save.refresh();
   }, [save.refresh]);
   return (
-    <SettingRow
-      id="use-github-cli"
-      error={save.error}
-      title={m.settingsIntegrationsUseGitHubCli()}
-      description={m.settingsIntegrationsUseGitHubCliDescription()}
-      control={
+    <div
+      data-use-github-cli=""
+      style={{
+        padding: "var(--space-3) var(--space-4)",
+        borderTop: "1px solid var(--line-1)",
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--space-2)",
+      }}
+    >
+      <div className="fm-integrations-inbox-head">
+        <div>
+          <div className="fm-integrations-inbox-crew-title">
+            {m.settingsIntegrationsUseGitHubCli()}
+          </div>
+          <p className="fm-integrations-door-lead">
+            {m.settingsIntegrationsUseGitHubCliDescription()}
+          </p>
+        </div>
         <Switch
           checked={save.value ?? true}
+          aria-label={m.settingsIntegrationsUseGitHubCli()}
           disabled={save.value === null || save.saving}
           onChange={(enabled) =>
             void save.save(() => window.infinitary.settings.setUseGitHubCli(enabled))
           }
         />
-      }
-    />
+      </div>
+      <SettingError error={save.error} surface="use-github-cli" />
+    </div>
   );
 }
 
@@ -79,18 +95,24 @@ const CHECK_WORDS: Record<GitHubCliCheck, string> = {
   "token-remains": "Infinitary's own saved token is still held",
 };
 
-/** The words of one row: what passed and when, or the check that kept the present sign-in. */
+/** The words of one row: what passed and when, or the check that kept the present sign-in, each fact said once. */
 export function githubCliRowWords(row: GitHubCliRow): string {
   const { outcome } = row;
   if (outcome.ok) {
     // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
     return `GitHub CLI passed at ${formatDateTime(row.at)}: ${outcome.login} can read and push to ${outcome.repo || "-"}.`;
   }
+  // The detail names the accounts or the missing access, which the check's own words cannot.
+  const named = outcome.check === "other-account" || outcome.check === "missing-access";
+  const said = named ? outcome.detail : CHECK_WORDS[outcome.check];
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
-  const kept = `Kept the present sign-in: ${CHECK_WORDS[outcome.check]}. ${outcome.detail}`;
-  if (outcome.nextAt === undefined) return kept;
+  const first =
+    outcome.check === "token-remains"
+      ? "The sign-in now goes through GitHub CLI. The old saved token is still to be deleted."
+      : `${said}. The present sign-in stays.`;
+  if (outcome.nextAt === undefined) return first;
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
-  return `${kept} Trying again at ${formatDateTime(outcome.nextAt)}.`;
+  return `${first} Trying again at ${formatDateTime(outcome.nextAt)}.`;
 }
 
 /** The line under one computer's GitHub row: `computer` is a device id, null for the first mate's computer. */

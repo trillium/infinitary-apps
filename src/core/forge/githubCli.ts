@@ -61,15 +61,11 @@ export function readGitHubCliToken(
   env: NodeJS.ProcessEnv = hostEnv(),
   user?: string,
 ): Promise<GitHubCliToken> {
-  // The app's git route sets GIT_CONFIG_PARAMETERS to empty the credential helpers; GitHub CLI inherits it and
-  // then cannot read its own sign-in, though it works from a person's terminal.
-  const own = { ...env };
-  delete own.GIT_CONFIG_PARAMETERS;
   return new Promise((resolve) => {
     execFile(
       program,
       ["auth", "token", "--hostname", host, ...(user ? ["--user", user] : [])],
-      { timeout: GITHUB_CLI_TIMEOUT_MS, env: own, windowsHide: true },
+      { timeout: GITHUB_CLI_TIMEOUT_MS, env, windowsHide: true },
       (error, stdout, stderr) => {
         if (error) {
           const code = (error as NodeJS.ErrnoException).code;

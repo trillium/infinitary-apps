@@ -1586,20 +1586,5 @@ describe("a sign-in through GitHub CLI", () => {
           "GitHub CLI is older than 2.40, the first version that can sign in with one of several accounts. Update GitHub CLI, then try again.",
       });
     });
-
-    it("asks GitHub CLI without the app's git route variable, which breaks its own sign-in (the captain: gh works once GIT_CONFIG_PARAMETERS is cleared)", async () => {
-      const dir = scratchDir("infinitary-gh-");
-      const gh = join(dir, "gh");
-      writeFileSync(
-        gh,
-        `#!/bin/sh\nif [ -n "$GIT_CONFIG_PARAMETERS" ]; then echo "git route leaked" >&2; exit 1; fi\necho ${CLI_TOKEN}\n`,
-        { mode: 0o755 },
-      );
-      const env = {
-        PATH: process.env.PATH,
-        GIT_CONFIG_PARAMETERS: "'credential.helper='",
-      };
-      expect(await readGitHubCliToken(gh, "github.com", env)).toEqual({ token: CLI_TOKEN });
-    });
   });
 });

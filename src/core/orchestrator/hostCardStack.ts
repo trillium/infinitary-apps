@@ -159,7 +159,9 @@ export class HostCardStack {
     const refused = (options.reauth ?? true) && !options.there;
     if (previous && !(refused && isWaitingSignInCard(previous))) return;
     // GitHub CLI is tried first where the fork's setting is on; the card goes up only if it made no sign-in.
-    const first = this.cliFirst?.(host, options.there?.deviceId);
+    // A card for one of several accounts is not: GitHub CLI holds a computer's first account alone.
+    const forOneAccount = options.here === true || options.there?.account !== undefined;
+    const first = forOneAccount ? undefined : this.cliFirst?.(host, options.there?.deviceId);
     if (first) {
       void first
         .catch((): TriedFirst => ({ signedIn: false, askGh: false }))
@@ -175,7 +177,7 @@ export class HostCardStack {
     this.putForgeSignInCard(id, host, name, waitingChanges, options);
   }
 
-  /** Tries GitHub CLI before a sign-in card is raised (`startPreferGitHubCli`); absent where nothing is to try. */
+  /** Tries GitHub CLI before a sign-in card is raised (`startHomePreferGitHubCli`); absent where nothing is to try. */
   cliFirst?: (host: string, deviceId?: string) => Promise<TriedFirst> | undefined;
 
   private putForgeSignInCard(

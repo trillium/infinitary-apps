@@ -1,5 +1,5 @@
 import { COMPUTER, HERE } from "./deviceNames";
-import { FORK_ACTION_EXCEPTIONS } from "./fork_actionCoverage";
+import { FORK_ACTION_EXCEPTIONS, FORK_HOST_ACTION_EXCEPTIONS } from "./fork_actionCoverage";
 import { COMMAND_ACTION_EXCEPTIONS } from "./fork_actionExceptions";
 import type { CoreInvokeChannel, InvokeChannel } from "./ipc";
 
@@ -1051,14 +1051,7 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "The frame a card or panel draws in, served by the window's own program",
   ],
   "inf:frames:unmount": ["window", "Takes back a frame the window served"],
-  "inf:trail:note": [
-    "window",
-    "A press in this window, or what it led to, written to this computer's interaction trail",
-  ],
-  "inf:trail:export": [
-    "window",
-    "The interaction trail written to a file in Downloads on the computer the person is at",
-  ],
+  ...FORK_HOST_ACTION_EXCEPTIONS,
 };
 
 /**

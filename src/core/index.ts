@@ -9,6 +9,7 @@ import { ownComputerName } from "./devices/computerName";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { asMade, onceOnDisk } from "./dispatcher/onceOnDisk";
 import { CoreEventBus } from "./events";
+import { startForkLogs } from "./fork_startLogs";
 import { unstepped } from "./freeze/passSteps";
 import { ArrivingHeldError } from "./homeMove/arrivingHeld";
 import { openArriving } from "./homeMove/arrivingState";
@@ -41,7 +42,6 @@ import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { scheduleTaskEventSets } from "./storage/taskEventSets";
 import { scheduleTaskSearchIndex } from "./storage/taskSearchIndex";
-import { startToolActivity } from "./toolActivity/toolActivity";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
 import { openWindowOn } from "./windowRunChannels";
@@ -333,8 +333,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   const stopSendingCustom = events.subscribe((channel) => {
     if (channel === "inf:models:changed") services.deviceSignIns.sendCustomDefinitions();
   });
-  // Each tool call and command shows on the live feed while its setting is on (docs/tool-activity.md).
-  const stopToolActivity = startToolActivity(services);
+  // The live feed of tool calls and the log of slow calls (./fork_startLogs.ts).
+  const stopForkLogs = startForkLogs(services, host.app.userDataDir);
   const answer = createCoreDispatcher({
     services,
     host,
@@ -513,7 +513,6 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       stopCopiesPolicy();
       standbys?.dispose();
       stopAppPanels();
-      stopToolActivity();
       services.jobs.disposeAll();
       services.ticker.stop();
       services.corrections?.stop();
@@ -567,6 +566,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       // A custom connection's catalog fetch stops, so no late write puts its store back.
       const catalog = services.vault.closeCustomCatalog();
       return Promise.all([
+        stopForkLogs(),
         firstmate,
         crew,
         placedCopies,

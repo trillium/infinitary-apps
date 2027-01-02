@@ -101,6 +101,7 @@ async function begin(
           dataDir: options.dataDir,
           label: runLabelOf(ownRunFlavor()),
         }),
+        dataDir: options.dataDir,
         ...query,
       }),
   };

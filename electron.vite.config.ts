@@ -13,6 +13,7 @@ import {
 } from "./scripts/build-load-supervisor";
 import { bundleCatalogFencePlugin } from "./scripts/bundle-catalog-fence";
 import { BUNDLED_PACKAGES, bundledPackagesPlugin } from "./scripts/bundled-packages";
+import { timeCallsPlugin } from "./scripts/fork_time-calls";
 import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
 import { completeMigrationOrder } from "./scripts/migration-list";
@@ -145,6 +146,7 @@ export default defineConfig({
         },
       },
       bundledPackagesPlugin(__dirname),
+      timeCallsPlugin(__dirname),
       frameLibPlugin(__dirname, resolve(__dirname, "out/frame-lib")),
       bundleCatalogFencePlugin(__dirname, "silenceGuardProcess"),
       asciiSourcePlugin(),
@@ -198,7 +200,6 @@ export default defineConfig({
       // only a built window shows this.
       assetsInlineLimit: 0,
       rollupOptions: {
-        // The log page is a page of its own (docs/web-view.md, "The log page"), served at /log by the web view.
         input: {
           index: resolve(__dirname, "src/renderer/index.html"),
           log: resolve(__dirname, "src/renderer/log.html"),
@@ -224,13 +225,12 @@ export default defineConfig({
     },
     plugins: [
       react(),
+      timeCallsPlugin(__dirname),
       cspMetaPlugin(),
       asciiSourcePlugin(),
       pageBundleFencePlugin(
         __dirname,
         [resolve(__dirname, "src/shared/ipc.ts"), `${resolve(__dirname, "src/shared/channels")}/`],
-        // A browser's page loads the web view's bridge in place of the preload, and it checks
-        // answers and pushes against the contract as the preload does (docs/web-view.md).
         [resolve(__dirname, "src/renderer/src/webView/webBridge.ts")],
       ),
       // The browser door's page entry, built on its own into out/web (scripts/web-bridge.ts).

@@ -48,6 +48,7 @@ export const FORK_CHANGE_PRESSES = {
   "inf:settings:saved-token-first:set": SAVED_VIEW,
   "inf:settings:tool-activity:set": SAVED_VIEW,
   "inf:settings:update-keeps-crew:set": SAVED_VIEW,
+  "inf:settings:slow-calls:set": SAVED_VIEW,
   "inf:settings:claude-tokens:change": {
     shows: "working",
     why: "The first mate's computer changes the file's own permissions, which the system may refuse",

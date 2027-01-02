@@ -238,7 +238,8 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
 - **The reads.**
   `/log/api/conversation` (`before` cursor, `limit` up to 500, 200 by default) answers the newest entries of the first mate's conversation through `ObserveService`'s detail read, with its parsers and redaction, polled every 2 seconds while the tab is visible; the page redraws its rows only when an answer differs from what it shows, so a selection or a find-in-page highlight stays.
   `/log/api/host` (`lines` up to 5,000, `timing` 0 or 1) reads the end of the run's log, at most 2 MiB: the file the login agent names, else the session agent's, else the data folder's `run.log` (`runLogFile`).
-  When there is no file, or it cannot be read, the answer says so as a typed note (`no-file`, `unreadable`) and the page draws it in the browser's language.
+  The slow calls this computer kept go in among them where their time falls, also when the run has no file (`docs/fork_slow-calls.md`).
+  When there is nothing to read, or the file cannot be read, the answer says so as a typed note (`no-file`, `unreadable`) and the page draws it in the browser's language.
   Lines are cut at 2,000 characters, `[ticker]` timing lines are hidden unless `timing=1`, and each goes through `redactObserveText` and `redactLogText`.
 - **Refusals.**
   No key, a wrong key, an ended key and a pass that no longer works all get the same `401`; no response sets a CORS header, and every response is `Cache-Control: no-store`.

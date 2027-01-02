@@ -233,6 +233,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
 - `interaction-trail.md`: the trail of each press in the window, the requests it started and how it ended, its one id across the window, the app and the first mate, and its export.
 - `client-copy.md`: the client copy, one project's decisions and progress as a read-only page the captain can send a client.
+- `fork_slow-calls.md`: each function that took long to return as a line in the log, from how long, where the lines are and how the build times every function (fork).
 - `dev-observe.md`: Observe, development observability in development, alpha and fork builds.
 - `provenance-capture.md`: prospective provenance capture on the task record.
 - `corpus-export.md`: the corpus export.

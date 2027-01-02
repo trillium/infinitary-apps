@@ -153,6 +153,12 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
         readableRequest("inf:settings:update-keeps-crew:set", () =>
           invoke("inf:settings:update-keeps-crew:set", enabled),
         ),
+      getSlowCallLimit: () => invoke("inf:settings:slow-calls:get"),
+      setSlowCallLimit: (limit) =>
+        readableRequest("inf:settings:slow-calls:set", () =>
+          invoke("inf:settings:slow-calls:set", limit),
+        ),
+      reportSlowCalls: (report) => invoke("inf:window:slow-calls", report),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

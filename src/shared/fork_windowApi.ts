@@ -28,6 +28,8 @@ import type {
   ModelOnlyOnRequest,
 } from "./fork_accountModels";
 import type { ConnectorMoves } from "./fork_screenMoves";
+import type { SlowCallReport } from "./fork_slowCallReports";
+import type { SlowCallLimit } from "./fork_slowCalls";
 import type { HatsSettings } from "./hats";
 import type { CommandCrew, IntegrationsView } from "./integrations";
 import type { WindowTrail } from "./interactionTrail";
@@ -164,6 +166,11 @@ export type ForkWindowApi = {
     /** Whether a Claude crewmate's conversation is kept across an update; a row of its own in General. */
     getUpdateKeepsCrew: () => Promise<boolean>;
     setUpdateKeepsCrew: (enabled: boolean) => Promise<boolean>;
+    /** From how many milliseconds a function's call is logged, 0 for none (docs/fork_slow-calls.md); a row of its own in General. */
+    getSlowCallLimit: () => Promise<SlowCallLimit>;
+    setSlowCallLimit: (limit: SlowCallLimit) => Promise<SlowCallLimit>;
+    /** What this window's page timed, for its own app's log. */
+    reportSlowCalls: (report: SlowCallReport) => Promise<{ ok: true }>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
     getToolActivity: () => Promise<boolean>;

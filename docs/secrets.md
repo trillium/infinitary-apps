@@ -728,24 +728,39 @@ The first mate's card for a page or a row of Secrets opens it in the window it w
 
 A web view page (`docs/web-view.md`) is a browser tab on a phone or another computer.
 It is no paired window, holds no approval key and signs nothing, and nobody may be at the screen of the computer that serves it.
-With **Ask your approving devices from a web view page** on (Settings → General, on by default), the first mate's computer asks no confirmation of its own for a page's request, and says where the press can be made instead:
+With **Ask your approving devices from a web view page** on (Settings → General,
+on by default),
+the first mate's computer asks no confirmation of its own for a page's request,
+and says where the press can be made instead:
 
 - **A use's card.**
-  Every Allow pressed on a page leaves the use waiting, draws no "a system prompt is asking" state, and offers the card again with its answers and the line "A web view page cannot confirm it is you, so allow from" each approving device's label (`pagePressStillWaiting`).
+  Every Allow pressed on a page leaves the use waiting,
+  draws no "a system prompt is asking" state,
+  and offers the card again with its answers and the line "A web view page cannot confirm it is you,
+  so allow from" each approving device's label (`pagePressStillWaiting`).
   With no approving device the line says to allow in Infinitary on the first mate's computer, or to set up a phone, Mac or Windows PC to approve secret uses in Settings → Devices.
   A card of several uses answers the same way and runs no row.
   The approving devices read the waiting use and allow it with their own signed decision ("Remote decisions"), which this change leaves as it is.
-- **Backup, Restore and Start over** open no file chooser and ask nothing; the status line says "A web view page cannot confirm it is you. Do this in Infinitary on" the first mate's computer, "or on a Mac or Windows PC set up to approve secret uses."
+- **Backup, Restore and Start over** open no file chooser and ask nothing; the status line says "A web view page cannot confirm it is you.
+  Do this in Infinitary on" the first mate's computer, "or on a Mac or Windows PC set up to approve secret uses."
 - **A question on a row** that this computer's confirmation would carry out, such as Always allowed or a saved decision, saves nothing when answered on a page and shows that same line.
   A removal, such as Forget or Stop approvals, is handed to an approving Mac's window where one is set up, as on a computer that cannot confirm you ("Signed removals").
 - **An approving device's code card.**
-  Confirm and allow pressed on a page enrolls nothing: the card leaves and Settings shows that same line, so the device asks again and the code is confirmed in Infinitary on the first mate's computer or in a window set up to approve.
+  Confirm and allow pressed on a page enrolls nothing:
+  the card leaves and Settings shows that same line,
+  so the device asks again and the code is confirmed in Infinitary on the first mate's computer or in a window set up to approve.
 - **Unlock** runs no store prompt and answers that only that computer's own screen opens its secret store, as a card's Unlock pressed on a page already did (`unlockRefusedHere`).
 - **Copy value** copies nothing and says the confirmation was not accepted; the value would have gone to the first mate's computer's clipboard, which a page cannot read.
-- **A Bring that hands a kept key to its program** answers a page as it answers a paired window's unsigned press: nothing runs, the card keeps waiting and says it needs approval from a device set up to approve or from the first mate's computer (`pageWaits`, `src/core/secrets/fork_unlockHere.ts`).
+- **A Bring that hands a kept key to its program** answers a page as it answers a paired window's unsigned press:
+  nothing runs,
+  the card keeps waiting and says it needs approval from a device set up to approve or from the first mate's computer (`pageWaits`,
+  `src/core/secrets/fork_unlockHere.ts`).
 - **A move's Secrets** stay for a move read or started on a page, with the line a window that cannot approve a transfer gets (`docs/devices.md`, "Secrets in a move").
 
-`ProtectedSecrets.open` wraps its `FreshAuthentication` so `confirm` answers no for a page's request without calling the system (`withPagePressesHeld`, `src/core/secrets/fork_pagePress.ts`); `available` still answers what the computer can do, so cards keep the answers its own window and the approving devices use.
+`ProtectedSecrets.open` wraps its `FreshAuthentication` so `confirm` answers no for a page's request without calling the system (`withPagePressesHeld`,
+`src/core/secrets/fork_pagePress.ts`);
+`available` still answers what the computer can do,
+so cards keep the answers its own window and the approving devices use.
 That guard covers every path; the hooks above only choose the words and keep a card from being spent.
 The mark holds only where the core answers the page directly, which is the windowless run (`docs/web-view.md`, "Asking your approving devices").
 Turned off, a page's request is the first mate's own window's, as before.

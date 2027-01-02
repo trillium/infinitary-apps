@@ -289,28 +289,58 @@ With it on, a press on a page that needs the person confirmed asks no fingerprin
 - **A secret use's card.**
   Only this time, Allow for this task, For this project, Always allow and Allow for 10 minutes pressed on a page ask nothing on the first mate's computer and allow nothing.
   The use keeps waiting and the card keeps every answer.
-  Its status line names each device set up to approve, such as "A web view page cannot confirm it is you, so allow from Kun's iPhone.", or, with none set up, says to allow in Infinitary on the first mate's computer or to set one up in Settings → Devices.
-  An approving device allows the use with its own Face ID, Touch ID or Windows Hello and signs it with its own key (`docs/secrets.md`, "Remote decisions"); the card then leaves the page, as it leaves every window.
+  Its status line names each device set up to approve,
+  such as "A web view page cannot confirm it is you,
+  so allow from Kun's iPhone.",
+  or,
+  with none set up,
+  says to allow in Infinitary on the first mate's computer or to set one up in Settings → Devices.
+  An approving device allows the use with its own Face ID,
+  Touch ID or Windows Hello and signs it with its own key (`docs/secrets.md`,
+  "Remote decisions");
+  the card then leaves the page,
+  as it leaves every window.
   Not now needs no confirmation and works from a page as before.
 - **Secrets in Settings, a Bring and a move.**
-  Backup, Restore, Start over, Unlock, Copy value, a question on a row, an approving device's code card, a Bring that hands a kept key to its program and a move's Secrets each answer a page without asking that computer (`docs/secrets.md`, "From a web view page").
+  Backup,
+  Restore,
+  Start over,
+  Unlock,
+  Copy value,
+  a question on a row,
+  an approving device's code card,
+  a Bring that hands a kept key to its program and a move's Secrets each answer a page without asking that computer (`docs/secrets.md`,
+  "From a web view page").
 - **The file change service's restart.**
   The card's restart is refused for a page before macOS's administrator prompt, with the line a window on another computer gets (`docs/fseventsd.md`).
 
 `start.ts` runs each page's request under `asAPagePress` (`src/core/fork_pagePress.ts`) inside `asAWebPage`.
-The Secrets owner's own person check answers no for a marked request without asking (`heldForAPage`, `src/core/secrets/fork_pagePress.ts`), so a path this page does not list still opens no prompt; the hooks above only choose what the page is told.
+The Secrets owner's own person check answers no for a marked request without asking (`heldForAPage`,
+`src/core/secrets/fork_pagePress.ts`),
+so a path this page does not list still opens no prompt;
+the hooks above only choose what the page is told.
 The mark notes a check it left unasked, which is how a card's status line knows to name the approving devices.
 The switch is one row of the settings table, `unattended-page-press` (`src/core/storage/fork_pageApprovals.ts`), read at each press, and the first mate turns it with `app_change`.
 Turned off, a page's press asks on the first mate's computer's screen as before.
 
-The mark holds only where this program's core answers the page directly, as `asAWebPage` does ("Signing in from a page"): the windowless command a run agent starts, which is how an installed first mate runs.
+The mark holds only where this program's core answers the page directly,
+as `asAWebPage` does ("Signing in from a page"):
+the windowless command a run agent starts,
+which is how an installed first mate runs.
 In a program with a window the page's request reaches the core over the local door as that window's, so the prompt still opens on that computer's screen.
 
 What a page still opens on the first mate's computer: a card's Run in Terminal, a sign-in that opens a browser there ("Signing in from a page"), and the task browser's own windows.
 
 ## How it is built
 
-- `src/main/webView/webView.ts`: the server (static files from the built renderer, the socket, the link, the checks above); `start.ts` reads the settings, names the key's file, answers the window-only channels and runs each page's request under `asAWebPage` and `asAPagePress`.
+- `src/main/webView/webView.ts`:
+  the server (static files from the built renderer,
+  the socket,
+  the link,
+  the checks above);
+  `start.ts` reads the settings,
+  names the key's file,
+  answers the window-only channels and runs each page's request under `asAWebPage` and `asAPagePress`.
 - `src/main/ipc/index.ts`: `onPush` gives the server every push a window hears.
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.

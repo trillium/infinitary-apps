@@ -11,7 +11,7 @@ The served-sentence comparison, phone-file checkout and account evaluation use t
 They remove their own roots on exit from the work that uses them; the evaluation stops its active case and closes its host first.
 After an uncatchable stop, the test runner's ordinary recovery clears those new roots, not legacy folders in the shared temp directory.
 A self-hosted runner that takes `phone.yml`'s `request` job may run no tests,
-so that job first clears the phone-file checkouts (`phonefiles-*`) whose process has ended,
+so each request first clears the phone-file checkouts (`phonefiles-*`) whose process has ended,
 and a cancelled request clears its own before the job ends (`scripts/fork_clear-ended-copies.ts`).
 
 - A folder in it that a test made read-only is opened first, never through a link, so it goes too.

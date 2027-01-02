@@ -1,4 +1,4 @@
-# A phone request on a self-hosted runner clears the project copies ended comparisons left
+# A phone request clears the project copies ended comparisons left on its runner
 
 - Status: kept (compared with upstream release v0.8.25 5a1e12f1d)
 - Commits: none yet (named once it lands on the fork's main)
@@ -10,10 +10,10 @@
 
 ## What
 
-On a self-hosted runner, `phone.yml`'s `request` job first removes each `phonefiles-*` folder in the computer's `infinitary-runs` whose process has ended, and a cancelled request removes its own the same way before its job ends.
+`phone.yml`'s `request` job first removes each `phonefiles-*` folder in the computer's `infinitary-runs` whose process has ended, and a cancelled request removes its own the same way before its job ends.
 A folder whose process still runs stays, and so does every other kind of run folder.
 A folder that cannot be removed is named in the log and fails no request.
-A hosted runner skips both steps, since its disk goes with the job.
+A hosted runner starts with none of these folders, so there the steps find nothing; the phone release's call, which compares nothing, skips both.
 
 ## Why
 
@@ -24,7 +24,7 @@ Two cancelled requests (runs 53214343836 and 53222583631) left 6.8 GB there, and
 
 ## Where it lives
 
-scripts/fork_clear-ended-copies.ts, .github/workflows/phone.yml (two steps of the `request` job), tests/helpers/runTempRoot.ts (`clearAbandoned` and `warnKept` are exported), tests/fork_clear-ended-copies.test.ts (listed in biome.json's integration exclusions), tests/phone-ci.test.ts (the phone release's call names its hosted runner), docs/testing/leftover-run-folders.md, docs/test-cohorts/fork_clear-ended-copies.md, release-notes/changes/fork_clear-ended-copies.json
+scripts/fork_clear-ended-copies.ts, .github/workflows/phone.yml (two steps of the `request` job), tests/helpers/runTempRoot.ts (`clearAbandoned` and `warnKept` are exported), tests/fork_clear-ended-copies.test.ts (listed in biome.json's integration exclusions), docs/testing/leftover-run-folders.md, docs/test-cohorts/fork_clear-ended-copies.md, release-notes/changes/fork_clear-ended-copies.json
 
 ## Checked against upstream
 
@@ -33,5 +33,6 @@ Upstream release v0.8.25 makes the same checkout and has no step that clears one
 ## For the merge
 
 Keep the two steps: the first after the job's `setup-node` and before its chooser, the second right after the chooser.
+Name no `runner` value in the first step's `if:`, since tests/phone-ci.test.ts evaluates this job's conditions without one and that upstream file is at its budget of fork lines.
 Keep `clearAbandoned` and `warnKept` exported from tests/helpers/runTempRoot.ts.
 If upstream names the comparison's folder something other than `phonefiles`, give the script the new name; the test makes its folders through the chooser's own comparison, so it fails until then.

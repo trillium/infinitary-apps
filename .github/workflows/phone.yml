@@ -416,9 +416,10 @@ jobs:
           node-version: 24
       # A cancelled request is killed before it can remove the project copy its comparison made, 3.4 GB each, and a
       # self-hosted runner keeps its temp folder between jobs, so each request first clears the ended ones' copies.
+      # A hosted runner starts with none, and the release's call compares nothing.
       - id: clear-ended-copies
         name: Clear the project copies ended comparisons left
-        if: inputs.evidence_run == '' && runner.environment == 'self-hosted'
+        if: inputs.evidence_run == '' && !inputs.source_commit
         run: &clear-ended-copies node scripts/fork_clear-ended-copies.ts
       # Before a phone Mac is taken, a request of no named parts is refused on any branch but main when the branch's
       # earlier request of the same inputs at this version passed, failed or is still running (fix 3 of the Dec 23 daily

@@ -1425,7 +1425,6 @@ describe("the phone release's call", () => {
   const release = {
     github: BRANCH_REQUEST,
     inputs: { source_commit: "6073f484509752eb55ee1b1c85c38b82b4909cc3", device: "" },
-    runner: { environment: "github-hosted" },
   };
   const steps = workflow.jobs.request.steps as Step[];
   const RELEASE_SELECT = "release-select";

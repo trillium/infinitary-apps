@@ -130,17 +130,16 @@ describe("the project copies ended phone comparisons leave on a runner", () => {
     expect(ran.status, ran.stderr).toBe(0);
   });
 
-  it("are cleared before a self-hosted request compares, and again once it is cancelled", () => {
+  it("are cleared before a request compares, and again once it is cancelled", () => {
     expect(first.at).toBeLessThan(chooser.at);
     expect(afterCancel.at).toBeGreaterThan(chooser.at);
     expect(afterCancel.run).toBe(first.run);
 
-    const starts = (environment: string, evidence_run = "") =>
-      workflowValue(first.starts, { inputs: { evidence_run }, runner: { environment } });
-    expect(starts("self-hosted")).toBe(true);
-    expect(starts("github-hosted")).toBe(false);
+    const starts = (evidence_run: string) =>
+      workflowValue(first.starts, { inputs: { evidence_run, source_commit: "" } });
+    expect(starts("")).toBe(true);
     // An evidence request checks nothing out, so there is no script to run.
-    expect(starts("self-hosted", "53214343836")).toBe(false);
+    expect(starts("53214343836")).toBe(false);
 
     const ends = (cancelled: boolean, outcome: string) =>
       workflowValue(

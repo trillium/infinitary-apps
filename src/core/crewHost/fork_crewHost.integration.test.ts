@@ -237,9 +237,22 @@ test("a conversation opened while its host is asked to let it go opens once the 
   const crew = world({ turn: { words: 2, everyMs: 0 } });
   const app = await crew.startApp();
   await crew.play(app);
+  const { letGo } = HostClient.prototype;
+  let givenUp = false;
+  const asked = vi.spyOn(HostClient.prototype, "letGo").mockImplementation(async function (
+    this: HostClient,
+    ...args
+  ) {
+    const answer = await letGo.apply(this, args);
+    // A refusal is asked again; the yes is what the open below comes in the middle of.
+    givenUp = answer;
+    if (answer) await delay(200);
+    return answer;
+  });
   const gone = app.letGo(TASK);
-  await expect.poll(() => app.holds(TASK), { interval: 1 }).toBe(false);
+  await expect.poll(() => givenUp, { interval: 1 }).toBe(true);
   const session = await crew.open(app);
+  asked.mockRestore();
   const spoken: string[] = [];
   session.subscribe((event) => {
     if (event.type === "assistant_delta") spoken.push(event.text);

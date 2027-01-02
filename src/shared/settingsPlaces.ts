@@ -501,13 +501,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "hold-during-condense",
     title: m.settingsGeneralHoldDuringCondense,
   },
-  // The fork's row, drawn in IntegrationsTab above the GitHub sign-ins.
-  {
-    section: "integrations",
-    item: "use-github-cli",
-    title: m.settingsIntegrationsUseGitHubCli,
-    drawnOn: "home",
-  },
 ];
 
 /** The place a section and row name, if the list holds it. */

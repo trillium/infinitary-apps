@@ -28,6 +28,13 @@ export const FORK_SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.forkVoiceServiceFilterTitle,
     drawnOn: "state",
   },
+  // Drawn in IntegrationsTab above the GitHub sign-ins, in the home's own window.
+  {
+    section: "integrations",
+    item: "use-github-cli",
+    title: m.settingsIntegrationsUseGitHubCli,
+    drawnOn: "home-settings",
+  },
 ];
 
 /**

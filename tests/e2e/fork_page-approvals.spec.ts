@@ -288,6 +288,45 @@ test.describe("a secret use allowed on a web view page", () => {
     expect(await confirmations(home)).toBe(asked);
   });
 
+  test("keeps an approving device's code card up, with where to confirm, when its Confirm and allow is pressed on the page", async () => {
+    const phone = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
+    const key = phone.publicKey.export({ format: "der", type: "spki" }).toString("base64");
+    const title = SECRET_DEVICE_WORDS.enrollTitle(PHONE.label);
+    await home.app.evaluate(
+      (_electron, { phone, key }) =>
+        (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn((core) =>
+          core.services.secrets.enroll({ ...phone, key }),
+        ),
+      { phone: PHONE, key },
+    );
+    const page = await openPage(home, browser);
+    const card = shownCard(page, title);
+    await expect(card).toBeVisible(FIRST_DRAW);
+    const asked = await confirmations(home);
+
+    await card.getByRole("button", { name: SECRET_DEVICE_WORDS.confirm, exact: true }).click();
+
+    // The card comes back with its code and the line; nothing is enrolled and nothing is asked here.
+    await expect(shownCardFrame(page).getByText(/cannot confirm it is you/)).toBeVisible();
+    await expect(
+      shownCard(page, title).getByRole("button", {
+        name: SECRET_DEVICE_WORDS.confirm,
+        exact: true,
+      }),
+    ).toBeEnabled();
+    expect(await confirmations(home)).toBe(asked);
+    await expect
+      .poll(() =>
+        home.app.evaluate(() =>
+          (globalThis as SecretsJourneyGlobal).secretsJourney.onTurn(async (core) =>
+            (await core.services.secrets.view()).devices.map((device) => device.label),
+          ),
+        ),
+      )
+      .toEqual([]);
+    await regionShot(shownCard(page, title), test.info().outputPath("page-code-card-pressed.png"));
+  });
+
   test("asks the first mate's computer as before once the Settings switch is turned off on the page", async () => {
     const use = await askUse(home, "page-switch-off");
     const page = await openPage(home, browser);

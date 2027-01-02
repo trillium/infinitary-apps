@@ -774,7 +774,7 @@ function DeviceForgeRowLine({
           )}
         </span>
       </div>
-      {row.host === "github.com" && (
+      {(keyOf(row) || row.host) === "github.com" && (
         <GitHubCliProofLine computer={row.deviceId} view={cliPreference} />
       )}
       {(problem || notMade) && <NotMade deviceId={row.deviceId} words={problem || notMade} />}

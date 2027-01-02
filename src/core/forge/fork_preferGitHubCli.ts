@@ -311,7 +311,8 @@ export class PreferGitHubCli {
   reported(deviceId: string, setupCardUp = false): void {
     if (this.stopped || !this.options.enabled()) return;
     const held = this.standingOf(deviceId);
-    if (setupCardUp) held.cardWaiting = true;
+    // Only a computer whose last try has not passed: after a pass, Sign out of GitHub stays signed out.
+    if (setupCardUp && held.row?.outcome.ok !== true) held.cardWaiting = true;
     if (held.timer) return;
     void this.tryComputer(deviceId, held.cardWaiting);
   }

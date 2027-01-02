@@ -48,7 +48,7 @@ export function GitHubCliPreferenceRow() {
   }, [save.refresh]);
   return (
     <div
-      data-use-github-cli=""
+      data-setting="use-github-cli"
       style={{
         padding: "var(--space-3) var(--space-4)",
         borderTop: "1px solid var(--line-1)",
@@ -80,39 +80,34 @@ export function GitHubCliPreferenceRow() {
   );
 }
 
-// The catalog is at the compiler's limit for the type of `MESSAGES` (TS7056), so these fork-only English words stay here.
-// i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
-const CHECK_WORDS: Record<GitHubCliCheck, string> = {
-  "gh-missing": "GitHub CLI is not installed",
-  "gh-signed-out": "GitHub CLI is not signed in to GitHub",
-  "gh-unreachable": "GitHub CLI or GitHub could not be reached",
-  "other-account": "GitHub CLI is signed in as another account",
-  "missing-access": "GitHub CLI's access lacks what Infinitary needs",
-  "no-repository": "There is no repository to check yet",
-  "cannot-read": "GitHub CLI cannot read the repository",
-  "no-push": "GitHub CLI cannot push to the repository",
-  refused: "GitHub refused GitHub CLI's sign-in",
-  "token-remains": "Infinitary's own saved token is still held",
+/** The check's own words; the three that carry their detail from the core (`other-account`, `missing-access`, `token-remains`) are said from it. */
+const CHECK_WORDS: Partial<Record<GitHubCliCheck, () => string>> = {
+  "gh-missing": m.settingsGitHubCliGhMissing,
+  "gh-signed-out": m.settingsGitHubCliGhSignedOut,
+  "gh-unreachable": m.settingsGitHubCliGhUnreachable,
+  "no-repository": m.settingsGitHubCliNoRepository,
+  "cannot-read": m.settingsGitHubCliCannotRead,
+  "no-push": m.settingsGitHubCliNoPush,
+  refused: m.settingsGitHubCliRefused,
 };
 
 /** The words of one row: what passed and when, or the check that kept the present sign-in, each fact said once. */
 export function githubCliRowWords(row: GitHubCliRow): string {
   const { outcome } = row;
-  if (outcome.ok) {
-    // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
-    return `GitHub CLI passed at ${formatDateTime(row.at)}: ${outcome.login} can read and push to ${outcome.repo || "-"}.`;
-  }
+  if (outcome.ok)
+    return m.settingsGitHubCliPassed({
+      time: formatDateTime(row.at),
+      login: outcome.login,
+      repo: outcome.repo,
+    });
   // The detail names the accounts or the missing access, which the check's own words cannot.
-  const named = outcome.check === "other-account" || outcome.check === "missing-access";
-  const said = named ? outcome.detail : CHECK_WORDS[outcome.check];
-  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  const said = CHECK_WORDS[outcome.check]?.() ?? outcome.detail;
   const first =
     outcome.check === "token-remains"
-      ? "The sign-in now goes through GitHub CLI. The old saved token is still to be deleted."
-      : `${said}. The present sign-in stays.`;
+      ? m.settingsGitHubCliTokenRemains()
+      : m.settingsGitHubCliStays({ said });
   if (outcome.nextAt === undefined) return first;
-  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
-  return `${first} Trying again at ${formatDateTime(outcome.nextAt)}.`;
+  return m.settingsGitHubCliRetry({ first, time: formatDateTime(outcome.nextAt) });
 }
 
 /** The line under one computer's GitHub row: `computer` is a device id, null for the first mate's computer. */
@@ -133,7 +128,11 @@ export function GitHubCliProofLine({
       role="status"
       data-github-cli-proof={computer ?? "home"}
       data-github-cli-state={row.outcome.ok ? "passed" : row.outcome.check}
-      style={{ margin: 0, padding: "0 var(--space-4) var(--space-2)", fontSize: "var(--text-sm)" }}
+      style={{
+        margin: 0,
+        padding: "0 var(--space-4) var(--space-2) calc(var(--space-4) + 20px)",
+        fontSize: "var(--text-sm)",
+      }}
     >
       {githubCliRowWords(row)}
     </p>

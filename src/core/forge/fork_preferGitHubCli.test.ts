@@ -514,6 +514,25 @@ describe("the home's schedule over its computers", () => {
     s.prefer.stop();
   });
 
+  it("leaves a computer signed out while its setup card is up once its try has passed", async () => {
+    const w = world();
+    await signedInTheApp(w);
+    const said = { row: { login: "octo" } as SeenRow | null, githubCli: true };
+    const s = schedule(w, { said });
+    s.prefer.reported("mini1");
+    await vi.waitFor(() => expect(s.asked).toHaveLength(1));
+    await vi.waitFor(() =>
+      expect(s.prefer.view().rows.map((row) => row.outcome.ok)).toEqual([true]),
+    );
+
+    said.row = null;
+    s.prefer.reported("mini1", true);
+    await Promise.resolve();
+
+    expect(s.asked).toHaveLength(1);
+    s.prefer.stop();
+  });
+
   it("draws no row for a computer that no longer holds a GitHub sign-in", async () => {
     const w = world();
     await signedInTheApp(w);

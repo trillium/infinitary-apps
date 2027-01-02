@@ -13,6 +13,7 @@ import { configureGitRoute } from "../../src/core/hostEnv";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import type { QuotaHttp } from "../../src/core/quota/http";
 import { OPENCODE_GO_USAGE_URL } from "../../src/core/quota/providers/opencodeGo";
+import { openDatabase } from "../../src/core/storage/db";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
 import { deviceSetupTitle } from "../../src/shared/deviceSetup";
 import { signInPlace } from "../../src/shared/signIns";
@@ -205,6 +206,10 @@ export async function homeAndComputer(
   if (options.github) Object.assign(process.env, options.github.env);
   const userDataDir = scratchDir("infinitary-e2e-");
   if (options.github) seedGitHubSignIn(userDataDir);
+  // These journeys test each computer's own sign-in, which the GitHub CLI preference would try before a press.
+  const db = openDatabase(userDataDir);
+  db.prepare("INSERT INTO settings (key, value) VALUES ('use-github-cli', 'false')").run();
+  db.close();
   const app = await launchApp({
     withMockProvider: true,
     userDataDir,

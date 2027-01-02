@@ -33,7 +33,7 @@ import type { RepoView } from "@shared/repos";
 import type { KeptOutsideData } from "@shared/savedOutsideData";
 import { SLACK_NAME } from "@shared/slack";
 import { isXAddress, X_CONNECTED_APPS_PAGE, X_CONSOLE_PAGE, X_NAME } from "@shared/x";
-import { Fragment, useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChipLead } from "../accounts/BrandMark";
 import { choicesForUseOn, UseOnPanel, useUseOnProjects } from "../accounts/UseOnPanel";
 import { useShellStore } from "../app/store";
@@ -1280,6 +1280,9 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
             }
           />
         )}
+        {forge && (forge.key ?? forge.host) === "github.com" && (
+          <GitHubCliProofLine computer={null} view={cliPreference} />
+        )}
         {forge && <CommitsAs connection={forge} hostName={integration.name} where={homeWhere} />}
         {integration.host && drawsSignIn(integration) && hostSignIn.asideFor(integration.host)}
         {integration.kind === "github" && drawsSignIn(integration) && aside}
@@ -1431,16 +1434,9 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
           }
           foot={homeFoot}
         >
-          {codeHosts.map((integration) => (
-            <Fragment key={integration.id}>
-              {connectionBlock(integration, { codeHost: true, where: homeWhere })}
-              {integration.kind === "github" &&
-                (integration.host ?? INTEGRATIONS_SIGN_IN_HOST) === "github.com" &&
-                drawsSignIn(integration) && (
-                  <GitHubCliProofLine computer={null} view={cliPreference} />
-                )}
-            </Fragment>
-          ))}
+          {codeHosts.map((integration) =>
+            connectionBlock(integration, { codeHost: true, where: homeWhere }),
+          )}
         </ComputerGroup>
         <DeviceForgeRows cliPreference={cliPreference} />
       </section>

@@ -42,7 +42,7 @@ export function startHomePreferGitHubCli(options: {
 }): PreferGitHubCli {
   const computers = options.signIns;
   const rowOf = (signIns: ComputerSignIns | null) =>
-    signIns?.forges?.signIns.find((row) => row.host === GITHUB_COM) ?? null;
+    signIns?.forges?.signIns.find((row) => (row.key ?? row.host) === GITHUB_COM) ?? null;
   const reposFor = (computer: string | null): string[] => {
     const named = options.repos
       .list()
@@ -64,7 +64,9 @@ export function startHomePreferGitHubCli(options: {
       log: (line) => console.info(`[github-cli] ${line}`),
     },
     homeRow: () => {
-      const row = options.forges.view().signIns.find((entry) => entry.host === GITHUB_COM);
+      const row = options.forges
+        .view()
+        .signIns.find((entry) => (entry.key ?? entry.host) === GITHUB_COM);
       return row
         ? { login: row.login, state: row.state, ...(row.way ? { way: row.way } : {}) }
         : null;

@@ -928,8 +928,7 @@ with small hooks in `services.ts`,
   on,
   and passes because `tests/e2e/launch.ts` hides GitHub CLI;
   it asserts the seam only for a launch with no GitHub CLI.
-  The sign-in journeys (`forgeSigninFixtures.ts`, `arrangeSignin`) seed the setting off, since they test the app's own sign-in;
-  `useGitHubCli: true` keeps it on for a journey that wants it.
+  The sign-in journeys (`forgeSigninFixtures.ts` `arrangeSignin`, `signInComputer.ts` `homeAndComputer`) seed the setting off, since they test the app's own sign-in.
 
 ## GitLab sign-in and projects
 

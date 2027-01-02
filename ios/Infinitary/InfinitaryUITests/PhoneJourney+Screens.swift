@@ -58,7 +58,7 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(secondTitle).exists, "A press that ended leaves its card on the phone")
 
         // FORK-446: the first mate hands the phone its own screen commands, which move Home as the chevrons and a link do.
-        try await bringsForward(firstTitle) {
+        try await overSettings(cardHeading(firstTitle)) {
             let previous = try await home("screens-run", body: try Self.json(["command": "cards.previous"]))
             XCTAssertEqual(previous["ran"] as? String, "yes", "\(previous)")
         }
@@ -119,6 +119,10 @@ extension PhoneJourney {
         XCTAssertTrue(before.waitForExistence(timeout: 10), app.debugDescription)
         let box = try await home("screens-run-real", body: try Self.json(["command": "focus.main-message"]))
         XCTAssertEqual(box["ran"] as? String, "yes", "\(box)")
+        // On an iPhone the record is a sheet over the box; an iPad on its side keeps it in the sidebar, where it covers nothing.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
+        }
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == true"), object: app.textFields["message-box"], timeout: 10), .completed, app.debugDescription)
         try await dismissKeyboardForProbe()
 
@@ -131,7 +135,7 @@ extension PhoneJourney {
             XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
             try await screensWait(nil)
         }
-        try await openRecord("cards")
+        try await overSettings(app.staticTexts["task-record-title"]) { try await openRecord("cards") }
         let quay = try XCTUnwrap(task["cardId"] as? String)
         let over = try await home("screens-guide", body: try Self.json(["card": quay]))
         XCTAssertEqual(over["result"] as? String, "shown", "\(over)")
@@ -139,11 +143,11 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForAbsence(timeout: 10), app.debugDescription)
         try await screensWait(quay)
         // Under Settings the phone still names its card, so both ask for the card the program reads in front already.
-        try await bringsForward("Which quay first?") {
+        try await overSettings(cardHeading("Which quay first?")) {
             let under = try await home("screens-show", body: try Self.json(["card": quay]))
             XCTAssertEqual(under["shown"] as? String, "already", "\(under)")
         }
-        try await bringsForward("Which quay first?") {
+        try await overSettings(cardHeading("Which quay first?")) {
             let under = try await home("screens-guide", body: try Self.json(["card": quay]))
             XCTAssertEqual(under["result"] as? String, "shown", "\(under)")
         }
@@ -161,16 +165,16 @@ extension PhoneJourney {
         XCTAssertEqual(steer.value as? String, line, "The program's card threw away the line being typed\n\(app.debugDescription)")
     }
 
-    /// The ask that "show_card can target it": with Settings open, the card `bring` has a program bring forward comes into
-    /// view. Once a fault: it came forward under Settings, and the program was told it is shown.
-    private func bringsForward(_ title: String, _ bring: () async throws -> Void) async throws {
+    /// The ask that "show_card can target it": with Settings open, the card or record `bring` has a program bring forward
+    /// comes into view as `brought`. Once a fault: it came forward under Settings, and the program was told it is shown.
+    private func overSettings(_ brought: XCUIElement, _ bring: () async throws -> Void) async throws {
         let close = app.buttons["close-phone-settings"]
         tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
         XCTAssertTrue(close.waitForPresence(timeout: 10), app.debugDescription)
         waitForSteadyTarget(close)
         try await bring()
-        XCTAssertTrue(close.waitForAbsence(timeout: 10), "Settings stays over the card a program brought forward\n\(app.debugDescription)")
-        XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(close.waitForAbsence(timeout: 10), "Settings stays over what a program brought forward\n\(app.debugDescription)")
+        XCTAssertTrue(brought.waitForPresence(timeout: 10), app.debugDescription)
     }
 
     /// docs/screens.md, "How a screen views its card", and the ask: "is it maximized? Is it not maximized? ... are you 50%

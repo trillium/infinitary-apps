@@ -203,13 +203,14 @@ until the person scrolls, clicks or presses a key.
 **On an iPhone or iPad.**
 The phone reports `place` and `view` as a window does, once the card has rested for 300 ms, and answers the three moves itself (`PhoneScreenMoves`, `ios/Infinitary/InfinitaryKit`).
 `show` opens a card or a task's record with a tab, and sizes a card and opens its picture as above.
-A card shown this way, by `show_card` or by a command that moves between cards closes what stands over Home, as a call's voice does (`clearHome`):
+A card or a task's record shown this way, by `show_card` or by a window command closes what stands over Home, as a call's voice does (`clearHome`):
 Settings,
 Filter,
-the Conversation,
-a summary,
-and a task's record,
+the Conversation and a summary.
+A card closes a task's record too,
 in an iPad's sidebar as in a sheet.
+The command that asks for the message box closes the same,
+and leaves a record in an iPad's sidebar open.
 Words and photos waiting in a record's Crewmate tab are there when the record opens again.
 `show` answers once the card is drawn and at rest.
 It takes no `pin`, since a phone has no key or click of its own to lift one with.

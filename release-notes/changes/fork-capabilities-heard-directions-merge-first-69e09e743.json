@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-heard-directions-merge-first-69e09e743",
+      "reason": "Names a landed commit in the fork's .capabilities/heard-directions-merge-first.md; it changes no code a person runs."
+    }
+  ]
+}

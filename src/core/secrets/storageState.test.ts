@@ -4,6 +4,7 @@ import type { Card } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import { secretBringRows } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "@shared/secrets";
+import { type SecretsStillLocked, STILL_LOCKED_WORDS } from "@shared/secretsUnlock";
 import { placedSecretBringAnswerSchema } from "@shared/workSecrets";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
@@ -27,7 +28,7 @@ type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
 
 function fixture(
   opens: () => Promise<ProtectedSecrets> | undefined = () => undefined,
-  options: { unlockable?: boolean } = {},
+  options: { unlockable?: boolean; refused?: SecretsStillLocked } = {},
 ) {
   const custody = disposableCustody();
   const dir = scratchDir("secret-storage-state-");
@@ -45,8 +46,9 @@ function fixture(
       }),
     unlock: async () => {
       unlocks += 1;
+      if (options.refused) return options.refused;
       custody.state = "open";
-      return true;
+      return "opened";
     },
     raise: (card) => {
       cards.push(card);
@@ -203,10 +205,21 @@ describe("a bring on storage that cannot keep it now", () => {
       state: "waiting",
     });
     expect(f.labels()).toEqual(["Don't bring", SECRET_ASK_CARD_WORDS.unlock]);
-    expect(f.cards.at(-1)?.body).toContain(SECRET_ASK_CARD_WORDS.lock(false, false).title);
+    expect(f.cards.at(-1)?.body).toContain(SECRET_ASK_CARD_WORDS.lock(undefined, false).title);
     await f.press(SECRET_ASK_CARD_WORDS.unlock);
     expect(f.unlocks()).toBe(1);
     expect(f.labels()).toEqual(["Don't bring", "Bring into Secrets"]);
+  });
+
+  // Intent: v0.8.25's ask card says why an Unlock left storage locked; a bring's card says the same.
+  it("says why an Unlock left storage locked, and offers Unlock again", async () => {
+    const f = fixture(undefined, { refused: "cancelled" });
+    f.custody.state = "locked";
+    await f.brings.commandFor("task-a").bring(bring("b"));
+    await f.press(SECRET_ASK_CARD_WORDS.unlock);
+    expect(f.unlocks()).toBe(1);
+    expect(f.cards.at(-1)?.body).toContain(STILL_LOCKED_WORDS.cancelled());
+    expect(f.labels()).toEqual(["Don't bring", SECRET_ASK_CARD_WORDS.unlock]);
   });
 
   it("on a locked store a bring that needs the kept names answers locked, with no card", async () => {

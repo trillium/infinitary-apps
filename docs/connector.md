@@ -174,7 +174,7 @@ That process also answers task starts, so a walk over a long history stops after
 | `allows`, `validation`, `required_action` | a consent a card asks for, a validation approval, and a step only the captain does |
 | `browser` | taking over a task's browser |
 | `danger` | a button marked dangerous |
-| `spend` | a choice of what may be spent: a cost, credits, a saved reset, or Stay on an account |
+| `spend` | a choice of what may be spent: a cost, credits, a saved reset, Stay on an account, or going on in a cloud sandbox |
 | `account` | an account's sign-in, its setup token, or a switch to another |
 | `install` | adding a panel, and updating a computer |
 | `stop` | Stop task |
@@ -194,6 +194,7 @@ A run card answers its rows through their own cards, where a refusal only leaves
 Two kinds of button need the person there, and no grant opens them (`windowOnlyReason`): `secrets-keep` and `secrets-bring` go to Secrets on requests of their own with what the window's fields hold, never as a card choice, and the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed.
 Their refusal (`ConnectorWindowOnly`) tells the program which of the two it is.
 The card that asks the captain about a change an admin program wants needs the person the same way (`docs/helper/fork_admin-controls.md`, "The captain's consent").
+So does the yes to a project's code running at a cloud account (`allow-cloud`), which lasts and sends that code out.
 A button that opens a page, such as Add account, Make a setup token or Open the page, opens it in the window on the first mate's own computer, where it does what the captain's click does (`openHere` in `windowRunChannels.ts`, `openEffect` in `src/renderer/src/app/cardActions.ts`), so a program's press can move that window to another page.
 `choose` asks for that window before such a press (`needsWindow` in `grants.ts`), and refuses the press with the card still up when none can take it.
 Its answer names the page alone, never a card page's address or a token's account.

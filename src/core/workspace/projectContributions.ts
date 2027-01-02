@@ -25,6 +25,7 @@ import {
   clearManagedOriginPush,
   git,
   preserveWorktreeRemotes,
+  REMOTE_TIMEOUT_MS,
   setManagedOriginPush,
   withWorktreeFiles,
 } from "./git";
@@ -68,6 +69,8 @@ export class ProjectContributions {
       cardOpen?: (id: string) => boolean;
       /** The record's own Start, so an answered card lets the task it held go. */
       startTask?: (taskId: string) => void;
+      /** Later choices and new tasks of the project wait behind this fetch. */
+      fetchTimeoutMs?: number;
     },
   ) {}
 
@@ -718,6 +721,7 @@ export class ProjectContributions {
   async clearPushAddress(repoId: string): Promise<void> {
     const repo = this.options.repos.get(repoId);
     if (!repo?.contribution) return;
+    this.options.repos.refuseLateAddress(repoId);
     await this.preservePrepared(repo);
     await clearManagedOriginPush(repo.path);
   }
@@ -767,14 +771,22 @@ export class ProjectContributions {
       () => "",
     );
     if (branch) {
-      await git(repo.path, [
-        "fetch",
-        "--quiet",
-        "--no-tags",
-        origin,
-        `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
-      ]);
+      await git(
+        repo.path,
+        [
+          "fetch",
+          "--quiet",
+          "--no-tags",
+          origin,
+          `+refs/heads/${branch}:refs/remotes/origin/${branch}`,
+        ],
+        {
+          timeoutMs: this.options.fetchTimeoutMs ?? REMOTE_TIMEOUT_MS,
+          env: { GIT_TERMINAL_PROMPT: "0" },
+        },
+      );
     }
+    this.options.repos.refuseLateAddress(repoId);
     await clearManagedOriginPush(repo.path);
     if (destination === "upstream")
       await setManagedOriginPush(

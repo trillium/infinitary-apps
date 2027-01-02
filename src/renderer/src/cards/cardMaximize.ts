@@ -5,8 +5,8 @@
  * `maximizedPlacement` (./cardGeometry).
  */
 
+import { leadHeight } from "../design/cards/cardLead";
 import { columnsIn } from "./fork_magazineReadingAnchor";
-import { scrollLead } from "./fork_scrollLead";
 
 /** The entry maximized, and the main message's focus request it was maximized under. */
 export type MaximizedAt = { entryId: string; focusRequest: number };
@@ -26,20 +26,25 @@ export function isMaximized(
   return at !== null && at.entryId === shownId && at.focusRequest === focusRequest;
 }
 
-/** Where a person is reading in a scrolled body: its end, or how far down its top edge is. */
-export type ReadingAnchor = { at: "end" } | { at: "fraction"; fraction: number; columns?: 1 | 2 };
+/** Where a person is reading in a scrolled body: its end, still on the title's rows, or how far down its words. */
+export type ReadingAnchor =
+  | { at: "end" }
+  | { at: "lead"; top: number }
+  | { at: "fraction"; fraction: number; columns?: 1 | 2 };
 
-type Scrolled = { top: number; height: number; scrollHeight: number };
+/** `lead` is how much of what scrolls is the title and the lines under it, which a new width reflows apart from the words. */
+type Scrolled = { top: number; height: number; scrollHeight: number; lead?: number };
 
 /** The reading place in a scroller, read before its width changes. */
 export function readingAnchor(
-  { top, height, scrollHeight }: Scrolled,
+  { top, height, scrollHeight, lead = 0 }: Scrolled,
   columns: 1 | 2 = 1,
 ): ReadingAnchor {
   if (top > 0 && scrollHeight - height - top <= 2) return { at: "end" };
+  if (lead > 0 && top <= lead) return { at: "lead", top };
   return {
     at: "fraction",
-    fraction: scrollHeight > 0 ? top / scrollHeight : 0,
+    fraction: scrollHeight > lead ? (top - lead) / (scrollHeight - lead) : 0,
     ...(columns === 2 ? { columns } : {}),
   };
 }
@@ -47,25 +52,16 @@ export function readingAnchor(
 /** Where the scroller goes to keep `anchor` once what it holds has reflowed. */
 export function anchoredScrollTop(
   anchor: ReadingAnchor,
-  { height, scrollHeight }: Omit<Scrolled, "top">,
+  { height, scrollHeight, lead = 0 }: Omit<Scrolled, "top">,
 ): number {
   const end = Math.max(0, scrollHeight - height);
   if (anchor.at === "end") return end;
-  return Math.min(end, Math.round(anchor.fraction * scrollHeight));
+  if (anchor.at === "lead") return Math.min(end, anchor.top);
+  return Math.min(end, Math.round(lead + anchor.fraction * (scrollHeight - lead)));
 }
 
 /** How long a reflow may keep moving the reading place after a change of size. */
 const HOLD_MS = 2_000;
-
-/** A reader still within the title lines is at the card's top; past them, the place is in the words. */
-export function wordsBox(
-  top: number,
-  height: number,
-  scrollHeight: number,
-  lead: number,
-): Scrolled {
-  return { top: Math.max(0, top - lead), height, scrollHeight: scrollHeight - lead };
-}
 
 /** Lets the held reading place go: the person has read on from it. */
 export function releaseReadingAnchor(): void {
@@ -86,12 +82,12 @@ export function holdReadingAnchor(scroller: HTMLElement, anchor: ReadingAnchor):
   const apply = () => {
     // A fraction of the height is no place in two columns: the frame's bridge keeps it (`magazine-place`).
     if (anchor.at === "fraction" && (anchor.columns === 2 || columnsIn(scroller) === 2)) return;
-    const lead = scrollLead(scroller);
     const top = anchoredScrollTop(anchor, {
       height: scroller.clientHeight,
-      scrollHeight: scroller.scrollHeight - lead,
+      scrollHeight: scroller.scrollHeight,
+      lead: leadHeight(scroller),
     });
-    scroller.scrollTop = top === 0 ? 0 : top + lead;
+    scroller.scrollTop = top;
   };
   const observer = new ResizeObserver(apply);
   observer.observe(scroller);

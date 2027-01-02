@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-iphone-home-stack",
+      "reason": "No released build shows it: the fork's additions to the phone's workspace took a Debug build, which the phone checks run, to the end of an iPhone's main-thread stack as Home drew, so the checks' app closed. The Release build people run opened with 80 KB to spare, and looks the same after the change."
+    }
+  ]
+}

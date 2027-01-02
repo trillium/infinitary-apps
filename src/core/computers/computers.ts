@@ -103,7 +103,7 @@ export type AccountNow = {
   readonly onTerminalLogin: boolean;
   /** A Claude account on access set up for Claude Code, which has no sign-in to ask for. */
   onAccess: boolean;
-  /** A spent allowance cut it off (`no_headroom`) and its reset has not come. */
+  /** Its spent allowance takes no crew turn: cut off by a refusal, or by its reading (`crewAccountStop`), until its reset. */
   spent: boolean;
   /** When that hold began and the reset its provider named; absent while none stands. */
   spentHold?: { since: number; resetsAt: number };

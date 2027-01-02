@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "refused-model-journey-first-card",
+      "reason": "Tests only: the refused-model journey no longer waits for a conversation after its first message, since the first failure's card closes that conversation itself. The app is unchanged."
+    }
+  ]
+}

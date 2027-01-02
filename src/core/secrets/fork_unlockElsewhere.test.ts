@@ -58,7 +58,7 @@ function lockedHome() {
     unlock: async () => {
       prompts += 1;
       custody.state = "open";
-      return true;
+      return "opened";
     },
     raise: (card) => {
       cards.push(card);

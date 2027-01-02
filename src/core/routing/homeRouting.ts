@@ -4,6 +4,7 @@ import type { Said } from "@shared/i18n/said";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
+import type { RunsIn } from "@shared/runsIn";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
@@ -86,7 +87,7 @@ export function startHomeRouting(options: {
   tasks: ProjectTasks;
   /** The account key a task on a computer is bound to, as the computer reports it (`CrewMachines.accountOf`). */
   accountOf: (deviceId: string, taskId: string) => string | undefined;
-  contained: (taskId: string) => boolean;
+  contained: (taskId: string) => RunsIn;
   /**
    * The read projection every computer's selector runs a resume's or a
    * pick's reads in (`AccountSelectorOptions.readFacts`).

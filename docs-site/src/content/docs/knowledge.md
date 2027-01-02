@@ -56,6 +56,12 @@ One your first mate kept or reworded without your words guides your crew, but al
 Your first mate can also let a task go on without asking you, as far as a direction you said for its project or for **Everywhere** reaches; once you change or retire that direction, the task asks you again.
 After an update from a version that did not note this, your first mate asks you once, on one card, which of your directions you said, and the ones you tick count as heard.
 
+### When directions disagree about a merge
+
+A direction heard from you that lets a change merge wins over one your first mate kept or reworded without your words that would leave it to you.
+The one not heard from you still counts when none heard from you covers the change.
+One that forbids the app every merge always holds the merge for you, heard or not.
+
 ## See, change or retire a direction
 
 The **Knowledge** panel sits under **Tasks** on the right side of the window, once there is something in Knowledge.
@@ -63,6 +69,8 @@ It lists up to four of your directions, newest first.
 Beside each one it names who the direction is for, such as a project's name or **First mate only**.
 An **Everywhere** direction has no name beside it, since everyone reads it.
 Click a direction to read it, or the link that counts them, such as **All 6 directions**, to see every one.
+
+A card that names a direction shows its id, such as `d:release-review`, as a link: rest the pointer or the keyboard on it to read the direction, or click it to open the direction in Knowledge.
 
 To change or retire a direction, tell your first mate, such as "stop asking me before merging in website".
 Knowledge has no button that changes a direction itself.

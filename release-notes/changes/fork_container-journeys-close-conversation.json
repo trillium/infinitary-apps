@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "container-journeys-close-conversation",
+      "reason": "Tests only: the container journeys close the conversation their message opens before they press the task's row, which that conversation folds away. The app is unchanged."
+    }
+  ]
+}

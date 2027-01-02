@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-copy-card-columns",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Copying down one column of a full-size card by voice leaves out the other column",
+      "body": "On a card you open to full size, which lays its words out in two columns, copying several lines of one column with Talon, such as \"copy air past bat\", also copied the lines of the other column drawn beside them, and its flash lit them too. A pair such as \"copy round\" could end at a bracket in the other column. Now a copy holds the same lines a take of those words selects, and the flash lights only them.",
+      "noPicture": "The flash shows only for a moment after speaking, and the clipboard has no view; the words and hats look as they did.",
+      "noDocsSite": "The Keyboard page is written from the app's command list and its words, which this change leaves as they were; no hand-written page covers what a spoken command copies.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

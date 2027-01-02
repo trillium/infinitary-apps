@@ -29,6 +29,13 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:work:video-usage",
   // Upstream v0.8.24's own: the window's word on whether it holds words not yet sent (./actionCoverage.ts).
   "inf:own-window:unsent-words",
+  // Upstream v0.8.25's own: a computer's own call to its home, and three presses only the captain's
+  // own words or window make: ending an address's refusal, opening the web address to any device,
+  // and saying which item a shared copy is (./actionCoverage.ts).
+  "inf:work:memory-stopped",
+  "inf:accounts:try-again",
+  "inf:browsers:any-device",
+  "inf:settings:listings:link",
   "inf:accounts:custom:prepare",
   "inf:app:first-run:crew-word",
   "inf:auth:prompt-reply",

@@ -4,6 +4,7 @@ import { expect, type Page, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeSeat, say } from "./claudeSeat";
+import { answerOnStage } from "./fork_answerOnStage";
 import type { LaunchedApp } from "./launch";
 import { sdkBundledClaudeClient } from "./mockClaudeClient";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, startMockProvider } from "./mockProvider";
@@ -66,6 +67,7 @@ test("a Claude first mate under a policy without permission bypass or auto mode 
     await expect.poll(() => openCount(page, MOCK_ANSWER_TITLE), { timeout: 45_000 }).toBe(1);
     expect(await openCount(page, m.cardClaudeBypassTitle())).toBe(0);
 
+    await answerOnStage(page);
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
     const crew = settingRow(page, "claude-policy-crew");
@@ -93,6 +95,7 @@ test("a Claude first mate under a policy without permission bypass answers with 
     // A crewmate would ask for auto mode, which this policy allows: nothing is stopped.
     expect(await openCount(page, m.cardClaudeBypassTitle())).toBe(0);
 
+    await answerOnStage(page);
     await closeOpenCards(page);
     await pressWindowKey(launched.app, ",", ["meta"]);
     const section = settingsSection(page, "general").locator("[data-claude-policy-section]");

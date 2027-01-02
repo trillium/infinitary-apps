@@ -1,22 +1,42 @@
+import { z } from "zod";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
  * Where a Claude account's access comes from when it is not a Claude
- * subscription sign-in: a token command Claude Code runs, named in the
- * settings an organization installed for Claude Code on this computer, or in
- * the person's own Claude Code settings (docs/claude-client.md, "Access a
- * company set up"). Infinitary never runs that command and never sees what
- * it prints: the client does both. Or a long-lived setup token the person
- * made with `claude setup-token`, which a run's own token command prints
- * (docs/claude-client.md, "A Claude setup token"). Shared so the account
- * row, the core and every card that names the access say it in the same
- * words.
+/**
+ * Where a Claude account's access comes from when it is not a Claude
+ * subscription sign-in: a token command Claude Code runs, or an address with
+ * a key of its own, named in the settings an organization installed for
+ * Claude Code on this computer, or in the person's own Claude Code settings
+ * (docs/claude-client.md, "Access a company set up"). Infinitary never runs
+ * that command and never sees what it prints: the client does both. Or a
+ * long-lived setup token the person made with `claude setup-token`, which a
+ * run's own token command prints (docs/claude-client.md, "A Claude setup
+ * token"). Shared so the account row, the core and every card that names the
+ * access say it in the same words.
  */
 export const CLAUDE_GATEWAY_SOURCES = ["organization", "claude-settings"] as const;
 /** Who may name the address requests go to: only a settings tier does, never a setup token. */
 export type ClaudeGatewaySource = (typeof CLAUDE_GATEWAY_SOURCES)[number];
 export const CLAUDE_ACCESS_SOURCES = [...CLAUDE_GATEWAY_SOURCES, "setup-token"] as const;
 export type ClaudeAccessSource = (typeof CLAUDE_ACCESS_SOURCES)[number];
+
+/**
+ * A refusal that came back from an address Claude Code's settings name while
+ * a subscription sign-in went through it.
+ */
+export const gatewayRefusalSchema = z.object({
+  /** Who set the address. */
+  source: z.enum(CLAUDE_ACCESS_SOURCES),
+  /** The refusal's own words. */
+  said: z.string(),
+  /**
+   * Anthropic itself accepted the sign-in since, so the address refused the
+   * request. Absent, the address may have passed on Anthropic's own refusal.
+   */
+  accepted: z.literal(true).optional(),
+});
+export type GatewayRefusal = z.infer<typeof gatewayRefusalSchema>;
 
 /** What the account row says the access is, in place of a plan. */
 export const CLAUDE_ACCESS_LABEL: Record<ClaudeAccessSource, string> = {
@@ -51,8 +71,8 @@ export function claudeReadLabel(
 
 /**
  * The row's words when Claude Code's settings name only an address, with no
- * token command: the subscription sign-in still serves, and its requests
- * go to that address instead of Claude's own.
+ * token command and no key of its own: the subscription sign-in still
+ * serves, and its requests go to that address instead of Claude's own.
  */
 export const CLAUDE_GATEWAY_LABEL: Record<ClaudeGatewaySource, string> = {
   organization: "sent through your organization's address",
@@ -86,8 +106,9 @@ export const CLAUDE_ACCESS_REASON = "claude_access";
 
 /**
  * The row while Claude refused the access: the sign-in behind the token
- * command lapsed. It is renewed the way the person renews it for Claude
- * Code, never with a Claude browser sign-in here.
+ * command lapsed, or the address no longer takes its key. It is renewed the
+ * way the person renews it for Claude Code, never with a Claude browser
+ * sign-in here.
  */
 export const CLAUDE_ACCESS_REFUSED_TEXT: Record<ClaudeAccessSource, string> = {
   organization:

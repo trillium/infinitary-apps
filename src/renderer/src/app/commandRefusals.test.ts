@@ -133,6 +133,7 @@ describe("why a window command cannot run now", () => {
       "cards.choice-3",
       "cards.choice-4",
       "cards.done",
+      "cards.share-version",
       "cards.decline",
       "cards.minimize",
       "cards.maximize",

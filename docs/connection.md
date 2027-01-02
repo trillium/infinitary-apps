@@ -187,9 +187,16 @@ A phone reads Activity again on that stamp alone, so a new kind of Activity line
 ### Catching up
 
 A replay sends only what the newest whole list leaves (`replayOf`, `src/core/connection/journal.ts`; INF-3750's option C).
-A card list (`inf:cards`) is pushed whole, so a later card list in the same replay replaces every earlier one.
+The journal keeps every card list (`inf:cards`) whole, whatever each device was sent of it ("Changed cards"), so a later card list in the same replay replaces every earlier one.
 A whole board (`inf:tasks`) replaces every earlier board and every change to one (`inf:tasks:delta`).
-Each replaced push goes as an empty push under its own number, on `inf:replaced` (`REPLACED_PUSH_CHANNEL`, `src/shared/connection.ts`) with a null payload, so a device's numbering stays whole, as the phone requires, and it reads nothing from it.
+Each replaced push goes as an empty push under its own number,
+on `inf:replaced` (`REPLACED_PUSH_CHANNEL`,
+`src/shared/connection.ts`) with a null payload,
+so a device's numbering stays whole,
+as the phone requires,
+and it reads no list from it;
+a device that lists `answers-between-parts` reads the number of the list that replaced it (`by`,
+"Pacing and liveness").
 A device from before the change ignores that push, as it does any push on a channel it does not read.
 
 A device counts the numbers: a push whose `seq` skips one after the place it holds was lost on the way.
@@ -206,6 +213,46 @@ Each is weighed by the newest answer to it the home wrote to any device in this 
 A phone is weighed by the shape it reads instead: its reload reads the board without its closed rows (`refresh`, `ReadOnlySession.swift`), which on a long record weighs a fraction of the whole board, so its board weighs as the newest such answer, and a whole board pushed never sets it.
 While any of them has not been answered in this run, the device replays, as before the weighing.
 A computer's window reads more than those on a reload, such as each thread it had read, so the weighing can choose a reload slightly heavier than the replay for it.
+
+### Changed cards
+
+About 94 open cards make a list of 2.4 MB, over a minute on a link of 36 KB/s, and one card changes at a time.
+So a view that lists `cards-delta` (`src/shared/cardChanges.ts`) is sent the whole list once on each connection,
+and then only the cards that changed,
+on `inf:cards:delta`:
+`{"baseSeq":N,"ids":[...],"upserts":[...]}`,
+under the number the whole list would have had.
+`baseSeq` is the number of the card push before it, `ids` is every open card's id in order, and `upserts` holds each new or changed card whole.
+A held list with the changes applied equals the whole list, order included.
+
+The core still pushes `inf:cards` whole inside its own process.
+The connection compares each card's text with the push before (`CardDeltas`,
+`src/core/connection/cardDeltas.ts`),
+and writes the changed cards for each device as it would write them in the whole list:
+its spelling,
+its shapes and,
+on a phone,
+the computer's name.
+A device is sent the whole list instead:
+
+- as its connection's first card push, a replayed one included;
+- in every replay, since the journal keeps card lists whole;
+- when the card push before this one never went to it, or named the computer otherwise on a phone;
+- when what waits for it in the outbox with this change would weigh as much as the whole list, which replaces all of that ("Pacing and liveness");
+- when it does not list the change.
+
+Each reader puts the list back together where it reads its frames,
+so everything above it hears an ordinary `inf:cards`:
+`HomeLink` and `DoorLink` through `HeldCards`,
+the phones in `PhoneFrame` (`PhoneCardBase`).
+What a reader holds lasts as long as its connection.
+A change that does not follow from it,
+by its `baseSeq` or by an id it holds no card for,
+is a push lost on the way:
+the reader hands on nothing,
+drops the connection with its place at the push before,
+and the replay brings the list whole.
+The task board's own changes (`inf:tasks:delta`, `docs/architecture.md`) come from the task record instead, so a reader folds those by the board's version.
 
 ### The catch-up log
 
@@ -260,6 +307,7 @@ An empty argument before a given one still goes as null, so a request that can h
 The home asks a computer that runs work the same way, with `invoke` and one `result` per `id` (`HomeConnection.ask`): only a connected `work` device whose welcome said it takes work, and only the orders in `src/shared/work.ts`, `src/shared/workBrowsers.ts`, `src/shared/signIns.ts` and `src/shared/resources.ts`.
 In the core it reaches them through `WorkDevices` (`src/core/placed/workDevices.ts`), to which the shell attaches the connection once it starts it and from which it takes it back before it closes it.
 Asked of anything else, or of a device whose connection goes before it answers, the request is refused as out of reach (`DeviceOutOfReachError`) and never asked again by the connection; the asker asks again under the same order id once the device is back.
+A device that stays connected and gives no answer in time ends the request as `OrderUnansweredError` (`docs/change-lines.md`, "Limits on what a change asks").
 `onWorkDevice` hears each such device come into reach and go.
 `onViewDevice` hears each view come into reach, once welcomed, and go once its last connection goes; `WorkDevices` holds which are connected for Settings -> Devices (`docs/devices.md`).
 The shell attaches the connection only once its window opened, so a computer or view that reconnected while the home started was welcomed before `WorkDevices` listened: `welcomedNow` answers what those listeners and `onWorkVersion` were told and still holds, and the attach hears it once, each version before its contact, as a welcome tells them.
@@ -479,12 +527,19 @@ A beat that fell due while the home's process was held, such as by work that kep
 
 Frames wait in the order they were sent,
 except as the next paragraphs say:
-a click's answer does not wait behind long reads or queued pushes before it,
-and a call's voice waits behind no list (below).
-The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result`, a `change-result`, or a frame of a `call`.
+a short answer does not wait behind long reads queued before it,
+a change's answer does not wait behind queued pushes either,
+and a call's voice and a click's answer wait behind no list (below).
+The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result`, a `click`'s short answer, a `change-result`, or a frame of a `call`.
 A push, a live frame or a result of at most one piece goes ahead of the results longer than one piece at the end of the queue that have not begun; a long result lets at most its own length go ahead of it, so a stream of pushes never keeps it waiting for good.
 A frame already begun ends whole before anything else, frames that go ahead keep their order among themselves, so pushes keep their numbered order, and nothing goes ahead of a frame sent with nothing said of it, such as a welcome or an order.
-A newer whole list (`WHOLE_LISTS`: a card list, or a whole board) replaces each older push it covers that is still waiting and has not begun, as a replay does ("Catching up"): that push goes in its own place as the empty push on `inf:replaced` under its own number, so the device's numbering stays whole.
+A newer whole list (`WHOLE_LISTS`:
+a card list,
+which covers changed cards too,
+or a whole board) replaces each older push it covers that is still waiting and has not begun,
+as a replay does ("Catching up"):
+that push goes in its own place as the empty push on `inf:replaced` under its own number,
+so the device's numbering stays whole.
 Results already come in whatever order the answers finish ("Requests"),
 and a view takes a push that lands before an older read's answer as newer than it (`src/renderer/src/plugins/reads/executor.ts`;
 `readCardsAgain`;
@@ -523,7 +578,7 @@ A device on major 15 or later, or an older device whose hello lists `frame-parts
 The outbox first sends `{"t":"parts","bytes":N}`,
 the frame's length in UTF-8 bytes,
 then each piece as a whole text message,
-and only a call's frame comes between them;
+and only a call's frame or a click's answer comes between them;
 a frame no longer than one piece still goes whole.
 The device joins the parts into the frame and reads it as if it had come whole (`FramePartsReader`; on the phone, `PhoneParts` in `PhoneFrame.swift`).
 A phone hears the computer only once a whole message has arrived, since its socket says nothing of a message still arriving, and gives up on a read when nothing has arrived for 40 seconds (`ReadOnlySession.answerWait`, `docs/ios.md`).
@@ -563,6 +618,33 @@ A call's frames keep their own order, and never pass a welcome or an order.
 On a phone, one that comes in the middle of a replay leaves the catch-up held ("Catching up").
 To any other device a call's frame waits as a live frame or an answer does.
 
+A device that reads parts and lists `answers-between-parts` gets a click's short answer the same way,
+behind any call's frame and the clicks answered before it,
+and ahead of every push and other answer.
+Behind a 2.41 MB card list at 36 KB/s, an answer that waits comes 81 seconds later.
+`callFrames.ts` names those answers in one closed list: `inf:cards:act`, `inf:secrets:approvals` and `inf:secrets:decide`.
+An answer joins it only when nothing it says of a card or a task could be contradicted by a push it passes.
+So only a choice that was taken goes ahead:
+a refusal,
+an error,
+or a decision the window reads as refused keeps its place,
+since the push it would pass may be the one that changed the card it brings back.
+The answer to a choice that opens a task's browser keeps its place too,
+since it names that card and task,
+and so does any answer over 16 KiB (`CLICK_ANSWER_MAX_BYTES`),
+which would hold up a call's next word.
+
+What the click changed may be in a push its answer passed, so the answer names the newest of those in `after`, and the home pushes the cards the click changed before it answers.
+Until that push arrives the device is `behind` (`HomeLinkState.behind`,
+the window's `ThisMac`),
+and the window keeps a pressed card away meanwhile instead of bringing it back after its 15 seconds (`primitives/predicted-changes.md`).
+It does the same while it reads the cards again after a drop that ended in a `reload`.
+The read of waiting approvals always goes ahead,
+as the fingerprint prompt waits on it,
+so a refusal this computer then says itself (`MacApprover`) waits until the device is no longer `behind` (`ViewBackend.passedLanded`).
+When a newer whole list replaces that push, its empty push names the newer one in `by`, and the device waits for that one.
+The phones do not list the change: their own 15-second wait would bring a pressed card back while its list still arrives.
+
 The kernel's send buffer and anything between the home and the device read eagerly, so the socket's own `bufferedAmount` says nothing about what a device has received; only its answers do.
 `behind` counts what waits in the outbox and in the socket together, except the answers to the device's own requests that wait in the outbox (`Outbox.waitingAnswers`).
 Cutting a device for those only has it ask them again: a window reads everything again on each welcome while nothing is paired, since the home keeps no journal then, and on a long record its reload asks the whole board, over 20 MB, several times at once, so counting those answers would cut it again at each reload.
@@ -575,20 +657,6 @@ Only one order waits in the outbox, so what waits never passes one order and the
 An order may still be larger than half the limit, up to a whole frame: the personal set travels whole in one order (`docs/personal-resources.md`), about 42 MiB of text for a set of 31 MiB.
 So `behind` counts the order waiting in the outbox (`Outbox.waitingOrder`) for at most the half the window leaves it; the home holds that order whole either way, and a push or live frame sent behind it is counted in full.
 A computer that stops reading is cut: by the heartbeat when it sends nothing either, and otherwise by its own link once nothing reaches it.
-
-### The card list as what changed
-
-Any change to any card pushes the whole `inf:cards` list, which on a long record is over 2 MB.
-A window whose hello lists `card-deltas` is sent that list once per connection, whole: its first card push, or the newest whole list of a replay.
-Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
-The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
-A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.
-A phone, a paired browser and a window from before the change are sent the whole list as before; a computer that runs work is sent no card pushes.
-A browser's page says every change of the home that served it in its hello,
-`card-deltas` included,
-but turns no delta back,
-so the home goes by what it is and not by that list (`src/core/connection/fork_browserWholeCards.test.ts`).
-A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
 
 ## Where a device dials
 
@@ -638,6 +706,17 @@ The names are open strings: a client ignores one it does not know, and a newer h
   the work requests and the home's own requests to a computer that runs work,
   the versions it reports,
   and a view heard coming and going.
+- `src/core/connection/cardDeltas.bounded.test.ts`:
+  every move between two lists of up to three cards,
+  each in one of two versions,
+  read back as the list it came from;
+  changes that do not follow refused;
+  and the record both phone apps' tests read (`PhoneCardChanges.json`) written and read the same.
+  `src/core/connection/cardDeltas.property.test.ts`:
+  seeded runs of card changes over the real connection with drops and lost pushes,
+  each ending on the home's whole list;
+  devices with and without the change reading equal lists;
+  and how much one changed card of 94 sends.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
 - `tests/e2e/window-run-from-outside.spec.ts`, "a computer whose window controls another": two real apps, one joined to the other, run the launcher from a shell for a window verb, a relayed verb and mcp, with the switch off and on, across a restart and after Leave.
 - `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files and marker, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused (a work run's, the app's, one a crewmate's shell left running, and a request from a shell that carries a task's key), the switch off, no window open, and another door's files kept when it closes.

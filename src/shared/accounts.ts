@@ -1,9 +1,13 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
 import { accountUseWhenSchema } from "./accountUseWhen";
-import { CUT_OFF_CLASSES } from "./authFailure";
+import { CUT_OFF_CLASSES, spentHoldOver } from "./authFailure";
 import { accountBudgetSchema } from "./budget";
-import { CLAUDE_ACCESS_SOURCES, CLAUDE_GATEWAY_SOURCES } from "./claudeAccess";
+import {
+  CLAUDE_ACCESS_SOURCES,
+  CLAUDE_GATEWAY_SOURCES,
+  gatewayRefusalSchema,
+} from "./claudeAccess";
 
 /**
  * Account views for the multi-account broker (the AccountVault). An account
@@ -110,9 +114,9 @@ export const accountViewSchema = z.object({
   planSide: z.enum(["work", "personal"]).optional(),
   /**
    * Where a Claude account's access comes from when it is not a
-   * subscription sign-in: a token command set up for Claude Code by an
-   * organization, or in the person's own Claude Code settings
-   * (`src/shared/claudeAccess.ts`). Absent for a subscription.
+   * subscription sign-in: a token command or an address's own key set up
+   * for Claude Code by an organization, or in the person's own Claude Code
+   * settings (`src/shared/claudeAccess.ts`). Absent for a subscription.
    */
   access: z.enum(CLAUDE_ACCESS_SOURCES).optional(),
   /**
@@ -142,7 +146,8 @@ export const accountViewSchema = z.object({
   loginIds: z.object({ account: z.string(), organization: z.string() }).optional(),
   /**
    * Who set the address a Claude subscription's requests go to, when Claude
-   * Code's settings name an address and no token command. Absent otherwise.
+   * Code's settings name an address with no token command or key of its own.
+   * Absent otherwise.
    */
   gateway: z.enum(CLAUDE_GATEWAY_SOURCES).optional(),
   /**
@@ -163,7 +168,10 @@ export const accountViewSchema = z.object({
    * (epoch ms). A computer that runs work tells its home this with its
    * sign-ins, so a task there waits as one on the home's own accounts does
    * (docs/helper.md, "Its own sign-ins"). Absent when none stands.
-   * `credits` marks a refusal for want of usage credits (`CutOff.credits`).
+   * `credits` marks a refusal for want of usage credits (`CutOff.credits`),
+   * and `budget` a hold the person's own spending budget set (`CutOff.budget`).
+   * `spendingLimit` marks a limit set at the provider (`CutOff.spendingLimit`),
+   * the one spent allowance that stands with no reset.
    */
   cutOff: z
     .object({
@@ -171,6 +179,10 @@ export const accountViewSchema = z.object({
       since: z.number(),
       resetsAt: z.number().optional(),
       credits: z.literal(true).optional(),
+      /** The address the refusal came back from (`gateway-refusal.md`). */
+      gateway: gatewayRefusalSchema.optional(),
+      budget: accountBudgetSchema.optional(),
+      spendingLimit: z.literal(true).optional(),
     })
     .optional(),
   /**
@@ -238,7 +250,7 @@ export function standingCutOff(
 ): AccountView["cutOff"] {
   const cutOff = account.cutOff;
   if (!cutOff) return undefined;
-  if (cutOff.class === "no_headroom" && (cutOff.resetsAt ?? 0) <= now) return undefined;
+  if (cutOff.class === "no_headroom" && spentHoldOver(cutOff, now)) return undefined;
   return cutOff;
 }
 

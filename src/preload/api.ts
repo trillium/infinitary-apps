@@ -311,6 +311,10 @@ export function createApi(
         readableRequest("inf:repos:configure", () =>
           invoke("inf:repos:configure", repoId, changes),
         ),
+      batchNameFiles: (repoId, name) =>
+        readableRequest("inf:repos:batch-name-files", () =>
+          invoke("inf:repos:batch-name-files", repoId, name),
+        ),
       applyFileSettings: (repoId, commit) =>
         readableRequest("inf:repos:apply-file-settings", () =>
           invoke("inf:repos:apply-file-settings", repoId, commit),
@@ -469,6 +473,7 @@ export function createApi(
         remove: (browserId) => invoke("inf:browsers:remove", browserId),
         tailscaleCertificate: () => invoke("inf:browsers:tailscale-certificate"),
         tailscalePermission: () => invoke("inf:browsers:tailscale-permission"),
+        anyDevice: (asked) => invoke("inf:browsers:any-device", asked),
         onBrowsers: (listener) => subscribe("inf:browsers", listener),
         notificationsHere: () => invoke("inf:browsers:notifications-here"),
         notifyHere: () => invoke("inf:browsers:notify-here"),
@@ -972,6 +977,8 @@ export function createApi(
       get: (fresh = false) => invoke("inf:settings:listings:get", fresh),
       find: (ask) => invoke("inf:settings:listings:find", ask),
       mine: () => invoke("inf:settings:listings:mine"),
+      copies: (fresh = false) => invoke("inf:settings:listings:copies", fresh),
+      link: (request) => invoke("inf:settings:listings:link", request),
       look: (id) => invoke("inf:settings:listings:look", id),
       picture: (ask) => invoke("inf:settings:listings:picture", ask),
       add: (id) => invoke("inf:settings:listings:add", id),
@@ -1182,6 +1189,12 @@ export function createApi(
             ? invoke("inf:accounts:sign-in", accountId, options)
             : invoke("inf:accounts:sign-in", accountId),
         )) as FirstmateApi["accounts"]["signIn"],
+      tryAgain: (accountId, deviceId) =>
+        readableRequest("inf:accounts:try-again", () =>
+          deviceId
+            ? invoke("inf:accounts:try-again", accountId, deviceId)
+            : invoke("inf:accounts:try-again", accountId),
+        ),
       remove: (accountId, deviceId) =>
         readableRequest("inf:accounts:remove", () =>
           deviceId
@@ -1381,10 +1394,13 @@ export function createApi(
         readableRequest("inf:integrations:discord", () =>
           invoke("inf:integrations:discord", request),
         ),
+      cloud: (request) =>
+        readableRequest("inf:integrations:cloud", () => invoke("inf:integrations:cloud", request)),
       keepClient: (kind, file, target) =>
         target
           ? invoke("inf:integrations:client", kind, file, target)
           : invoke("inf:integrations:client", kind, file),
+      forgetClient: (kind) => invoke("inf:integrations:forget-client", kind),
       onChange: (listener) => subscribe("inf:integrations", listener),
     },
     observe: {

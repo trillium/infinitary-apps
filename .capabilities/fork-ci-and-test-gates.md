@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2` `728b83e29` `e29e6ab93` `53a625488` `0eef3d2fa`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46` `7a16fdf1e` `b0f0c14ac` `d6f5c4ad8` `58729470b` `77263d9c5` `4a36c2ec2` `728b83e29` `e29e6ab93` `53a625488` `0eef3d2fa` `a5abe55a1` `710ca4daa`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -50,7 +50,7 @@ The three tests that install from a stand-in npm registry start the pinned pnpm 
 
 The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
 
-The phone check's dealt jobs are stopped at 179 minutes, and job 1 of a check of several at 191, where they were 34 and 46: the 145 added is the wait for the phone Mac's simulator turn behind another project's check job, whose steps are stopped at 10, 10, 5 and 120 minutes. An undealt job keeps 345.
+The phone check's dealt jobs are stopped at 360 minutes, where they were 34 and, for job 1 of a check of several, 46: the rest, at least 314, is the wait for the phone Mac's simulator turn behind another project's check job, whose steps' limits add up to 210 minutes at most, and behind crew runs, which have no limit and measured 71 minutes at most. An undealt job keeps 345.
 main.yml's `alpha` job runs only in the `infinitary-labs` owner (`github.repository_owner == 'infinitary-labs'`), so a fork main run that passes its checks no longer dispatches upstream's alpha cut through release.yml, which never passed on the fork. release.yml and its fork version gate are unchanged, so it can still be dispatched by hand.
 
 The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
@@ -62,6 +62,8 @@ The fork's journeys that start Playwright's Chromium beside the app (the web vie
 A merge batch's confirm installs Playwright's Chromium when one of those journeys, the browser key-file journey (`fork_browser-ask-file-stays.spec.ts`) or the screen moves journey (`fork_screen-moves.spec.ts`) is among the files that failed, as it does for a browser test file.
 
 The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
+
+The phone's catch-up check counts the board and card changes only up to the change that first shows every board update and card from while away, so a live update after the catch-up is not counted with it (`PhoneCatchUpTests`).
 
 ## Why
 
@@ -77,6 +79,8 @@ In phone run 48783585962 backboardd logged the app's new deferring rules, routin
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
 The daily refresh of the measured test times reads the newest passed merge batch, and the fork lands none, so all 15 of its daily runs there failed.
+
+On a loaded phone runner a board update the computer sent for the away cards after `away-traffic` answered reached the phone live right after the catch-up, before the check's 25 ms poll saw it, so the check counted two board changes (phone run 49344695598, on the iPhone and the iPad). A Mac copy of the check against a test home whose event loop was busy 30 ms of every 40 counted two in 4 of 10 rounds the old way, and one in all 10 counting up to the change that first showed everything from while away. A catch-up whose board waits on a board read changes the board after the replay reaches the panels, so a count taken at that call read no board change in 8 of 8 such rounds.
 
 The latency check's doc named a `journeys.yml` request with `perf` on as a way to grade it, but that request's Mac job runs on GitHub's `macos-15`: on untouched main 4df0843cc, run 50460322156's trace read a three-core VirtualMac2,1 with its graphics disabled and `--disable-gpu`, and the check missed five of its bar's measures there, among them 15 stalls of 50 ms or more against under one, a key's round trip p95 257 ms against 17, core cost max 65 ms against 5, so anyone sent to that request got a run they could not pass. The fork has no Mac runner that draws on its own graphics card, and lowering the bar would weaken the check.
 
@@ -98,7 +102,7 @@ The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointe
 
 pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
 
-The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks. That project's check later took a 120-minute make check step, and a dealt job waiting behind it was cancelled at 94 minutes before its own checks began.
+The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks. That project's check later took a 120-minute make check step, and a dealt job waiting behind it was cancelled at 94 minutes before its own checks began. Crew runs take the same turn: on 2026-12-29 one dealt job waited 39 minutes behind two of them and 55 behind that check, and was cancelled. A second project's check can hold the turn for 210 minutes.
 
 On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
 
@@ -132,6 +136,8 @@ vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureP
 tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and `execArgv`), docs/test-cohorts.md, release-notes/changes/test-workers-certificate-request-list.json
 
 docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip reason), release-notes/changes/latency-check-graded-by-hand.json
+
+ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift, docs/ios.md, release-notes/changes/phone-catch-up-check-counts-at-catch-up.json
 
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
@@ -211,13 +217,15 @@ Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which 
 Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
+Upstream main c6e78e76da still counts the catch-up's board and card changes at the end of the poll in ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift. Upstream issue infinitary-labs/infinitary-apps#2489 reports it. The count it proposes, at the call that hands the panels the replay, reads no board change when the catch-up's board waits on a board read (`boardAwaitsRead` in ReadOnlySession.showHeld, INF-14775), so the fork counts up to the first change that shows everything from while away instead. Drop this piece when upstream's check stops counting a live update after the catch-up.
+
 Upstream v0.8.24 holds `a43ef1026e3`, so tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts are upstream's whole; the fork keeps only `chromiumLaunchOptions` in its own eight journeys.
 
 Upstream main a35eea5b7a still starts `phoneLanes`' number of simulators with no cap (scripts/test-phone.ts, the `simulators` default) and its phone.yml passes no `--simulators`; its phone checks run on compute Mac VMs that run nothing else, so the cap is fork-only.
 
 ## For the merge
 
-Keep the dealt phone limits at 179 and 191 (job 1 of several at 191) and the 145 in phone.yml's comment; upstream's 34 and 46 return otherwise.
+Keep the dealt phone limit at 360 and the wait it counts in phone.yml's comment; upstream's 34 and 46 return otherwise.
 Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
 
 Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.

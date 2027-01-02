@@ -42,11 +42,13 @@ import { accountLimits } from "../placed/accountLimits";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 import type { PlacedSessions } from "../placed/placedSessions";
+import { hostPlatform } from "../platform";
 import { captainWords } from "../policy/actionGateService";
 import { taskPolicy } from "../policy/computerPolicies";
 import type { ProgramQuestions } from "../program/programQuestions";
 import type { ProjectStagesService } from "../projectStages/service";
 import { timeZoneFact } from "../prompts/timeZone";
+import { crewAccountStop } from "../quota/accountStops";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { QuotaService } from "../quota/quotaService";
 import type { RecordReader } from "../recordReads/recordReader";
@@ -81,6 +83,7 @@ import { resolveCommitName, sessionCommitName } from "../workspace/commitName";
 import type { ProjectContributions } from "../workspace/projectContributions";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
+import { sayAccountHeld } from "./accountHeldNews";
 import type { CardDrafts, EndedDrafts } from "./cardDrafts";
 import type { ChangeDelivery } from "./changeDelivery";
 import { CrewSupervisor } from "./crewSupervisor";
@@ -182,6 +185,7 @@ export function startHomeCrew({
   loadLine,
   loadScheduler,
   environments,
+  cloud,
   files,
   availableModels,
   quota,
@@ -195,11 +199,16 @@ export function startHomeCrew({
   onCardPlaced,
   later,
   theirStories,
+  newVersions,
   boardTasks,
+  onSpentAt,
 }: {
+  /** An account's spent allowance holds crew work: its run-out card (`startHomeCredits`). */
+  onSpentAt: (piProviders: string[], deviceId?: string, accountId?: string) => void;
   /** The board's rows as its panels read them, waiting for a board not built yet. */
   boardTasks: () => Promise<readonly BatchHoldRow[]>;
   theirStories: NonNullable<CrewSupervisorOptions["theirStories"]>;
+  newVersions: NonNullable<CrewSupervisorOptions["newVersions"]>;
   /** The app's routed web search (docs/web-search.md). */
   webSearch?: import("../search/webSearchService").HomeWebSearch;
   /** The crew's pictures from a Codex plan (docs/image-generation.md). */
@@ -222,7 +231,10 @@ export function startHomeCrew({
   placed: PlacedSessions;
   takesNoWorkUntilUpdated: HomeDevices["takesNoWorkUntilUpdated"];
   reachOf: HomeDevices["reachOf"];
-  homeDevices: Pick<HomeDevices, "recallUpdateCard" | "updatingOf" | "restartingOf" | "signIns">;
+  homeDevices: Pick<
+    HomeDevices,
+    "pairing" | "recallUpdateCard" | "updatingOf" | "restartingOf" | "signIns"
+  >;
   crewBinder: SessionBinder;
   vault: AccountVault;
   classifier: DecisionKindClassifier;
@@ -295,6 +307,8 @@ export function startHomeCrew({
   loadScheduler: HomeDevices["scheduler"];
   /** This computer's task containers (docs/worker-environments.md, "In the app"). */
   environments: import("../environments/taskEnvironments").TaskEnvironments;
+  /** The cloud accounts a task's Runs on may name (docs/worker-environments.md). */
+  cloud: import("../environments/cloudSandboxes").CloudSandboxes;
   files: ReturnType<typeof startHomeFiles>;
   availableModels: HomeRouting["availableModels"];
   quota: QuotaService;
@@ -363,7 +377,9 @@ export function startHomeCrew({
     ...(later.projectRunbooks ? { projectRunbooks: later.projectRunbooks } : {}),
     ...(later.projectPanels ? { projectPanels: later.projectPanels } : {}),
     forgeAccounts: (host) => forgeSignIns.accounts(host),
+    hostDefaultBranch: (repo) => forgeFor(repo).defaultBranch(),
     theirStories,
+    newVersions,
     projectReading: (computerId, origin, account) =>
       automaticPlacement.projectReading(computerId, origin, account),
     forgeAccountOf: (host, user) => {
@@ -500,6 +516,12 @@ export function startHomeCrew({
       ...selectorsAttachment(selectors),
       // An account a computer that runs work holds is named by its key there.
       accessOf: (accountId) => placed.accessOf(accountId) ?? vault.accessSync(accountId),
+      gatewayRefusal: (providerId) =>
+        vault
+          .list(providerId)
+          .filter((account) => account.enabled)
+          .map((account) => vault.cutOff(account.id)?.gateway)
+          .find((refusal) => refusal !== undefined),
       allowsTask: (accountId, taskId) =>
         // Fork: an admin force passes Use on for that task (docs/helper/fork_admin-force.md).
         accountForceReader(tasks)(taskId) === accountId ||
@@ -548,11 +570,14 @@ export function startHomeCrew({
         return seat !== null && accountKeyOn(null, seat) === key;
       },
     },
-    // Crew delivery reads that fact: a lane is held while a cut-off stands
-    // on its account, and the Firstmate hears the cut-off and its end.
+    // Crew delivery reads these facts: a lane is held while a cut-off stands
+    // on its account, or its settings or reading stop it, and the Firstmate
+    // hears the hold and its end.
     serveability: {
       cutOff: (accountId) => vault.cutOff(accountId),
       modelHeld: (accountId, model) => vault.modelHolds.held(accountId, model),
+      stop: (accountId, model) =>
+        crewAccountStop(vault.get(accountId), quota.latest(), ticker.now(), model),
       providerName: (accountId) => {
         const providerId = vault.get(accountId)?.providerId;
         return (providerId && catalogEntry(providerId)?.name) || providerId || "the provider";
@@ -560,6 +585,12 @@ export function startHomeCrew({
       // An account a computer that runs work holds is named by its key there.
       movesByItself: (taskId, accountId) => runOutTarget(taskId, accountId) !== undefined,
     },
+    accountHeld: sayAccountHeld({
+      accountsOf: (deviceId) => later.port().at(deviceId).signIns.now()?.accounts,
+      onSpentAt,
+      modelName: (model) => router.modelLabel(model),
+      say: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
+    }),
     costLimits: {
       store: costLimitStore,
       appLimit: () => settings.getTaskCostLimit(),
@@ -579,6 +610,7 @@ export function startHomeCrew({
     hasRunningJobs: (taskId) =>
       jobs.hasRunningJobs(taskId) ||
       computerLoads.hasTask(taskId, tasks.get(taskId)?.deviceId ?? null),
+    accountMoved: (taskId) => loadLine.accountMoved(taskId),
     runningJobCount: (taskId) => jobs.runningJobCount(taskId),
     lineRun: (taskId) => computerLoads.waitingRun(taskId, tasks.get(taskId)?.deviceId ?? null),
     moveChangedLine: (computerId) =>
@@ -635,6 +667,7 @@ export function startHomeCrew({
     reviewGate: (taskId, reviewId) => changeDelivery.reviews.reviewGate(taskId, reviewId),
     readPull: (taskId, prNumber, mergeTask, place) =>
       changeDelivery.merges.pullState(taskId, prNumber, mergeTask, place),
+    openPulls: (taskId) => changeDelivery.openPulls(taskId),
     mergedStory: (taskId, pull) => changeDelivery.merges.mergedStory(taskId, pull),
     closePullRequest: (taskId) => changeDelivery.merges.close(taskId),
     checkCi: (taskId) => callsByTask(taskId, () => changeDelivery.checks.readForOffer(taskId)),
@@ -682,6 +715,7 @@ export function startHomeCrew({
     browserDisabled,
     onDisk,
     environments,
+    cloud,
     ...(taskCommands
       ? {
           taskCommands,
@@ -719,6 +753,11 @@ export function startHomeCrew({
             // Read at each conversation's start (docs/heavy-runs.md, "When the scheduler is off").
             scheduled: (machine: string) =>
               loadScheduler.isOn(machine === LOCAL_MACHINE_ID ? null : machine),
+            onWindows: (machine: string) =>
+              machine === LOCAL_MACHINE_ID
+                ? hostPlatform() === "win32"
+                : homeDevices.pairing.list().find((device) => device.id === machine)?.system ===
+                  "windows",
           },
         }
       : {}),

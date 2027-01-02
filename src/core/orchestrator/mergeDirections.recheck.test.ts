@@ -88,7 +88,7 @@ it("keeps a direction approval through changed facts only on a heard direction's
           if (readings) return readings;
           states.push(state);
           const serving = nativeServing(questions, "meter-decision-model");
-          const value = answers.shift() ?? "unsure";
+          const value = answers.at(-1) ?? "unsure";
           if (value === "failed") return serving.fail("provider").answers;
           const outcome: DecisionOutcome = value === "unsure" ? "abstained" : "answered";
           return { merge: { value, outcome, version: serving.versions.merge ?? "" } };
@@ -157,7 +157,8 @@ it("keeps a direction approval through changed facts only on a heard direction's
       answers.push(answer);
       const result = await owner.recheck(record(), undefined, approval);
 
-      expect(states.length, label).toBe(asked + 1);
+      // Beside the unheard docs direction, the heard ones are asked about on their own too.
+      expect(states.length - asked, label).toBe(directions.some((d) => d.heard) ? 2 : 1);
       expect(String(states.at(-1)?.facts.merge_card), label).toContain(
         "Only the Android journey's test code changes.",
       );

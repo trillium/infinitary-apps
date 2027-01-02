@@ -130,8 +130,9 @@ function refusal(error: unknown): CustomApiError {
   if (!(error instanceof OllamaSetupError)) return new CustomApiError("server");
   if (error.issue === "tools") return new CustomApiError("incompatible");
   if (error.issue === "prepare") return new CustomApiError("server");
-  const none = [undefined, undefined, undefined, undefined, undefined, undefined] as const;
-  return new CustomApiError("incompatible", undefined, ...none, error.issue);
+  const refused = new CustomApiError("incompatible");
+  refused.ollama = error.issue;
+  return refused;
 }
 
 /**

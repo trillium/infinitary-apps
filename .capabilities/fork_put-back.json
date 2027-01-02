@@ -1,53 +1,38 @@
 {
   "previous": {
-    "name": "v0.8.23",
-    "commit": "6808758448a4e4342ae267bf86c25cc354e4fb0a"
+    "name": "v0.8.24",
+    "commit": "4bba6f4b748b3530e4e0316963631a79d35bef12"
   },
   "allow": [
     {
-      "file": "scripts/languageSites.json",
-      "line": "\"ar-XB home/card-body-room-thread\",",
-      "reason": "On the fork's screens the mirrored check and Polish overflow in the same places here, and the record lists languages that measure the same together; v0.8.24 measures the two apart."
+      "file": "src/core/secrets/askToKeep.ts",
+      "line": ": now && now === setup",
+      "reason": "The fork's own unreadable state is asked first (.capabilities/secrets-storage-states.md), so upstream's reading of a store still in its state stands one step in."
     },
     {
-      "file": "src/core/orchestrator/cardService.ts",
-      "line": "submission?: unknown,",
-      "reason": "The fork's `pressNote` and `finishAnswer` take who pressed after the submission (.capabilities/morning-note-digest.md), so the parameter stands on a line of its own."
+      "file": "src/core/secrets/askToKeep.ts",
+      "line": "? (`still-${now}` as const)",
+      "reason": "The fork's own unreadable state is asked first (.capabilities/secrets-storage-states.md), so upstream's reading of a store still in its state stands one step in."
     },
     {
-      "file": "src/core/pi/customApiPi.ts",
-      "line": "type CustomGeneration,",
-      "reason": "The import holds the fork's `callRule` and `usedCallIds` too (.capabilities/custom-api-check-repeated-call.md), so it takes a line each."
+      "file": "src/core/services.ts",
+      "line": "dataDir: paths.userData,",
+      "reason": "The fork's connected services start with the data folder (docs/connector.md); upstream's deleted line was in another start."
     },
     {
-      "file": "src/core/pi/customApiPi.ts",
-      "line": "} from \"./customApiProtocol\";",
-      "reason": "The same import, one name a line, for the fork's `callRule` and `usedCallIds` (.capabilities/custom-api-check-repeated-call.md)."
+      "file": "src/renderer/src/cards/footerLift.ts",
+      "line": "const decide = () => {",
+      "reason": "A line of the fork's own `useWholeWordGroups` (.capabilities/ask-on-each-change-target.md); upstream's deleted line was in `useFooterLift` above it."
     },
     {
-      "file": "src/renderer/src/app/cardActions.ts",
-      "line": "...s.cardActionErrors,",
-      "reason": "The fork's `snoozeCard` words its own refusal (.capabilities/card-snooze.md); upstream's deleted line was in another action."
+      "file": "src/renderer/src/cards/footerLift.ts",
+      "line": "const section = card.current?.closest<HTMLElement>(\"[data-response-card]\");",
+      "reason": "A line of the fork's own `useWholeWordGroups` (.capabilities/ask-on-each-change-target.md); upstream's deleted line was in `useFooterLift` above it."
     },
     {
-      "file": "src/renderer/src/app/cardActions.ts",
-      "line": "[cardId]: error instanceof Error ? error.message : String(error),",
-      "reason": "The fork's `snoozeCard` words its own refusal (.capabilities/card-snooze.md); upstream's deleted line was in another action."
-    },
-    {
-      "file": "src/renderer/src/app/cardActions.ts",
-      "line": "if (changesOff(mac) && isView(mac)) throw new Error(changesOffWords(mac));",
-      "reason": "The fork's `snoozeCard` refuses while changes are off (.capabilities/card-snooze.md); upstream's deleted line was in another action."
-    },
-    {
-      "file": "src/renderer/src/settings/subscriptions.css",
-      "line": "font-size: var(--text-xs);",
-      "reason": "The fork's `.fm-subs-usewhen` line is this size (.capabilities/use-when-rules.md); upstream's deleted line was in another rule."
-    },
-    {
-      "file": "tests/helpers/scratchDirs.ts",
-      "line": "import { mkdirSync, mkdtempSync, rmSync, symlinkSync } from \"node:fs\";",
-      "reason": "The fork's `removeAll` removes the start count with `rmSync` (.capabilities/fork-ci-and-test-gates.md)."
+      "file": "src/renderer/src/cards/footerLift.ts",
+      "line": "observer.observe(section);",
+      "reason": "A line of the fork's own `useWholeWordGroups` (.capabilities/ask-on-each-change-target.md); upstream's deleted line was in `useFooterLift` above it."
     }
   ]
 }

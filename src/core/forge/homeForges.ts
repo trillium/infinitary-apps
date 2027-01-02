@@ -50,6 +50,7 @@ import { bitbucketDataCenterBaseFor } from "./providers/bitbucket/dataCenterClie
 import { DataCenterForge } from "./providers/bitbucket/dataCenterForge";
 import { readOpenChanges } from "./providers/github/changes";
 import { GitHubForge, githubApiBaseFor } from "./providers/github/githubForge";
+import { GitHubWaitingAnswers } from "./providers/github/waitingPulls";
 import { GitHubWatchFacts } from "./providers/github/watchReads";
 import { readGitLabOpenChanges } from "./providers/gitlab/changes";
 import { gitlabApiBaseFor } from "./providers/gitlab/client";
@@ -202,6 +203,7 @@ export function startHomeForges(options: {
     },
   });
   const watchFacts = new GitHubWatchFacts();
+  const waitingAnswers = new GitHubWaitingAnswers();
   const firstReads = new FirstReads(join(paths.forgesDir, FIRST_READS_FILE));
   let onForgeHealth: (change: ForgeHealthChange) => void = () => {};
   let onForgeRenewed: (key: string) => void = () => {};
@@ -287,6 +289,7 @@ export function startHomeForges(options: {
       new GitHubForge(location, {
         fetch: hostCalls.hearing("github", signIn, apiBaseUrl, githubReads, githubReads.settled),
         watchFacts,
+        waitingAnswers,
         firstReads,
         ...through(location, forgeHost),
         apiBaseUrl,

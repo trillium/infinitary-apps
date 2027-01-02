@@ -9,7 +9,6 @@ import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import type { WebSocket } from "ws";
 import type { BrowserViewer } from "../browser/browserViews";
 import type { CardReads } from "./cardCompatibility";
-import type { CardsWritten } from "./cardDeltas";
 import type { CatchUpWatch } from "./catchUpLog";
 import type { PairedDevice } from "./connectionTypes";
 import type { Heartbeat } from "./heartbeat";
@@ -45,6 +44,11 @@ export type Client = {
   /** Which card buttons it reads: Allow for the rest of this task, Keep going on credits. */
   actionReads: ActionReads;
   /**
+   * The newest card push sent on this connection and the name of this
+   * computer it was written with; none until the first, which is whole.
+   */
+  sentCards?: { seq: number; name: string | undefined };
+  /**
    * How it is sent streamed reply pieces and tool starts and ends
    * (`STREAMED_EVENTS_LIVE`): as `live` frames, under the newest number
    * for a view from before the change, or not at all, as a phone.
@@ -60,12 +64,6 @@ export type Client = {
   closing: boolean;
   /** What the home writes to it, paced by its answers. */
   readonly out: Outbox;
-  /**
-   * For a window whose hello lists `card-deltas`: the card list as last written to it, so the next
-   * card push can go as what changed. Absent for any other device, a paired browser included,
-   * which is sent the whole list.
-   */
-  cardsWritten?: CardsWritten;
   /**
    * The socket under its WebSocket, whose count of bytes read is what the heartbeat hears,
    * and whose own address names the listener it came through.

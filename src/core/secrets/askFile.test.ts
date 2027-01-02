@@ -63,7 +63,7 @@ function fixture(options: { asksFile?: string } = {}) {
         }),
       unlock: async () => {
         custody.state = "open";
-        return true;
+        return "opened";
       },
       raise: (card) => {
         cards.push(card);

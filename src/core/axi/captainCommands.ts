@@ -217,6 +217,7 @@ type TaskRow = Parameters<typeof nowGroupOf>[0] & {
   activity: string | null;
   closedAt?: number | null;
   outcomeSummary?: string;
+  savedPlan?: true;
   blockedBy?: string[];
 };
 
@@ -946,7 +947,7 @@ async function taskChange(
   // Nothing to do is an answer: a stopped task stopped again, a running one started again.
   if (
     (button === "stop" && detail.status !== "active") ||
-    (button === "start" && detail.status === "active")
+    (button === "start" && detail.status === "active" && detail.backlogSince === undefined)
   )
     return printed(args, { task: key, [TASK_DONE[button]]: "already" }, []);
   // A drop sends what it affects, as the window's review shows it, and the answer names them.
@@ -962,7 +963,7 @@ async function taskChange(
     args,
     {
       task: key,
-      [TASK_DONE[button]]: "yes",
+      [button === "start" && detail.savedPlan ? "reopened" : TASK_DONE[button]]: "yes",
       ...(review && review.waiting.length > 0 ? { waiting_on_it: review.waiting } : {}),
       ...(review && review.underway.length > 0 ? { underway: review.underway } : {}),
     },

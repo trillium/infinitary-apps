@@ -53,6 +53,12 @@ describe("the Settings buttons that run on the captain's words", () => {
         "inf:plugins:pressed",
         // A paired browser's own subscription, asked on its own connection once that browser's own notification question was answered there.
         "inf:browsers:push",
+        // It opens this computer's page to the whole internet, beside the words that say so.
+        "inf:browsers:any-device",
+        // Only the person ends an address's refusal of their account.
+        "inf:accounts:try-again",
+        // Which copy is the person's own, which decides what a later share sends out.
+        "inf:settings:listings:link",
       ].sort(),
     );
   });

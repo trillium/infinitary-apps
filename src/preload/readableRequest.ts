@@ -66,6 +66,7 @@ export const REQUEST_COPY = {
   "inf:repos:remove": { fallback: "Could not remove this project. Please try again.", prefix: "" },
   "inf:repos:move": { fallback: "Could not move this repository. Please try again.", prefix: "" },
   "inf:repos:configure": PROJECT_CHANGE,
+  "inf:repos:batch-name-files": PROJECT_CHANGE,
   "inf:repos:apply-file-settings": { fallback: m.projectFilesApplyFailed(), prefix: "" },
   "inf:repos:batch-answer": {
     fallback: "Could not answer this held batch. Please try again.",
@@ -230,6 +231,7 @@ export const REQUEST_COPY = {
   "inf:accounts:allowance-reader": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:allowance-reader-check": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:accounts:try-again": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:recommendation-tool": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:pace": { fallback: m.settingsSaveFailed(), prefix: "" },
@@ -377,6 +379,7 @@ export const REQUEST_COPY = {
   "inf:integrations:other-account": INTEGRATION_SIGN_IN,
   "inf:integrations:sign-in-again": INTEGRATION_SIGN_IN,
   "inf:integrations:discord": INTEGRATION_SIGN_IN,
+  "inf:integrations:cloud": INTEGRATION_SIGN_IN,
   // Settings shows why each of these was not made beside its control.
   "inf:settings:local-orchestrator:set": {
     fallback: m.settingsLocalSeatSaveFailed(),

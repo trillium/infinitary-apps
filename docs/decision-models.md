@@ -460,6 +460,12 @@ The listed uses are:
   an answer that names it asks,
   one that says no direction covers the change or that another permits it weighed the ban and stands,
   and an unsure, failed or missing answer did not weigh it, so where a setting would merge, that ban makes the change ask.
+  A direction not heard from the person never takes back a merge one they were heard giving permits (`readHeardFirst`, `src/core/decisions/fork_heardFirst.ts`):
+  where a heard direction's words permit merging and others were not heard,
+  the question is asked of the heard ones on their own at the same time as of all of them,
+  and what the heard ones settle, a merge or an ask, stands.
+  Where they settle nothing the answer to the whole question stands, so an unheard direction still leaves that merge to the person,
+  and one whose words forbid the app every merge holds it first, heard or not.
   The merge question is told who would make the merge (`merge_made_with`, `mergeMadeWith`):
   the host's name,
   that the app merges there through the sign-in the person gave it,
@@ -483,7 +489,11 @@ The listed uses are:
   a reasoned turn on a model Pi serves opens without the single word's output allowance,
   as a set or JSON answer does.
   Code still only makes the answer safer: a met ask reading asks, and a merge becomes unsure when its direction's reading is not met or any direction's reading is missing (`mergeChoice`).
-  A reading that got no answer fails the offer's answer, so the next offer asks again, and the recorded version names all three questions' versions, such as `merge16+reading11+words2`.
+  A reading that got no answer fails the offer's answer,
+  so the next offer asks again,
+  and the recorded version names all three questions' versions,
+  such as `merge16+reading11+words2+heard1`,
+  the last naming the order directions are asked in.
   For an instructed batch rebuild the app measures the offered commit from the batch or practice version it was rebuilt on, excluding other members’ work; an ordinary change is measured against its merge destination.
   Showing the same version with unchanged card words and facts reuses the recorded answer without another model call or Activity line.
   An explicit abstention counts as an answer; a timeout or failed call does not, so the next offer tries again.
@@ -514,7 +524,10 @@ The listed uses are:
   a timeout or a failed call adds nothing to the card.
   A contributor’s fork review stays with the maintainer and asks no merge question.
   No patch text goes to the model, and no change category has special standing.
-  Only one current, heard direction from the person can permit the whole change; a contrary requirement to ask keeps the decision on the card.
+  Only one current,
+  heard direction from the person can permit the whole change;
+  a contrary requirement to ask keeps the decision on the card,
+  except an unheard one where the heard directions permit the merge.
   The project setting stands while the use is off, and when no direction decides, including after a timeout or a failure, except where a ban holds the merge as above:
   a project that merges by itself still merges on an unsure or failed answer while no direction whose words were read forbids it (INF-15048, the maintainer's choice).
   A direction still out to be read for the first time,
@@ -826,6 +839,7 @@ Hermetic tests use a stand-in System One server and fake account credentials, ne
 ### OpenRouter
 
 The address is `https://openrouter.ai/api/v1/systemone`, OpenRouter's System One equivalent of its alpha Decisions API.
+Its 402 and 403 are named by OpenRouter's documented fields, and a spent limit holds the account ([allowances](quota.md#a-limit-set-at-openrouter)).
 The Pi 1.10.0 catalog lists 48 decision models there from 18 makers, LiquidAI's d1 family and Respan's yes/no-only Span models among them, and Decisions offers all of them.
 `INFINITARY_OPENROUTER_DECISIONS_BASE_URL` redirects only this classifier's request address inside Pi's request callback in unpackaged dev/e2e runs; packaged builds ignore it.
 

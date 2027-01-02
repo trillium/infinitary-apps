@@ -1,4 +1,5 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
 import { ACTION_NAMES, ACTIONS, type ActionName } from "@shared/actions";
@@ -1100,7 +1101,7 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       services: core.services,
       handlers,
       ...createActionTrail(core.services, {}),
-      automation: { said: undefined },
+      automation: new AsyncLocalStorage(),
       viewWindows: new ViewWindows({ liveToView: () => false }),
     });
     const act = async (action: ActionName, channel: CoreInvokeChannel, args: unknown[]) => {

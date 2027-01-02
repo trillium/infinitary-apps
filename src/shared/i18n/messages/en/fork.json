@@ -47,6 +47,7 @@
   "forkChangeDecisionHandleProject": "Decision cards: Just handle it (Project setting)",
   "forkChangeDecisionHandleTask": "Decision cards: Just handle it (This task)",
   "forkChangeOnlyModel": "Only model: {words}",
+  "forkCrewmateCloudNoOpenCode": "OpenCode runs its commands on the computer itself, and this task’s commands run in a cloud sandbox. Choose another model for it.",
   "forkCrewmateContainerNoOpenCode": "OpenCode runs its commands on the computer itself, and this task’s commands run in a container. Choose another model for it.",
   "forkCrewmateGuestNoOpenCode": "OpenCode runs its commands on the computer itself, and this task’s commands run in a virtual machine. Choose another model for it.",
   "forkVoiceServiceAddress": "Voice service address",

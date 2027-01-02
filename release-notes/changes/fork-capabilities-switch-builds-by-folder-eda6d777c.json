@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-switch-builds-by-folder-eda6d777c",
+      "reason": "Names a landed commit in the fork's .capabilities/switch-builds-by-folder.md; it changes no code a person runs."
+    }
+  ]
+}

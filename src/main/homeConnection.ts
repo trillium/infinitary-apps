@@ -99,6 +99,7 @@ export function openHomeConnection(
         allows: () => browsers.allows(),
         tailscale: () => browsers.doorTailscale(),
         tailnet: () => browsers.doorTailnet(),
+        anyDevice: () => browsers.doorAnyDevice(),
         onServed: () => browsers.noteServed(),
         shown: (said) => browsers.pushes.noteShown(said),
         port: browsers.port,

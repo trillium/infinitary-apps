@@ -72,7 +72,7 @@ export function startHomePreferGitHubCli(options: {
         : null;
     },
     computers: {
-      ids: computers.deviceIds,
+      ids: () => computers.deviceIds(),
       said: (deviceId) => {
         const signIns = computers.lastSaid(deviceId);
         if (!signIns?.forges) return null;

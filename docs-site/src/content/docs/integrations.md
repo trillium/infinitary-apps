@@ -79,6 +79,7 @@ When a check passes, the line says GitHub CLI passed and when.
 
 A **Sign in to GitHub** card tries GitHub CLI first.
 If GitHub CLI is there but signed out, the card asks you to run `gh auth login`, and still offers a code.
+A sign-in through GitHub CLI keeps no private commit address, so a computer whose Git settings name nobody and whose **Commits as** is empty commits as Infinitary; a name saved under **Commits as**, or Git's settings, is kept.
 Turning the switch off changes no sign-in.
 GitHub Enterprise, GitLab and Bitbucket are unchanged.
 
